@@ -1,0 +1,91 @@
+{
+  "run_id": "fe2779f8-ede4-45a6-b21a-08d56d2606c9",
+  "steps": [
+    {
+      "input": "Сделайте тёмную тему для всей страницы с фотографиями концерта.",
+      "run_id": "fe2779f8-ede4-45a6-b21a-08d56d2606c9",
+      "mode": "live",
+      "model": "qwen2.5:7b",
+      "briefVersion": 1,
+      "expected": {
+        "theme": "Тёмная"
+      },
+      "raw": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"36137836-bfeb-4573-9a5f-8289d40f047f\"\n}",
+      "message_id": "36137836-bfeb-4573-9a5f-8289d40f047f",
+      "analysis_id": "203acc84-1725-47bc-a679-7fb581d2740b",
+      "fields": {},
+      "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.",
+      "before": {
+        "client": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        },
+        "studio": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        }
+      },
+      "confirmed": false,
+      "afterReload": {
+        "client": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        },
+        "studio": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        }
+      }
+    },
+    {
+      "input": "Сделайте тёмную тему для всей страницы.",
+      "run_id": "fe2779f8-ede4-45a6-b21a-08d56d2606c9",
+      "mode": "live",
+      "model": "qwen2.5:7b",
+      "briefVersion": 1,
+      "expected": {
+        "theme": "Тёмная"
+      },
+      "raw": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"6cbea03b-a22d-4eec-b04f-18f07651948e\"\n}",
+      "message_id": "6cbea03b-a22d-4eec-b04f-18f07651948e",
+      "analysis_id": "fb61f881-03ef-4619-b55a-29f2cde6bf93",
+      "fields": {
+        "theme": "Тёмная"
+      },
+      "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nТема\nТёмная\nСделайте тёмную тему для всей страницы.\n\nДля этого заказа выбрана другая тема. В переданных пожеланиях — «Обычно выбираю светлый фон».\n\nВнести в бриф\nОтклонить",
+      "before": {
+        "client": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        },
+        "studio": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        }
+      },
+      "confirmed": true,
+      "afterReload": {
+        "client": {
+          "version": 2,
+          "brief": {
+            "theme": "Тёмная"
+          },
+          "displayed": "Тёмная"
+        },
+        "studio": {
+          "version": 2,
+          "brief": {
+            "theme": "Тёмная"
+          },
+          "displayed": "Тёмная"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "f205c816-a827-4c40-822a-ad4e5ac37e3d",
+  "afterClear": {
+    "message": {
+      "id": "6345746f-6899-42ae-996b-07f367eb2a70",
+      "role": "studio",
+      "body": "Мы берём на себя только вёрстку.",
+      "time": "2026-12-02T20:36:06.923Z"
+    },
+    "analyses": [],
+    "initialAvailable": false,
+    "brief": {},
+    "version": 1
+  },
+  "control": {
+    "message": {
+      "id": "3b106528-9cef-4165-9185-2b4f1c451933",
+      "role": "studio",
+      "body": "Мы берём на себя только вёрстку.",
+      "time": "2026-12-02T20:36:07.069Z"
+    },
+    "analyses": [
+      {
+        "mode": "live",
+        "status": "suggested",
+        "changes": []
+      }
+    ],
+    "brief": {},
+    "version": 1
+  }
+}

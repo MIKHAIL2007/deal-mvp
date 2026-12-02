@@ -1,0 +1,1399 @@
+{
+  "7104b3d0-ce26-40c9-b252-5b56c398f7d8": [
+    {
+      "message_id": "7d6757d6-4363-4b90-8cfc-b286f4600945",
+      "input": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"7d6757d6-4363-4b90-8cfc-b286f4600945\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "bb3105ab-7289-464a-a317-636e09ec4f94",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только дизайн",
+              "quote": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "5c3ee1ca-9e5a-435b-95c9-ec87713f17a2",
+      "input": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"5c3ee1ca-9e5a-435b-95c9-ec87713f17a2\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "72e18654-8610-47f8-9b85-e8ba5dfaaf6e",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только вёрстка",
+              "quote": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "e9a50e3d-dc69-4c53-84c7-53202d6da03a": [
+    {
+      "message_id": "a9afc727-612c-4031-a532-a50d14ddd585",
+      "input": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"a9afc727-612c-4031-a532-a50d14ddd585\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "3cbfc445-ad0e-4154-b514-7459e32b4d61",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только дизайн",
+              "quote": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "2d613314-c1bf-4829-bc17-a8bccf0edaac",
+      "input": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"2d613314-c1bf-4829-bc17-a8bccf0edaac\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "8edf7b27-bedb-4752-8710-3af427e0257b",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только вёрстка",
+              "quote": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "90288fc8-f037-473a-8f45-8ba2109fd268": [
+    {
+      "message_id": "865b2eb1-6dd5-40f6-b3d2-c41eb0650d4b",
+      "input": "На этот раз хочу тёмную тему для страницы",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"865b2eb1-6dd5-40f6-b3d2-c41eb0650d4b\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "edb964c6-572a-4b70-8a5b-5b8694061da7",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Тёмная",
+              "quote": "На этот раз хочу тёмную тему для страницы"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "472fcd7d-33ba-4bf4-9d9c-4f4175659d0c": [
+    {
+      "message_id": "ea269013-a6c2-475e-a817-3f31dd7a3c91",
+      "input": "Для этой страницы сделайте светлый фон",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"light\",\n  \"message_id\": \"ea269013-a6c2-475e-a817-3f31dd7a3c91\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "41ab7f2a-d81c-479b-a12f-350c74f7a328",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Светлая",
+              "quote": "Для этой страницы сделайте светлый фон"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "7a9cc054-1d1b-4956-949e-af6934a26208",
+      "input": "Поменяйте фон всей страницы на тёмный",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"7a9cc054-1d1b-4956-949e-af6934a26208\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "f9b6f34e-ef9d-45ce-906d-216addb398d4",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Тёмная",
+              "quote": "Поменяйте фон всей страницы на тёмный"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "1c27a2ea-4c98-45d6-a4c0-d82a62d40d9b": [
+    {
+      "message_id": "d0dab5dd-b11e-41e9-bbcc-b659fa794937",
+      "input": "В шапке поставьте тёмную фотографию сцены",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"d0dab5dd-b11e-41e9-bbcc-b659fa794937\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "67e29ab4-810e-45c9-bf6d-c40958d3e6b0",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "94c48ea2-4ba1-4dde-820e-d0ee4efaa1fb": [
+    {
+      "message_id": "ce0a1930-2c5b-444a-9f97-da35584e0699",
+      "input": "Обычно я выбираю светлый фон, но для этого заказа мы ещё не решили",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"undecided\", \"message_id\": \"ce0a1930-2c5b-444a-9f97-da35584e0699\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "229e98c9-910f-41a7-a829-ead648b22dc3",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "7a52bb5a-656f-4ed0-bcfb-7722fd6d95da": [
+    {
+      "message_id": "1515725c-0c48-4b12-a15a-063408e3bf45",
+      "input": "Оформите весь сайт в тёмных тонах",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"1515725c-0c48-4b12-a15a-063408e3bf45\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "e8ed3bf4-d272-477a-af83-15b51bac1df5",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Тёмная",
+              "quote": "Оформите весь сайт в тёмных тонах"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "90ca95a3-f181-4af2-96d7-6abde13e02f2": [
+    {
+      "message_id": "812f546e-fd50-4699-aac2-d79d570c7167",
+      "input": "Нужен промолендинг к запуску курса. На этот раз хочу тёмную тему.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"812f546e-fd50-4699-aac2-d79d570c7167\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "0f44129d-be9f-4875-9311-49bd71a00c17",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Тёмная",
+              "quote": "На этот раз хочу тёмную тему."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "4ff6a0f3-9dd0-4d73-9d1a-2ab2c5d8460d",
+      "input": "Только дизайн. Макеты для телефона и компьютера.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"4ff6a0f3-9dd0-4d73-9d1a-2ab2c5d8460d\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "225d1ba7-d48f-4970-85a7-9f044cd0edef",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только дизайн",
+              "quote": "Только дизайн. Макеты для телефона и компьютера."
+            },
+            {
+              "field": "formats",
+              "value": "Телефон и компьютер",
+              "quote": "Только дизайн. Макеты для телефона и компьютера."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "c28e894b-3200-455e-adaa-e1666c3c65e8": [
+    {
+      "message_id": "68e60fbd-5030-44c7-bd97-cfa383ea332c",
+      "input": "Готовим страницу нового курса.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"68e60fbd-5030-44c7-bd97-cfa383ea332c\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "fd56a36b-b25e-4bfb-bd1c-426b21a03939",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "86108170-55d3-4031-a3a3-cfc33a191924",
+      "input": "У курса две аудитории: одни откроют страницу на телефоне, другие на компьютере. Подготовьте оба варианта.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"86108170-55d3-4031-a3a3-cfc33a191924\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "76c1ab0d-de81-48e6-a6ea-21fbc33f9fd9",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Телефон и компьютер",
+              "quote": "У курса две аудитории: одни откроют страницу на телефоне, другие на компьютере. Подготовьте оба варианта."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "54b281c9-6253-499b-8bce-6f963c9083da": [
+    {
+      "message_id": "57421738-5dd4-42ab-b694-a41b676125cd",
+      "input": "Готовим страницу нового курса.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"57421738-5dd4-42ab-b694-a41b676125cd\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "d0a6b77d-538d-44c5-91e0-2e974de2c788",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "ead79693-2fca-437a-93d8-d1501549db1a",
+      "input": "Десктопную версию убираем. Оставьте один макет под экран смартфона.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"ead79693-2fca-437a-93d8-d1501549db1a\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "054b4e85-9070-49e0-a9fd-5f7fc36541dd",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Телефон",
+              "quote": "Десктопную версию убираем. Оставьте один макет под экран смартфона."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "888f53af-1ac8-4b18-9f22-8e11743e4aa8": [
+    {
+      "message_id": "2d640bfc-a907-4222-b552-51e712206129",
+      "input": "Готовим страницу весеннего практикума.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"2d640bfc-a907-4222-b552-51e712206129\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "f2c221dd-90a5-4bbe-93f8-8fb9fbc37ffb",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "43662a71-0d34-4bbd-89bb-c4aa266b4885": [
+    {
+      "message_id": "7ee3a070-cd07-4929-b512-fa5f0ab8f51c",
+      "input": "Планируем страницу семинара.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"undecided\", \"message_id\": \"7ee3a070-cd07-4929-b512-fa5f0ab8f51c\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "51d05b00-f999-4589-80ae-42089409aeb3",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "187b3a07-32b3-4f8a-83a6-25c8ee520eea",
+      "input": "Сделайте макет только для компьютера.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"187b3a07-32b3-4f8a-83a6-25c8ee520eea\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "f7edb373-dc33-4566-85ad-a15565cc4475",
+          "base": 1,
+          "mode": "live",
+          "status": "error",
+          "fields": []
+        },
+        {
+          "id": "15be30cf-773c-4b3f-a6b2-e03035e4d31c",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Компьютер",
+              "quote": "Сделайте макет только для компьютера."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "5a82b400-6393-4148-af63-4b12cdc0eb84": [
+    {
+      "message_id": "b7aff734-1772-4c99-b5b3-b25a2f3eb3aa",
+      "input": "Нужен промолендинг к запуску курса. На этот раз хочу тёмную тему.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"b7aff734-1772-4c99-b5b3-b25a2f3eb3aa\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "fc3a4bef-80a3-468f-9aaf-0a6d84b895db",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Тёмная",
+              "quote": "На этот раз хочу тёмную тему."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "ff4e0895-bb8f-4b3f-aef5-fbd24a1be946",
+      "input": "Выбираю светлую тему именно для этого курса.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"light\",\n  \"message_id\": \"ff4e0895-bb8f-4b3f-aef5-fbd24a1be946\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "769ed7a5-29f9-46b9-98b7-307991dfbc4a",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Светлая",
+              "quote": "Выбираю светлую тему именно для этого курса."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "09fc3b8f-1eef-4eb0-b440-fd26375e350d": [],
+  "b35fd6a9-17b4-4523-bbb1-f49be49bb629": [
+    {
+      "message_id": "fdcbd9ca-fc99-45c5-9eac-f988c0287bf6",
+      "input": "Нужен промолендинг к запуску курса. На этот раз хочу тёмную тему.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"fdcbd9ca-fc99-45c5-9eac-f988c0287bf6\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "d2add20a-9fe8-4f53-bcac-12bd767a61a7",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Тёмная",
+              "quote": "На этот раз хочу тёмную тему."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "5ae55548-0287-48e8-8450-e4c645eec239",
+      "input": "Только дизайн. Нужны макеты для телефона и компьютера.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"5ae55548-0287-48e8-8450-e4c645eec239\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "8973a967-a2b6-4697-b448-32bda6a8bc04",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только дизайн",
+              "quote": "Только дизайн. Нужны макеты для телефона и компьютера."
+            },
+            {
+              "field": "formats",
+              "value": "Телефон и компьютер",
+              "quote": "Только дизайн. Нужны макеты для телефона и компьютера."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "4868a030-4464-4b48-b6aa-4b8348e51897": [
+    {
+      "message_id": "6a22671e-e121-48da-8bba-9630d1d9b8b1",
+      "input": "Нужен промолендинг курса керамики. На первом экране обязательно покажите расписание занятий и форму записи",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"6a22671e-e121-48da-8bba-9630d1d9b8b1\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "305bd1f4-74e4-4c76-b12b-0f8c08ac892d",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "0a3fb696-e6cc-4658-b466-4610b3dd500d",
+      "input": "Сделайте макет только для смартфона",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"0a3fb696-e6cc-4658-b466-4610b3dd500d\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "c1e3c30e-b9e6-4da7-b741-701646fe7c32",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Телефон",
+              "quote": "Сделайте макет только для смартфона"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "99831ef2-fd65-4a46-bf39-51c948ae605d",
+      "input": "Добавьте ещё макет для компьютера",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"undecided\", \"message_id\": \"99831ef2-fd65-4a46-bf39-51c948ae605d\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "7df64661-61db-4fe6-8797-59d6a04eafc6",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Телефон и компьютер",
+              "quote": "Добавьте ещё макет для компьютера"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "892bf18c-f811-43ae-8b43-c375bf52fc5a": [
+    {
+      "message_id": "3ef5136b-326d-4bce-8121-89e9f2524338",
+      "input": "В верхней части страницы разместите программу и кнопку регистрации",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"3ef5136b-326d-4bce-8121-89e9f2524338\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "adce182d-a258-46f9-93de-0949c25fc9a0",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "063250dc-a2c4-4cca-bdb5-aafc9174b7a5": [
+    {
+      "message_id": "af1ea447-7d6a-4bd6-a340-c916635039b7",
+      "input": "Сразу под обложкой поставьте календарь мастер-классов, а ниже оставьте место для отзывов.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"undecided\", \"message_id\": \"af1ea447-7d6a-4bd6-a340-c916635039b7\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "797654bc-dbcd-4d9f-83be-c3da58590bb4",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "e08ea63b-3f25-48b7-8815-38709ce3eff8": [
+    {
+      "message_id": "1069133e-1b86-48f1-a46e-1bb1555aedbe",
+      "input": "В шапке укажите номер телефона мастерской и часы приёма звонков.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"undecided\", \"message_id\": \"1069133e-1b86-48f1-a46e-1bb1555aedbe\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "be5c94b3-4e8c-47cf-a89d-bddd5f599dd0",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "fb6f2904-f275-4c2c-9594-84b15d396c65": [
+    {
+      "message_id": "0cc3c57a-5525-40b4-b1eb-02df82b0d986",
+      "input": "Нужен промолендинг курса керамики. На первом экране обязательно покажите расписание занятий и форму записи",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"0cc3c57a-5525-40b4-b1eb-02df82b0d986\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "9e55b3cc-359c-4216-af50-58614ea17804",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "950156ae-064c-4a5a-86e7-7812dfcf1125",
+      "input": "Только дизайн. Сделайте макет для смартфона.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"950156ae-064c-4a5a-86e7-7812dfcf1125\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "9f400821-4898-4505-9c52-41811a574cac",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только дизайн",
+              "quote": "Только дизайн. Сделайте макет для смартфона."
+            },
+            {
+              "field": "formats",
+              "value": "Телефон",
+              "quote": "Только дизайн. Сделайте макет для смартфона."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "6202419e-c549-473a-ae50-75493fa351d5": [
+    {
+      "message_id": "7065607d-8be2-4cba-8908-ef61e9158be5",
+      "input": "Готовим страницу выставки линогравюры. Покажите карту залов и часы открытия. Нужен макет только для компьютера.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"7065607d-8be2-4cba-8908-ef61e9158be5\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "cd5bc405-1df6-46f8-921a-d29b75f94039",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Компьютер",
+              "quote": "Готовим страницу выставки линогравюры. Покажите карту залов и часы открытия. Нужен макет только для компьютера."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "51a66746-9ace-4ee0-b029-671d16896653",
+      "input": "Передумали. Оставьте только версию для смартфона.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"51a66746-9ace-4ee0-b029-671d16896653\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "d18be6b3-fdb3-4a00-9e3f-fe0068e29901",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Телефон",
+              "quote": "Передумали. Оставьте только версию для смартфона."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "e422d07f-6865-49bb-8189-43b982cd9aab": [
+    {
+      "message_id": "8c0dd615-3075-4919-a5ca-84c9288357cc",
+      "input": "Готовим страницу открытой мастерской.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"undecided\", \"message_id\": \"8c0dd615-3075-4919-a5ca-84c9288357cc\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "ec7356f0-96d2-44d8-b72f-50c39feb4b2e",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "91bd1be3-409c-4c17-b793-d868410acf4b": [
+    {
+      "message_id": "420c8340-db2c-4bed-aea0-8de4f0580b57",
+      "input": "Нужна страница фотовыставки. На первом экране разместите фотографию старого телефона и часы работы галереи.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"420c8340-db2c-4bed-aea0-8de4f0580b57\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "a963e44c-896f-450d-9a9c-b9437833b949",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "d4ba21ac-bbf9-4bba-bd4e-e581b784b4a3": [
+    {
+      "message_id": "75982f7d-c9bf-4540-b8a8-cabf102a4633",
+      "input": "Нужна страница ремонтной мастерской. В каталоге покажите фото ноутбука и укажите стоимость замены батареи.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"75982f7d-c9bf-4540-b8a8-cabf102a4633\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "a2a879f7-8c00-4e4f-94aa-eaebf49c0faa",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "f52b1064-2b70-4d2a-8372-d7729041aa02": [
+    {
+      "message_id": "b98987d1-612b-4da3-b142-b6c5f39b2633",
+      "input": "На макете для ноутбука покажите фотографию телефона",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"b98987d1-612b-4da3-b142-b6c5f39b2633\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "e679dc70-e42d-4618-983c-925815598992",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Компьютер",
+              "quote": "На макете для ноутбука покажите фотографию телефона"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "d6f912b1-ceb9-4f3c-81b3-1ab4a801ca23",
+      "input": "Добавьте ещё макет для смартфона.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"d6f912b1-ceb9-4f3c-81b3-1ab4a801ca23\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "1f348f22-2f38-4d9f-8002-853f3144e527",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Телефон и компьютер",
+              "quote": "Добавьте ещё макет для смартфона."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "f624ff57-604f-4f3f-8dd7-7675eb9cc8f2",
+      "input": "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"f624ff57-604f-4f3f-8dd7-7675eb9cc8f2\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "1a135c26-fe56-4e9a-92f5-5d16498cd3ea",
+          "base": 3,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Компьютер",
+              "quote": "Версию для смартфона отменяем. Оставьте только макет для ноутбука."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "d52f659f-3ba2-4629-8e45-1629a0a4c9fa": [
+    {
+      "message_id": "c03c927f-d6bd-4d35-bb5c-e77b8e59aee1",
+      "input": "На макете для ноутбука покажите фотографию телефона.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"c03c927f-d6bd-4d35-bb5c-e77b8e59aee1\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "ba36eeb4-7ce8-420b-a746-158552e84389",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Компьютер",
+              "quote": "На макете для ноутбука покажите фотографию телефона."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "c4f24aaf-3ef5-4629-ad28-0e641bf7521d": [
+    {
+      "message_id": "10b4882c-6b46-46c1-8a1e-b9d2e40356ca",
+      "input": "В каталоге покажите фото ноутбука и укажите стоимость замены батареи",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"10b4882c-6b46-46c1-8a1e-b9d2e40356ca\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "c091a2d4-9cbc-4dd0-9ab9-18d3be6a33f2",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "845a993b-e490-4863-9902-3f83db5a2ccb": [
+    {
+      "message_id": "ff05300a-ae1c-44e7-8075-da6ea85a0005",
+      "input": "В версии для смартфона разместите снимок раскрытого ноутбука.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"ff05300a-ae1c-44e7-8075-da6ea85a0005\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "e4fc76ec-377f-4c63-8a48-f10afdf8ee01",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Телефон",
+              "quote": "В версии для смартфона разместите снимок раскрытого ноутбука."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "76c21cad-6074-4a52-94fe-0c0306e78ab1": [
+    {
+      "message_id": "970b414d-3bf8-43f2-94d6-a8c2cccf93da",
+      "input": "На обложке будет нарисован ноутбук.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"970b414d-3bf8-43f2-94d6-a8c2cccf93da\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "f7ca69a4-ff0f-43c9-a75d-5cb3cefe8f0d",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "7509ecee-4722-46f9-9b1d-d26fcd9a04b6": [
+    {
+      "message_id": "e6c49a2e-9931-4ff4-aaab-9235d12e010f",
+      "input": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"e6c49a2e-9931-4ff4-aaab-9235d12e010f\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "b5f34efa-8a2e-4b0f-a6b1-6696d9ae3bbc",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только вёрстка",
+              "quote": "От вас нужна только вёрстка"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ed299d18-c390-4cad-ad20-d91915598e64": [
+    {
+      "message_id": "6f34c6f2-56c0-4d4b-9962-83b34e99eacb",
+      "input": "От студии нужна только вёрстка",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"6f34c6f2-56c0-4d4b-9962-83b34e99eacb\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "b767297c-fc85-43db-b5e3-8fdcdfd3af7f",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только вёрстка",
+              "quote": "От студии нужна только вёрстка"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "3ad353a9-9819-4878-9d9e-f9fe7ee28f8e": [
+    {
+      "message_id": "59dea619-e173-4e19-af2d-3a8467f3bda8",
+      "input": "Макеты согласованы. Нужно собрать по ним страницу в HTML и CSS",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"59dea619-e173-4e19-af2d-3a8467f3bda8\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "3ff41db1-9520-436c-9355-21999034eeab",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только вёрстка",
+              "quote": "Нужно собрать по ним страницу в HTML и CSS"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "0afd36df-f23d-4ada-a389-00b0651b6660": [
+    {
+      "message_id": "9c6e2ac2-3635-40c8-aea2-18a466bb5678",
+      "input": "Вёрстку сделает наша команда. У вас заказываем только дизайн",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"9c6e2ac2-3635-40c8-aea2-18a466bb5678\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "32221148-cda5-439a-9c8f-726c56df1b05",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только дизайн",
+              "quote": "У вас заказываем только дизайн"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "4bc2d025-3723-4b70-9d66-99580488e6a7": [
+    {
+      "message_id": "5d01c66d-f640-4237-9f7f-24f65966f571",
+      "input": "Нужно и нарисовать макеты, и сверстать по ним страницу",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"5d01c66d-f640-4237-9f7f-24f65966f571\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "7b4b3665-e4eb-44bf-94f5-64717f059640",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Дизайн и вёрстка",
+              "quote": "Нужно и нарисовать макеты, и сверстать по ним страницу"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "21376747-ea37-4b8d-85e9-f73712bb92f2": [
+    {
+      "message_id": "126df093-ebd6-482f-92a5-e391f72415ee",
+      "input": "Макеты уже лежат в Figma. Что поручим студии, решим завтра",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"undecided\", \"message_id\": \"126df093-ebd6-482f-92a5-e391f72415ee\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "fae2eb07-69ad-4c74-9bc4-2f854ce6fbeb",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "48780573-b3aa-4d7b-8853-44e6efcb0d78": [
+    {
+      "message_id": "9a1156f8-bebb-44d5-9211-101e97628fe9",
+      "input": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"9a1156f8-bebb-44d5-9211-101e97628fe9\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "92bede56-cb43-42c5-9917-ff5082b95b8e",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только вёрстка",
+              "quote": "От вас нужна только вёрстка"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "6d7d81b2-9348-4437-b0bb-994800bd64fa": [
+    {
+      "message_id": "213b429e-a149-4f78-9a43-d41339fadc3b",
+      "input": "От студии нужна только вёрстка",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"213b429e-a149-4f78-9a43-d41339fadc3b\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "bda01187-c7c5-4ee9-943f-cbe55bb07062",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только вёрстка",
+              "quote": "От студии нужна только вёрстка"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "2e6c5f43-7c7b-43e8-9b74-c799742a7567": [
+    {
+      "message_id": "c8fd390c-3e65-4d87-b42f-535fe804a391",
+      "input": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"c8fd390c-3e65-4d87-b42f-535fe804a391\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "adc57335-822b-4356-86ef-5c0ef819bb05",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только вёрстка",
+              "quote": "От вас нужна только вёрстка."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "638ea8fe-2848-4376-a7a2-e337f14ae966": [
+    {
+      "message_id": "77c5d526-2b3f-4bc4-9399-c08ffc2e7013",
+      "input": "От студии нужна только вёрстка.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"77c5d526-2b3f-4bc4-9399-c08ffc2e7013\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "978d0f39-188e-43ff-bed7-b2ef3c6b18ff",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только вёрстка",
+              "quote": "От студии нужна только вёрстка."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "4beeb33e-d00b-42b7-ba9a-70693fde0b08": [
+    {
+      "message_id": "fbe3367d-4062-477e-9aa5-1f2ee07e4bf8",
+      "input": "Эскизы утверждены. Превратите их в работающую веб-страницу.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"fbe3367d-4062-477e-9aa5-1f2ee07e4bf8\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "60a0fd49-6ce0-4b3d-a350-e0621ec6dc2e",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только вёрстка",
+              "quote": "Превратите их в работающую веб-страницу."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ba27ab5d-0c35-4a1c-a077-d5f6a01a5933": [
+    {
+      "message_id": "8376c093-4808-44fd-a626-9ecb98a0a170",
+      "input": "HTML и CSS напишем сами. От вас ждём визуальную концепцию страницы.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"undecided\", \"message_id\": \"8376c093-4808-44fd-a626-9ecb98a0a170\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "5c35b712-8ad2-4cee-86af-f1bf3d54915b",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Только дизайн",
+              "quote": "От вас ждём визуальную концепцию страницы."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "3990af36-ceb0-4e32-9562-5097d732b042": [
+    {
+      "message_id": "927b5f76-dd09-4eaf-8253-66a21be294db",
+      "input": "Готовим страницу нового курса.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"927b5f76-dd09-4eaf-8253-66a21be294db\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "7e7860bb-6e9e-4f56-9c3f-6eab99fe88e6",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:7b",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "diskBytes": 4683087332,
+  "loadedBytes": 4740716952,
+  "gpuBytes": 4740716952,
+  "context": 4096,
+  "workerCardTimesMs": {
+    "cold": 11433,
+    "warmMedian": 8381,
+    "warmMin": 7363,
+    "warmMax": 9380
+  }
+}

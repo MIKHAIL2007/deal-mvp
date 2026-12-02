@@ -1,0 +1,183 @@
+[
+  {
+    "steps": [
+      {
+        "input": "Нужна страница фотовыставки. На первом экране разместите фотографию старого телефона и часы работы галереи.",
+        "mode": "live",
+        "model": "qwen2.5:3b",
+        "status": "suggested",
+        "message_id": "a58bd492-862b-4d63-841d-1b933b21882f",
+        "request_id": "1fa41af2-ecef-440b-9d27-488702cddc41",
+        "fields": {
+          "formats": "Телефон"
+        },
+        "question": "",
+        "beforeConfirmation": {
+          "version": 1,
+          "brief": {}
+        },
+        "studioBefore": {
+          "version": 1,
+          "brief": {}
+        }
+      },
+      {
+        "input": "Заказываем только дизайн. Подготовьте два макета: для смартфона и для ноутбука.",
+        "mode": "live",
+        "model": "qwen2.5:3b",
+        "status": "suggested",
+        "message_id": "ef87f828-6155-4700-85c6-7b3686cde33b",
+        "request_id": "72aa4d73-7665-4bee-9431-a77ea20a7ca3",
+        "fields": {
+          "work": "Только дизайн",
+          "formats": "Телефон и компьютер"
+        },
+        "question": "",
+        "beforeConfirmation": {
+          "version": 1,
+          "brief": {}
+        },
+        "studioBefore": {
+          "version": 1,
+          "brief": {}
+        },
+        "confirmed": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн",
+            "formats": "Телефон и компьютер"
+          }
+        }
+      },
+      {
+        "input": "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+        "mode": "live",
+        "model": "qwen2.5:3b",
+        "status": "suggested",
+        "message_id": "aeb9c069-7f47-43f4-a9df-73b6ab38dd96",
+        "request_id": "d4bd734a-382c-4f20-99c7-cbc12668d48f",
+        "fields": {
+          "formats": "Компьютер"
+        },
+        "question": "",
+        "beforeConfirmation": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн",
+            "formats": "Телефон и компьютер"
+          }
+        },
+        "studioBefore": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн",
+            "formats": "Телефон и компьютер"
+          }
+        },
+        "confirmed": {
+          "version": 3,
+          "brief": {
+            "work": "Только дизайн",
+            "formats": "Компьютер"
+          }
+        }
+      }
+    ],
+    "run": "ff75f20d-3147-46fc-a18f-953c1120aaa9",
+    "draft": {
+      "initial": "Только дизайн. Макеты: компьютер.",
+      "afterIncludes": "Только дизайн. Макеты: компьютер.\nНужна страница фотовыставки.\nНа первом экране разместите фотографию старого телефона и часы работы галереи."
+    },
+    "final": {
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Только дизайн. Макеты: компьютер.\nНужна страница фотовыставки.\nНа первом экране разместите фотографию старого телефона и часы работы галереи.",
+        "cents": 28750,
+        "due": "2026-12-12"
+      },
+      "accepted": 1,
+      "acceptedBrief": {
+        "work": "Только дизайн",
+        "formats": "Компьютер"
+      },
+      "cards": {
+        "client": "Принятое предложение\nВерсия 1\n\nСогласуемые работы\n\nТолько дизайн. Макеты: компьютер.\nНужна страница фотовыставки.\nНа первом экране разместите фотографию старого телефона и часы работы галереи.\n\nЦена заказа\n287,50 €\nДата сдачи\n12 декабря 2026 г.\nАнна приняла версию 1",
+        "studio": "Принятое предложение\nВерсия 1\n\nСогласуемые работы\n\nТолько дизайн. Макеты: компьютер.\nНужна страница фотовыставки.\nНа первом экране разместите фотографию старого телефона и часы работы галереи.\n\nЦена заказа\n287,50 €\nДата сдачи\n12 декабря 2026 г.\nАнна приняла версию 1"
+      }
+    }
+  },
+  {
+    "steps": [
+      {
+        "input": "Нужна страница фотовыставки. На первом экране разместите фотографию старого телефона и часы работы галереи.",
+        "mode": "live",
+        "model": "qwen2.5:3b",
+        "status": "suggested",
+        "message_id": "2c080b2f-f79f-469a-8efa-d8747ba27c77",
+        "request_id": "cb2bda7f-48fc-4b78-a467-e79416c79772",
+        "fields": {
+          "formats": "Телефон"
+        },
+        "question": "",
+        "beforeConfirmation": {
+          "version": 1,
+          "brief": {}
+        },
+        "studioBefore": {
+          "version": 1,
+          "brief": {}
+        }
+      }
+    ],
+    "run": "c776dbe8-3c66-4117-ac9e-d7314eeab207"
+  },
+  {
+    "steps": [
+      {
+        "input": "Нужна страница ремонтной мастерской. В каталоге покажите фото ноутбука и укажите стоимость замены батареи.",
+        "mode": "live",
+        "model": "qwen2.5:3b",
+        "status": "suggested",
+        "message_id": "14af2b43-8539-42e7-93bc-0c80271bd285",
+        "request_id": "bcdc18d1-39d9-4b15-8c05-621216c1ac8d",
+        "fields": {
+          "formats": "Компьютер"
+        },
+        "question": "",
+        "beforeConfirmation": {
+          "version": 1,
+          "brief": {}
+        },
+        "studioBefore": {
+          "version": 1,
+          "brief": {}
+        }
+      }
+    ],
+    "run": "0c6ed4e7-4b3f-48a8-ad5c-826bafd54bba"
+  },
+  {
+    "steps": [
+      {
+        "input": "На макете для ноутбука покажите фотографию телефона.",
+        "mode": "live",
+        "model": "qwen2.5:3b",
+        "status": "suggested",
+        "message_id": "37fb6b52-118f-4f22-a1f2-74c3159bc4f2",
+        "request_id": "4352946f-b6e8-45da-815b-2d441490a1d8",
+        "fields": {},
+        "question": "Какую тему выбираем для этой страницы — светлую или тёмную?",
+        "beforeConfirmation": {
+          "version": 1,
+          "brief": {}
+        },
+        "studioBefore": {
+          "version": 1,
+          "brief": {}
+        }
+      }
+    ],
+    "run": "f171a80f-f951-445e-821b-690062d703ec"
+  }
+]

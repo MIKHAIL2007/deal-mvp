@@ -1,0 +1,449 @@
+[
+  {
+    "id": "photo",
+    "iteration": 1,
+    "run_id": "71b35c86-7f7c-472e-8d1a-1187f88bf139",
+    "input": "На главной покажите фотографию мастера с ноутбуком в руках.",
+    "expected": {},
+    "fields": {},
+    "matched": true,
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "message_id": "3e1312ff-0aa5-4faf-a347-f174a29507f8",
+    "analysis_id": "a6231230-05b2-433e-8a05-5e82cbb57d8a",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"3e1312ff-0aa5-4faf-a347-f174a29507f8\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"3e1312ff-0aa5-4faf-a347-f174a29507f8\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"3e1312ff-0aa5-4faf-a347-f174a29507f8\" }"
+      },
+      {
+        "question": "На главной покажите фотографию мастера с [ноутбуком] в руках.",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"page content\",\n  \"message_id\": \"3e1312ff-0aa5-4faf-a347-f174a29507f8\"\n}"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    },
+    "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nДля каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    }
+  },
+  {
+    "id": "mixed",
+    "iteration": 1,
+    "run_id": "ca967c25-b9c4-42c9-a54c-48ddfa2cf2c2",
+    "input": "Для телефона нужен макет с фотографией рабочего ноутбука. В шапке укажите часы выдачи заказов.",
+    "expected": {
+      "formats": "Телефон"
+    },
+    "fields": {
+      "formats": "Телефон"
+    },
+    "matched": true,
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "message_id": "322c3e3d-97d7-41bf-8f9d-3fc1527121e0",
+    "analysis_id": "6338c5de-d59a-42cd-947a-a04ca907867c",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"322c3e3d-97d7-41bf-8f9d-3fc1527121e0\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"322c3e3d-97d7-41bf-8f9d-3fc1527121e0\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"322c3e3d-97d7-41bf-8f9d-3fc1527121e0\" }"
+      },
+      {
+        "question": "Для [телефона] нужен макет с «…» . В шапке укажите часы выдачи заказов.",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"322c3e3d-97d7-41bf-8f9d-3fc1527121e0\"\n}"
+      },
+      {
+        "question": "фотографией рабочего [ноутбука]",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"322c3e3d-97d7-41bf-8f9d-3fc1527121e0\"\n}"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    },
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nФорматы\nТелефон\nДля телефона нужен макет с фотографией рабочего ноутбука. В шапке укажите часы выдачи заказов.\nВнести в бриф\nОтклонить",
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "formats": "Телефон"
+        },
+        "displayed": {
+          "formats": "Телефон",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "formats": "Телефон"
+        },
+        "displayed": {
+          "formats": "Телефон",
+          "work": "Не указано"
+        }
+      }
+    }
+  },
+  {
+    "id": "work",
+    "iteration": 1,
+    "run_id": "4f63d97b-8474-4384-8822-268c5d006cf2",
+    "input": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка.",
+    "expected": {
+      "work": "Только вёрстка"
+    },
+    "fields": {
+      "work": "Только дизайн"
+    },
+    "matched": false,
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "message_id": "3db3c616-2528-49fc-b762-acfe7420839b",
+    "analysis_id": "979ef1ba-9738-4122-aa4e-b9f6c576bd17",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"3db3c616-2528-49fc-b762-acfe7420839b\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"design only (explicitly)\", \"message_id\": \"3db3c616-2528-49fc-b762-acfe7420839b\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"3db3c616-2528-49fc-b762-acfe7420839b\" }"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    },
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько дизайн\nДизайн у нас уже есть в Figma. От вас нужна только вёрстка.\nВнести в бриф\nОтклонить",
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    }
+  },
+  {
+    "id": "work",
+    "iteration": 2,
+    "run_id": "842cf9b4-b716-4376-9300-71edfa9b9452",
+    "input": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка.",
+    "expected": {
+      "work": "Только вёрстка"
+    },
+    "fields": {
+      "work": "Только дизайн"
+    },
+    "matched": false,
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "message_id": "ecc3c1ca-aad6-486a-8d8e-5f87e2afe971",
+    "analysis_id": "954a2501-f902-4c42-a549-1299af695ce8",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"ecc3c1ca-aad6-486a-8d8e-5f87e2afe971\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"design only (explicitly)\", \"message_id\": \"ecc3c1ca-aad6-486a-8d8e-5f87e2afe971\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"ecc3c1ca-aad6-486a-8d8e-5f87e2afe971\" }"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    },
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько дизайн\nДизайн у нас уже есть в Figma. От вас нужна только вёрстка.\nВнести в бриф\nОтклонить",
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    }
+  },
+  {
+    "id": "work-control",
+    "iteration": 1,
+    "run_id": "17f2fd9f-94fe-4798-9529-ba50e758bc56",
+    "input": "От студии нужна только вёрстка.",
+    "expected": {
+      "work": "Только вёрстка"
+    },
+    "fields": {
+      "work": "Только дизайн"
+    },
+    "matched": false,
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "message_id": "359bf2b7-621a-4d0a-b09a-0d87f98a8073",
+    "analysis_id": "3b1acf1b-24c7-47f4-9ad7-84f4ef9be120",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"359bf2b7-621a-4d0a-b09a-0d87f98a8073\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"design only (explicitly)\", \"message_id\": \"359bf2b7-621a-4d0a-b09a-0d87f98a8073\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"359bf2b7-621a-4d0a-b09a-0d87f98a8073\" }"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    },
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько дизайн\nОт студии нужна только вёрстка.\nВнести в бриф\nОтклонить",
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    }
+  },
+  {
+    "id": "work-control",
+    "iteration": 2,
+    "run_id": "fa54fe75-11c4-4df0-bc7c-262e660bcd0a",
+    "input": "От студии нужна только вёрстка.",
+    "expected": {
+      "work": "Только вёрстка"
+    },
+    "fields": {
+      "work": "Только дизайн"
+    },
+    "matched": false,
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "message_id": "719c018d-911e-4bab-836f-f28e1150e224",
+    "analysis_id": "05d80db7-4c40-4b60-9574-265238675816",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"719c018d-911e-4bab-836f-f28e1150e224\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"design only (explicitly)\", \"message_id\": \"719c018d-911e-4bab-836f-f28e1150e224\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"719c018d-911e-4bab-836f-f28e1150e224\" }"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    },
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько дизайн\nОт студии нужна только вёрстка.\nВнести в бриф\nОтклонить",
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": {
+          "formats": "Не указано",
+          "work": "Не указано"
+        }
+      }
+    }
+  }
+]

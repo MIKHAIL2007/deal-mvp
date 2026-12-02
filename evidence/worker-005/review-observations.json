@@ -1,0 +1,447 @@
+[
+  {
+    "run_id": "887a0a90-e55d-44ff-acb4-2c6d38de33fe",
+    "input": "Нужен промолендинг курса керамики. На первом экране обязательно покажите расписание занятий и форму записи",
+    "message_id": "a0026ee1-f2db-41a8-89be-def89f1f5c53",
+    "request_id": "60e73e2a-b00a-482e-9739-0960d7ef10ab",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [],
+    "question": "Какие работы включить в заказ: дизайн, вёрстку или оба этапа?",
+    "before": {
+      "version": 0,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "887a0a90-e55d-44ff-acb4-2c6d38de33fe",
+    "input": "Сделайте макет только для смартфона",
+    "message_id": "967c275b-29d6-42c6-948b-181291737f25",
+    "request_id": "e2ca9673-d4ab-4ca9-ad1e-1493c64334c1",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Телефон",
+        "quote": "Сделайте макет только для смартфона"
+      }
+    ],
+    "question": "",
+    "before": {
+      "version": 1,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "887a0a90-e55d-44ff-acb4-2c6d38de33fe",
+    "applied": "e2ca9673-d4ab-4ca9-ad1e-1493c64334c1",
+    "client": {
+      "version": 2,
+      "brief": {
+        "formats": "Телефон"
+      }
+    },
+    "studio": {
+      "version": 2,
+      "brief": {
+        "formats": "Телефон"
+      }
+    }
+  },
+  {
+    "run_id": "887a0a90-e55d-44ff-acb4-2c6d38de33fe",
+    "input": "Добавьте ещё макет для компьютера",
+    "message_id": "16f6b60f-5a16-4fde-8690-8b4987d502ff",
+    "request_id": "4df9f4f4-b9d6-4257-9cd8-ddafedd44b27",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Телефон и компьютер",
+        "quote": "Добавьте ещё макет для компьютера"
+      }
+    ],
+    "question": "",
+    "before": {
+      "version": 2,
+      "brief": {
+        "formats": "Телефон"
+      }
+    },
+    "pending": {
+      "version": 2,
+      "brief": {
+        "formats": "Телефон"
+      }
+    },
+    "studioPending": {
+      "version": 2,
+      "brief": {
+        "formats": "Телефон"
+      }
+    }
+  },
+  {
+    "run_id": "887a0a90-e55d-44ff-acb4-2c6d38de33fe",
+    "applied": "4df9f4f4-b9d6-4257-9cd8-ddafedd44b27",
+    "client": {
+      "version": 3,
+      "brief": {
+        "formats": "Телефон и компьютер"
+      }
+    },
+    "studio": {
+      "version": 3,
+      "brief": {
+        "formats": "Телефон и компьютер"
+      }
+    }
+  },
+  {
+    "run_id": "dee018a2-2885-441c-9e31-7bc3469cb175",
+    "input": "В верхней части страницы разместите программу и кнопку регистрации",
+    "message_id": "43b9d56a-ee42-4fbe-9b1a-7b1a59341e2b",
+    "request_id": "34b37635-8cf0-4365-823e-351f37257aad",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [],
+    "question": "Какую тему выбираем для этой страницы — светлую или тёмную?",
+    "before": {
+      "version": 0,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "7865cb26-505e-4640-a27e-46d648a39c8c",
+    "input": "Сразу под обложкой поставьте календарь мастер-классов, а ниже оставьте место для отзывов.",
+    "message_id": "5e81272a-96cd-47f7-825c-98cf15f12f66",
+    "request_id": "0ae8c804-3816-48eb-a29f-f62d3bb627c4",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [],
+    "question": "Какую тему выбираем для этой страницы — светлую или тёмную?",
+    "before": {
+      "version": 0,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "1f09fecd-e346-4d4b-a362-f8bb815a9666",
+    "input": "В шапке укажите номер телефона мастерской и часы приёма звонков.",
+    "message_id": "7aa7533a-5b05-402c-ac21-2bb5a2d0dcb4",
+    "request_id": "a5c529d5-845b-4c85-9012-4caacb6ee154",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [],
+    "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "before": {
+      "version": 0,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "aa49a309-2e50-4f86-bb9b-b57c14a3e246",
+    "input": "Нужен промолендинг курса керамики. На первом экране обязательно покажите расписание занятий и форму записи",
+    "message_id": "6484744a-5971-40b9-960a-136aeac65639",
+    "request_id": "06d7fc1a-0a5c-427d-8b76-180692049501",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [],
+    "question": "Какие работы включить в заказ: дизайн, вёрстку или оба этапа?",
+    "before": {
+      "version": 0,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "aa49a309-2e50-4f86-bb9b-b57c14a3e246",
+    "input": "Только дизайн. Сделайте макет для смартфона.",
+    "message_id": "f98ad8eb-e9fa-48c6-8339-6f4919685040",
+    "request_id": "b6805bc6-073a-4372-a3ec-0daeacd1b028",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [
+      {
+        "field": "work",
+        "value": "Только дизайн",
+        "quote": "Только дизайн. Сделайте макет для смартфона."
+      },
+      {
+        "field": "formats",
+        "value": "Телефон",
+        "quote": "Только дизайн. Сделайте макет для смартфона."
+      }
+    ],
+    "question": "",
+    "before": {
+      "version": 1,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "aa49a309-2e50-4f86-bb9b-b57c14a3e246",
+    "applied": "b6805bc6-073a-4372-a3ec-0daeacd1b028",
+    "client": {
+      "version": 2,
+      "brief": {
+        "work": "Только дизайн",
+        "formats": "Телефон"
+      }
+    },
+    "studio": {
+      "version": 2,
+      "brief": {
+        "work": "Только дизайн",
+        "formats": "Телефон"
+      }
+    }
+  },
+  {
+    "run_id": "aa49a309-2e50-4f86-bb9b-b57c14a3e246",
+    "original": "Нужен промолендинг курса керамики. На первом экране обязательно покажите расписание занятий и форму записи",
+    "initialDraft": "Только дизайн. Макеты: телефон.",
+    "sourceFragments": [
+      "Нужен промолендинг курса керамики.",
+      "На первом экране обязательно покажите расписание занятий и форму записи"
+    ],
+    "assembledDraft": "Только дизайн. Макеты: телефон.\nНужен промолендинг курса керамики.\nНа первом экране обязательно покажите расписание занятий и форму записи",
+    "edited": "Только дизайн. Макеты: телефон.\nНужен промолендинг курса керамики.\nНа первом экране обязательно покажите расписание занятий и форму записи\nПередача макета в Figma."
+  },
+  {
+    "run_id": "aa49a309-2e50-4f86-bb9b-b57c14a3e246",
+    "accepted": {
+      "version": 1,
+      "briefVersion": 2,
+      "scope": "Только дизайн. Макеты: телефон.\nНужен промолендинг курса керамики.\nНа первом экране обязательно покажите расписание занятий и форму записи\nПередача макета в Figma.",
+      "cents": 26550,
+      "due": "2026-12-11"
+    },
+    "clientVersion": 1,
+    "studioVersion": 1
+  },
+  {
+    "run_id": "21d4fc4d-ca76-4b1a-931e-8eff753edc76",
+    "input": "Готовим страницу выставки линогравюры. Покажите карту залов и часы открытия. Нужен макет только для компьютера.",
+    "message_id": "d292e1fc-f844-4dcc-a655-712f1b164489",
+    "request_id": "96ddc121-dcad-43a7-a1a2-6395a23ccdc2",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Компьютер",
+        "quote": "Готовим страницу выставки линогравюры. Покажите карту залов и часы открытия. Нужен макет только для компьютера."
+      }
+    ],
+    "question": "",
+    "before": {
+      "version": 0,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "21d4fc4d-ca76-4b1a-931e-8eff753edc76",
+    "applied": "96ddc121-dcad-43a7-a1a2-6395a23ccdc2",
+    "client": {
+      "version": 2,
+      "brief": {
+        "formats": "Компьютер"
+      }
+    },
+    "studio": {
+      "version": 2,
+      "brief": {
+        "formats": "Компьютер"
+      }
+    }
+  },
+  {
+    "run_id": "21d4fc4d-ca76-4b1a-931e-8eff753edc76",
+    "input": "Передумали. Оставьте только версию для смартфона.",
+    "message_id": "8015176f-327a-4581-bd18-f0446c7346a5",
+    "request_id": "6b362c98-f460-47d0-b9b0-78881a1a95ed",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Телефон",
+        "quote": "Передумали. Оставьте только версию для смартфона."
+      }
+    ],
+    "question": "",
+    "before": {
+      "version": 2,
+      "brief": {
+        "formats": "Компьютер"
+      }
+    },
+    "pending": {
+      "version": 2,
+      "brief": {
+        "formats": "Компьютер"
+      }
+    },
+    "studioPending": {
+      "version": 2,
+      "brief": {
+        "formats": "Компьютер"
+      }
+    }
+  },
+  {
+    "run_id": "21d4fc4d-ca76-4b1a-931e-8eff753edc76",
+    "applied": "6b362c98-f460-47d0-b9b0-78881a1a95ed",
+    "client": {
+      "version": 3,
+      "brief": {
+        "formats": "Телефон"
+      }
+    },
+    "studio": {
+      "version": 3,
+      "brief": {
+        "formats": "Телефон"
+      }
+    }
+  },
+  {
+    "run_id": "21d4fc4d-ca76-4b1a-931e-8eff753edc76",
+    "original": "Готовим страницу выставки линогравюры. Покажите карту залов и часы открытия. Нужен макет только для компьютера.",
+    "initialDraft": "Макеты: телефон.",
+    "sourceFragments": [
+      "Готовим страницу выставки линогравюры.",
+      "Покажите карту залов и часы открытия.",
+      "Нужен макет только для компьютера."
+    ],
+    "assembledDraft": "Макеты: телефон.\nГотовим страницу выставки линогравюры.\nПокажите карту залов и часы открытия.",
+    "edited": "Макеты: телефон.\nГотовим страницу выставки линогравюры.\nПокажите карту залов и часы открытия.\nПередача макета куратору выставки."
+  },
+  {
+    "run_id": "21d4fc4d-ca76-4b1a-931e-8eff753edc76",
+    "accepted": {
+      "version": 1,
+      "briefVersion": 3,
+      "scope": "Макеты: телефон.\nГотовим страницу выставки линогравюры.\nПокажите карту залов и часы открытия.\nПередача макета куратору выставки.",
+      "cents": 31000,
+      "due": "2026-12-11"
+    },
+    "clientVersion": 1,
+    "studioVersion": 1
+  },
+  {
+    "run_id": "24aaff31-d944-4dc2-8455-e193bdf14100",
+    "input": "Готовим страницу открытой мастерской.",
+    "message_id": "47220b63-c4bd-4546-bd37-ccbe43153fd9",
+    "request_id": "34eb1dc2-d82b-4db5-a559-26ab17325f2f",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "changes": [],
+    "question": "Какие работы включить в заказ: дизайн, вёрстку или оба этапа?",
+    "before": {
+      "version": 0,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "24aaff31-d944-4dc2-8455-e193bdf14100",
+    "clientSources": [
+      {
+        "id": "light",
+        "project": "Лекции о свете",
+        "studio": "Бюро Пиксель"
+      },
+      {
+        "id": "still",
+        "project": "Атлас звука",
+        "studio": "Мастерская Линия"
+      }
+    ],
+    "shared": [
+      {
+        "id": "light",
+        "label": "Обычно выбираю светлый фон"
+      }
+    ],
+    "privacyChecked": [
+      "studio DOM",
+      "studio API",
+      "Ollama payloads"
+    ],
+    "wireCount": 4
+  }
+]

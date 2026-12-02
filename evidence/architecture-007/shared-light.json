@@ -1,0 +1,260 @@
+{
+  "run_id": "85129e8a-7e6c-4ee4-b22e-7ae6e569edb5",
+  "label": "shared-light",
+  "steps": [
+    {
+      "input": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов.",
+      "model": "qwen2.5:3b",
+      "mode": "live",
+      "message_id": "9ad610f8-3afd-4eb4-b4da-6635459bc37e",
+      "analysis_id": "c5b22b54-9b82-4ce1-b275-e3798472af36",
+      "replies": [
+        {
+          "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"Обычно выбираю светлый фон\"}],\"previous_question\":null}\nLATEST statement: «Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов.»\nQuestion about the LATEST statement: What color theme is explicitly chosen?\nOptions: unspecified OR undecided OR dark OR light",
+          "reply": {
+            "model": "qwen2.5:3b",
+            "content": "{ \"answer\": \"unspecified\", \"message_id\": \"9ad610f8-3afd-4eb4-b4da-6635459bc37e\" }"
+          }
+        },
+        {
+          "input": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов.",
+          "reply": {
+            "model": "qwen2.5:3b",
+            "content": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"9ad610f8-3afd-4eb4-b4da-6635459bc37e\"\n}"
+          }
+        },
+        {
+          "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"Обычно выбираю светлый фон\"}],\"previous_question\":null}\nLATEST statement: «Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "reply": {
+            "model": "qwen2.5:3b",
+            "content": "{ \"answer\": \"unspecified\", \"message_id\": \"9ad610f8-3afd-4eb4-b4da-6635459bc37e\" }"
+          }
+        }
+      ],
+      "expected": "Только дизайн",
+      "fields": [
+        {
+          "field": "work",
+          "value": "Только дизайн",
+          "quote": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов."
+        }
+      ],
+      "before": {
+        "client": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        },
+        "studio": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        }
+      },
+      "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько дизайн\nГотовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов.\nВнести в бриф\nОтклонить",
+      "decision": "apply",
+      "after": {
+        "client": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн"
+          },
+          "displayed": "Только дизайн"
+        },
+        "studio": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн"
+          },
+          "displayed": "Только дизайн"
+        }
+      }
+    },
+    {
+      "input": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов.",
+      "model": "qwen2.5:3b",
+      "mode": "live",
+      "message_id": "73f18e91-d4c2-419e-a099-ce7b1e0b7c86",
+      "analysis_id": "2ad9bcc1-153d-40e5-81fd-f0bd1c912337",
+      "replies": [
+        {
+          "input": "Background (reference only): {\"brief\":{\"work\":\"Только дизайн\"},\"preferences\":[{\"id\":\"light\",\"label\":\"Обычно выбираю светлый фон\"}],\"previous_question\":null}\nLATEST statement: «Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов.»\nQuestion about the LATEST statement: What color theme is explicitly chosen?\nOptions: unspecified OR undecided OR dark OR light",
+          "reply": {
+            "model": "qwen2.5:3b",
+            "content": "{ \"answer\": \"light\", \"message_id\": \"73f18e91-d4c2-419e-a099-ce7b1e0b7c86\" }"
+          }
+        },
+        {
+          "input": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов.",
+          "reply": {
+            "model": "qwen2.5:3b",
+            "content": "{\n  \"answer\": \"Только вёрстка\",\n  \"message_id\": \"73f18e91-d4c2-419e-a099-ce7b1e0b7c86\"\n}"
+          }
+        },
+        {
+          "input": "Background (reference only): {\"brief\":{\"work\":\"Только дизайн\"},\"preferences\":[{\"id\":\"light\",\"label\":\"Обычно выбираю светлый фон\"}],\"previous_question\":null}\nLATEST statement: «Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "reply": {
+            "model": "qwen2.5:3b",
+            "content": "{ \"answer\": \"unspecified\", \"message_id\": \"73f18e91-d4c2-419e-a099-ce7b1e0b7c86\" }"
+          }
+        }
+      ],
+      "expected": "Только вёрстка",
+      "fields": [
+        {
+          "field": "theme",
+          "value": "Светлая",
+          "quote": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов."
+        },
+        {
+          "field": "work",
+          "value": "Только вёрстка",
+          "quote": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов."
+        }
+      ],
+      "before": {
+        "client": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн"
+          },
+          "displayed": "Только дизайн"
+        },
+        "studio": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн"
+          },
+          "displayed": "Только дизайн"
+        }
+      },
+      "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nТема\nСветлая\nСостав работ\nТолько вёрстка\nМакеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов.\nВнести в бриф\nОтклонить",
+      "decision": "decline",
+      "after": {
+        "client": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн"
+          },
+          "displayed": "Только дизайн"
+        },
+        "studio": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн"
+          },
+          "displayed": "Только дизайн"
+        }
+      }
+    },
+    {
+      "input": "От студии нужна только вёрстка.",
+      "model": "qwen2.5:3b",
+      "mode": "live",
+      "message_id": "cf57373c-0947-4c6f-9aad-1d666280b546",
+      "analysis_id": "19347ef0-0f4e-4631-84d0-ca1244c25696",
+      "replies": [
+        {
+          "input": "Background (reference only): {\"brief\":{\"work\":\"Только дизайн\"},\"preferences\":[{\"id\":\"light\",\"label\":\"Обычно выбираю светлый фон\"}],\"previous_question\":null}\nLATEST statement: «От студии нужна только вёрстка.»\nQuestion about the LATEST statement: What color theme is explicitly chosen?\nOptions: unspecified OR undecided OR dark OR light",
+          "reply": {
+            "model": "qwen2.5:3b",
+            "content": "{ \"answer\": \"unspecified\", \"message_id\": \"cf57373c-0947-4c6f-9aad-1d666280b546\" }"
+          }
+        },
+        {
+          "input": "От студии нужна только вёрстка.",
+          "reply": {
+            "model": "qwen2.5:3b",
+            "content": "{ \"answer\": \"Только вёрстка\", \"message_id\": \"cf57373c-0947-4c6f-9aad-1d666280b546\" }"
+          }
+        },
+        {
+          "input": "Background (reference only): {\"brief\":{\"work\":\"Только дизайн\"},\"preferences\":[{\"id\":\"light\",\"label\":\"Обычно выбираю светлый фон\"}],\"previous_question\":null}\nLATEST statement: «От студии нужна только вёрстка.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "reply": {
+            "model": "qwen2.5:3b",
+            "content": "{ \"answer\": \"unspecified\", \"message_id\": \"cf57373c-0947-4c6f-9aad-1d666280b546\" }"
+          }
+        }
+      ],
+      "expected": "Только вёрстка",
+      "fields": [
+        {
+          "field": "work",
+          "value": "Только вёрстка",
+          "quote": "От студии нужна только вёрстка."
+        }
+      ],
+      "before": {
+        "client": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн"
+          },
+          "displayed": "Только дизайн"
+        },
+        "studio": {
+          "version": 2,
+          "brief": {
+            "work": "Только дизайн"
+          },
+          "displayed": "Только дизайн"
+        }
+      },
+      "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nОт студии нужна только вёрстка.\nВнести в бриф\nОтклонить",
+      "decision": "apply",
+      "after": {
+        "client": {
+          "version": 3,
+          "brief": {
+            "work": "Только вёрстка"
+          },
+          "displayed": "Только вёрстка"
+        },
+        "studio": {
+          "version": 3,
+          "brief": {
+            "work": "Только вёрстка"
+          },
+          "displayed": "Только вёрстка"
+        }
+      }
+    }
+  ],
+  "shared": [
+    {
+      "id": "light",
+      "label": "Обычно выбираю светлый фон"
+    }
+  ],
+  "initialDraft": "Только вёрстка.",
+  "final": {
+    "client": {
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Только вёрстка.\nДобавьте расписание показов.",
+        "cents": 32000,
+        "due": "2026-12-11"
+      },
+      "accepted": 1,
+      "acceptedBrief": {
+        "work": "Только вёрстка"
+      },
+      "card": "Принятое предложение\nВерсия 1\n\nСогласуемые работы\n\nТолько вёрстка.\nДобавьте расписание показов.\n\nЦена заказа\n320 €\nДата сдачи\n11 декабря 2026 г.\nАнна приняла версию 1"
+    },
+    "studio": {
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Только вёрстка.\nДобавьте расписание показов.",
+        "cents": 32000,
+        "due": "2026-12-11"
+      },
+      "accepted": 1,
+      "acceptedBrief": {
+        "work": "Только вёрстка"
+      },
+      "card": "Принятое предложение\nВерсия 1\n\nСогласуемые работы\n\nТолько вёрстка.\nДобавьте расписание показов.\n\nЦена заказа\n320 €\nДата сдачи\n11 декабря 2026 г.\nАнна приняла версию 1"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "run_id": "4afc72bd-50a8-4e7e-a86a-c17c49f53c37",
+  "command": "OLLAMA_MODEL=qwen2.5:3b npm start",
+  "input": "От студии нужна только вёрстка.",
+  "model": "qwen2.5:3b",
+  "mode": "live",
+  "models": [
+    "qwen2.5:3b",
+    "qwen2.5:3b",
+    "qwen2.5:3b"
+  ],
+  "changes": [
+    {
+      "field": "work",
+      "value": "Только вёрстка",
+      "quote": "От студии нужна только вёрстка."
+    }
+  ],
+  "before": {},
+  "after": {
+    "work": "Только вёрстка"
+  },
+  "version": 2
+}

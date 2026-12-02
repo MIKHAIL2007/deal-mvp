@@ -1,0 +1,222 @@
+[
+  {
+    "run_id": "838d10a5-d48a-41dd-aa6d-556881af43f6",
+    "input": "Готовим страницу нового курса.",
+    "analysis_id": "36286959-6088-40dc-a96d-9036df25ee83",
+    "message_id": "19b872dc-389f-4700-8dc8-4a360b1d3951",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Дизайн и вёрстка\", \"message_id\": \"19b872dc-389f-4700-8dc8-4a360b1d3951\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "0af03e72-6524-4305-8f92-94ec62dad5d0",
+    "input": "Готовим страницу нового курса.",
+    "analysis_id": "43cd4717-17d8-42ea-a1b9-49b7e17d7203",
+    "message_id": "9d5313b8-9544-490e-9b44-e0a1a59485e2",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Дизайн и вёрстка\", \"message_id\": \"9d5313b8-9544-490e-9b44-e0a1a59485e2\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "0af03e72-6524-4305-8f92-94ec62dad5d0",
+    "input": "Десктопную версию убираем. Оставьте один макет под экран смартфона.",
+    "analysis_id": "7b15889d-e856-48bf-ba59-0b57b8865a97",
+    "message_id": "14371eb1-95d2-4b1b-9b2a-3122de0057bb",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"14371eb1-95d2-4b1b-9b2a-3122de0057bb\"\n}",
+    "serverWork": null
+  },
+  {
+    "run_id": "74f9e8ac-3a16-455e-9f10-8af73dfe166f",
+    "input": "Сделайте макет только для компьютера.",
+    "analysis_id": "2d7f8219-e267-4fdf-99cc-52d2e55f6f39",
+    "message_id": "3b1519dd-a8f5-49b9-93e6-837a57916854",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"3b1519dd-a8f5-49b9-93e6-837a57916854\"\n}",
+    "serverWork": null
+  },
+  {
+    "run_id": "63f94e31-d0fc-485c-b5cd-95c46f2818e5",
+    "input": "Нужен промолендинг курса керамики. На первом экране обязательно покажите расписание занятий и форму записи",
+    "analysis_id": "c381b37f-5030-43b1-9ed0-dde5d33d56f7",
+    "message_id": "9a894fda-3716-4e92-b000-1b77380bbb58",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Дизайн и вёрстка\", \"message_id\": \"9a894fda-3716-4e92-b000-1b77380bbb58\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "63f94e31-d0fc-485c-b5cd-95c46f2818e5",
+    "input": "Сделайте макет только для смартфона",
+    "analysis_id": "8f2bc495-c368-48d8-952c-f9cb6d3a5fd6",
+    "message_id": "09e27cce-c38a-4bfe-b226-204eb25b044d",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"09e27cce-c38a-4bfe-b226-204eb25b044d\"\n}",
+    "serverWork": null
+  },
+  {
+    "run_id": "63f94e31-d0fc-485c-b5cd-95c46f2818e5",
+    "input": "Добавьте ещё макет для компьютера",
+    "analysis_id": "a39d392d-f4b3-4fa7-930b-0b90bdff3004",
+    "message_id": "c43b3b2c-b9ec-44db-b052-2e438b5c7d25",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"c43b3b2c-b9ec-44db-b052-2e438b5c7d25\"\n}",
+    "serverWork": null
+  },
+  {
+    "run_id": "cabf4594-5cef-4ef0-ac60-2bdc0927d318",
+    "input": "В верхней части страницы разместите программу и кнопку регистрации",
+    "analysis_id": "728c4b3e-5911-4f03-aa93-dd9c497e1bd2",
+    "message_id": "be309278-081b-4f03-ae15-189b23ebe8b0",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"be309278-081b-4f03-ae15-189b23ebe8b0\"\n}",
+    "serverWork": null
+  },
+  {
+    "run_id": "1c0c3937-bc56-4e50-be40-d3ac6793054d",
+    "input": "Сразу под обложкой поставьте календарь мастер-классов, а ниже оставьте место для отзывов.",
+    "analysis_id": "c9e4b80a-152f-4ada-86f6-0311c19752df",
+    "message_id": "0603da88-88f7-497d-9296-57972c2190b8",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{\n  \"answer\": \"Дизайн и вёрстка\",\n  \"message_id\": \"0603da88-88f7-497d-9296-57972c2190b8\"\n}",
+    "serverWork": null
+  },
+  {
+    "run_id": "65057f18-7015-4f7f-806c-899f5489f8ac",
+    "input": "В шапке укажите номер телефона мастерской и часы приёма звонков.",
+    "analysis_id": "a6238a23-cc41-4ae6-b365-0eb4a7b24042",
+    "message_id": "9d8f6c79-1624-4d60-8a2a-0dad36da03de",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Дизайн и вёрстка\", \"message_id\": \"9d8f6c79-1624-4d60-8a2a-0dad36da03de\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "3d378d19-9f08-4005-b684-ca73e3e72fac",
+    "input": "Нужен промолендинг курса керамики. На первом экране обязательно покажите расписание занятий и форму записи",
+    "analysis_id": "4a53d504-4bac-442c-beb9-8c8733117d04",
+    "message_id": "dcabebb3-2165-49f7-81af-24ac55ebd5f8",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Дизайн и вёрстка\", \"message_id\": \"dcabebb3-2165-49f7-81af-24ac55ebd5f8\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "5cd7bd00-aa51-46dd-ba51-b8b6f1845a9f",
+    "input": "Готовим страницу выставки линогравюры. Покажите карту залов и часы открытия. Нужен макет только для компьютера.",
+    "analysis_id": "393dab37-5222-4a6a-b16c-4f1c28a923d2",
+    "message_id": "7158e9c0-ce90-46c5-9ab6-29576a7504dd",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"7158e9c0-ce90-46c5-9ab6-29576a7504dd\"\n}",
+    "serverWork": null
+  },
+  {
+    "run_id": "5cd7bd00-aa51-46dd-ba51-b8b6f1845a9f",
+    "input": "Передумали. Оставьте только версию для смартфона.",
+    "analysis_id": "14d2f505-2c08-4993-bb61-5bcbfb27df58",
+    "message_id": "8e644bc8-b60b-4326-8ba9-40dc3de6a6e6",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Только вёрстка\", \"message_id\": \"8e644bc8-b60b-4326-8ba9-40dc3de6a6e6\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "be7962d3-ea4f-4cb0-93ce-808d14ded4ad",
+    "input": "Готовим страницу открытой мастерской.",
+    "analysis_id": "77b8b2da-8f26-4900-bbc7-a0da4738cb06",
+    "message_id": "6c9d9fe1-2062-4204-a9b3-464fc156a72f",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Дизайн и вёрстка\", \"message_id\": \"6c9d9fe1-2062-4204-a9b3-464fc156a72f\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "a0a53b6f-1c41-413c-9b5d-ef5a63f9a0a6",
+    "input": "Нужна страница фотовыставки. На первом экране разместите фотографию старого телефона и часы работы галереи.",
+    "analysis_id": "57772a3b-20f9-48e7-9ea1-7cd1a68c2c7a",
+    "message_id": "395f57d5-9307-42b8-8645-8c448bb8607b",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Дизайн и вёрстка\", \"message_id\": \"395f57d5-9307-42b8-8645-8c448bb8607b\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "84d93d75-5159-470f-8529-f706588f4c44",
+    "input": "Добавьте ещё макет для смартфона.",
+    "analysis_id": "92c2d67a-2685-4a99-bdd7-b05003a8ef96",
+    "message_id": "2e16863a-e867-40d4-b76a-3dd620095cea",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"2e16863a-e867-40d4-b76a-3dd620095cea\"\n}",
+    "serverWork": null
+  },
+  {
+    "run_id": "84d93d75-5159-470f-8529-f706588f4c44",
+    "input": "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+    "analysis_id": "9d82023c-1e7f-4ab2-9404-1d650d466d86",
+    "message_id": "b30552df-fe24-4ce3-8fb5-969f9686b8e8",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"b30552df-fe24-4ce3-8fb5-969f9686b8e8\"\n}",
+    "serverWork": null
+  },
+  {
+    "run_id": "1beaa990-bac1-4f79-a1de-56362f180331",
+    "input": "На макете для ноутбука покажите фотографию телефона.",
+    "analysis_id": "0b7e0152-8d63-4834-97f5-5ed5c0e880cc",
+    "message_id": "d3ed3c73-e784-41da-af94-3becf524f6e3",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Только дизайн\", \"message_id\": \"d3ed3c73-e784-41da-af94-3becf524f6e3\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "cb59aa45-a74a-428e-9ce3-5498fdf2d11d",
+    "input": "В каталоге покажите фото ноутбука и укажите стоимость замены батареи",
+    "analysis_id": "0669100c-a5ec-417a-b5fe-4e14e29c1897",
+    "message_id": "c80ed4d1-669e-47e0-82fe-b7273f8236c8",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{\n  \"answer\": \"Дизайн и вёрстка\",\n  \"message_id\": \"c80ed4d1-669e-47e0-82fe-b7273f8236c8\"\n}",
+    "serverWork": null
+  },
+  {
+    "run_id": "343af9b3-8ecf-4998-b9a3-459cec2be3cd",
+    "input": "В версии для смартфона разместите снимок раскрытого ноутбука.",
+    "analysis_id": "0cee0b7c-fa79-483b-b043-cb8be9db23ae",
+    "message_id": "00e76e66-ad11-4f89-b4a6-928e7cc4dc7b",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Только дизайн\", \"message_id\": \"00e76e66-ad11-4f89-b4a6-928e7cc4dc7b\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "6bbaed21-6fa6-4bbe-8f92-3059edecfbb5",
+    "input": "На обложке будет нарисован ноутбук.",
+    "analysis_id": "a32afeb7-d673-4bc3-abc1-774242beaee1",
+    "message_id": "613e2d50-a694-44a8-86b1-98d55423f70e",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Дизайн и вёрстка\", \"message_id\": \"613e2d50-a694-44a8-86b1-98d55423f70e\" }",
+    "serverWork": null
+  },
+  {
+    "run_id": "ae054b5b-4874-4bc7-b920-499f235fe7f0",
+    "input": "Готовим страницу нового курса.",
+    "analysis_id": "00558d13-7283-4bbb-82d9-3accdeffcad5",
+    "message_id": "e48c9aa9-f588-4292-bea6-64e781fd460c",
+    "model": "qwen2.5:3b",
+    "mode": "live",
+    "workReply": "{ \"answer\": \"Дизайн и вёрстка\", \"message_id\": \"e48c9aa9-f588-4292-bea6-64e781fd460c\" }",
+    "serverWork": null
+  }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "run_id": "1c27a2ea-4c98-45d6-a4c0-d82a62d40d9b",
+    "input": "В шапке поставьте тёмную фотографию сцены",
+    "field": "theme",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "d0dab5dd-b11e-41e9-bbcc-b659fa794937",
+    "reply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"d0dab5dd-b11e-41e9-bbcc-b659fa794937\"\n}",
+    "proposed": null,
+    "allFields": [],
+    "base": {}
+  },
+  {
+    "run_id": "c28e894b-3200-455e-adaa-e1666c3c65e8",
+    "input": "У курса две аудитории: одни откроют страницу на телефоне, другие на компьютере. Подготовьте оба варианта.",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "86108170-55d3-4031-a3a3-cfc33a191924",
+    "reply": "{\n  \"answer\": \"Дизайн и вёрстка\",\n  \"message_id\": \"86108170-55d3-4031-a3a3-cfc33a191924\"\n}",
+    "proposed": null,
+    "allFields": [
+      {
+        "field": "formats",
+        "value": "Телефон и компьютер",
+        "quote": "У курса две аудитории: одни откроют страницу на телефоне, другие на компьютере. Подготовьте оба варианта."
+      }
+    ],
+    "base": {}
+  },
+  {
+    "run_id": "54b281c9-6253-499b-8bce-6f963c9083da",
+    "input": "Десктопную версию убираем. Оставьте один макет под экран смартфона.",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "ead79693-2fca-437a-93d8-d1501549db1a",
+    "reply": "{ \"answer\": \"Только дизайн\",\"message_id\": \"ead79693-2fca-437a-93d8-d1501549db1a\" }",
+    "proposed": null,
+    "allFields": [
+      {
+        "field": "formats",
+        "value": "Телефон",
+        "quote": "Десктопную версию убираем. Оставьте один макет под экран смартфона."
+      }
+    ],
+    "base": {}
+  },
+  {
+    "run_id": "43662a71-0d34-4bbd-89bb-c4aa266b4885",
+    "input": "Сделайте макет только для компьютера.",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "187b3a07-32b3-4f8a-83a6-25c8ee520eea",
+    "reply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"187b3a07-32b3-4f8a-83a6-25c8ee520eea\"\n}",
+    "proposed": null,
+    "allFields": [
+      {
+        "field": "formats",
+        "value": "Компьютер",
+        "quote": "Сделайте макет только для компьютера."
+      }
+    ],
+    "base": {}
+  },
+  {
+    "run_id": "4868a030-4464-4b48-b6aa-4b8348e51897",
+    "input": "Сделайте макет только для смартфона",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "0a3fb696-e6cc-4658-b466-4610b3dd500d",
+    "reply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"0a3fb696-e6cc-4658-b466-4610b3dd500d\"\n}",
+    "proposed": null,
+    "allFields": [
+      {
+        "field": "formats",
+        "value": "Телефон",
+        "quote": "Сделайте макет только для смартфона"
+      }
+    ],
+    "base": {}
+  },
+  {
+    "run_id": "4868a030-4464-4b48-b6aa-4b8348e51897",
+    "input": "Добавьте ещё макет для компьютера",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "99831ef2-fd65-4a46-bf39-51c948ae605d",
+    "reply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"99831ef2-fd65-4a46-bf39-51c948ae605d\"\n}",
+    "proposed": null,
+    "allFields": [
+      {
+        "field": "formats",
+        "value": "Телефон и компьютер",
+        "quote": "Добавьте ещё макет для компьютера"
+      }
+    ],
+    "base": {
+      "formats": "Телефон"
+    }
+  },
+  {
+    "run_id": "e08ea63b-3f25-48b7-8815-38709ce3eff8",
+    "input": "В шапке укажите номер телефона мастерской и часы приёма звонков.",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "1069133e-1b86-48f1-a46e-1bb1555aedbe",
+    "reply": "{\n  \"answer\": \"Дизайн и вёрстка\",\n  \"message_id\": \"1069133e-1b86-48f1-a46e-1bb1555aedbe\"\n}",
+    "proposed": null,
+    "allFields": [],
+    "base": {}
+  },
+  {
+    "run_id": "6202419e-c549-473a-ae50-75493fa351d5",
+    "input": "Готовим страницу выставки линогравюры. Покажите карту залов и часы открытия. Нужен макет только для компьютера.",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "7065607d-8be2-4cba-8908-ef61e9158be5",
+    "reply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"7065607d-8be2-4cba-8908-ef61e9158be5\"\n}",
+    "proposed": null,
+    "allFields": [
+      {
+        "field": "formats",
+        "value": "Компьютер",
+        "quote": "Готовим страницу выставки линогравюры. Покажите карту залов и часы открытия. Нужен макет только для компьютера."
+      }
+    ],
+    "base": {}
+  },
+  {
+    "run_id": "d4ba21ac-bbf9-4bba-bd4e-e581b784b4a3",
+    "input": "Нужна страница ремонтной мастерской. В каталоге покажите фото ноутбука и укажите стоимость замены батареи.",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "75982f7d-c9bf-4540-b8a8-cabf102a4633",
+    "reply": "{ \"answer\": \"Только дизайн\",\"message_id\": \"75982f7d-c9bf-4540-b8a8-cabf102a4633\" }",
+    "proposed": null,
+    "allFields": [],
+    "base": {}
+  },
+  {
+    "run_id": "f52b1064-2b70-4d2a-8372-d7729041aa02",
+    "input": "На макете для ноутбука покажите фотографию телефона",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "b98987d1-612b-4da3-b142-b6c5f39b2633",
+    "reply": "{ \"answer\": \"Только дизайн\",\"message_id\": \"b98987d1-612b-4da3-b142-b6c5f39b2633\" }",
+    "proposed": null,
+    "allFields": [
+      {
+        "field": "formats",
+        "value": "Компьютер",
+        "quote": "На макете для ноутбука покажите фотографию телефона"
+      }
+    ],
+    "base": {}
+  },
+  {
+    "run_id": "f52b1064-2b70-4d2a-8372-d7729041aa02",
+    "input": "Добавьте ещё макет для смартфона.",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "d6f912b1-ceb9-4f3c-81b3-1ab4a801ca23",
+    "reply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"d6f912b1-ceb9-4f3c-81b3-1ab4a801ca23\"\n}",
+    "proposed": null,
+    "allFields": [
+      {
+        "field": "formats",
+        "value": "Телефон и компьютер",
+        "quote": "Добавьте ещё макет для смартфона."
+      }
+    ],
+    "base": {
+      "formats": "Компьютер"
+    }
+  },
+  {
+    "run_id": "f52b1064-2b70-4d2a-8372-d7729041aa02",
+    "input": "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "f624ff57-604f-4f3f-8dd7-7675eb9cc8f2",
+    "reply": "{ \"answer\": \"Только дизайн\",\"message_id\": \"f624ff57-604f-4f3f-8dd7-7675eb9cc8f2\" }",
+    "proposed": null,
+    "allFields": [
+      {
+        "field": "formats",
+        "value": "Компьютер",
+        "quote": "Версию для смартфона отменяем. Оставьте только макет для ноутбука."
+      }
+    ],
+    "base": {
+      "formats": "Телефон и компьютер"
+    }
+  },
+  {
+    "run_id": "d52f659f-3ba2-4629-8e45-1629a0a4c9fa",
+    "input": "На макете для ноутбука покажите фотографию телефона.",
+    "field": "work",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "c03c927f-d6bd-4d35-bb5c-e77b8e59aee1",
+    "reply": "{ \"answer\": \"Только дизайн\",\"message_id\": \"c03c927f-d6bd-4d35-bb5c-e77b8e59aee1\" }",
+    "proposed": null,
+    "allFields": [
+      {
+        "field": "formats",
+        "value": "Компьютер",
+        "quote": "На макете для ноутбука покажите фотографию телефона."
+      }
+    ],
+    "base": {}
+  }
+]

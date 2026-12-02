@@ -1,0 +1,281 @@
+{
+  "run_id": "830f6665-6913-470e-96d7-ca50cc696835",
+  "start": "npm start",
+  "OLLAMA_MODEL": null,
+  "steps": [
+    {
+      "input": "Готовим страницу вечернего концерта. Добавьте программу выступлений и форму бронирования.",
+      "model": "qwen2.5:7b",
+      "mode": "live",
+      "message_id": "29d33c6e-eb88-420d-934d-b8e2af981983",
+      "analysis_id": "005b18e2-3eb2-459e-9134-4d4e44bcaf5e",
+      "replies": [
+        {
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "input": "Готовим страницу вечернего концерта. Добавьте программу выступлений и форму бронирования.",
+          "model": "qwen2.5:7b",
+          "reply": "{\"answer\": \"undecided\", \"message_id\": \"29d33c6e-eb88-420d-934d-b8e2af981983\"}"
+        },
+        {
+          "options": [
+            "Только дизайн",
+            "Дизайн и вёрстка",
+            "Только вёрстка",
+            "Не определено"
+          ],
+          "input": "Готовим страницу вечернего концерта. Добавьте программу выступлений и форму бронирования.",
+          "model": "qwen2.5:7b",
+          "reply": "{ \"answer\": \"Дизайн и вёрстка\",\"message_id\": \"29d33c6e-eb88-420d-934d-b8e2af981983\" }"
+        },
+        {
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"Обычно выбираю светлый фон\"}],\"previous_question\":null}\nLATEST statement: «Готовим страницу вечернего концерта. Добавьте программу выступлений и форму бронирования.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "model": "qwen2.5:7b",
+          "reply": "{ \"answer\": \"unspecified\",\"message_id\": \"29d33c6e-eb88-420d-934d-b8e2af981983\" }"
+        }
+      ],
+      "expected": {},
+      "fields": [],
+      "before": {
+        "client": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        },
+        "studio": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        }
+      },
+      "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nКакую тему выбираем для этой страницы — светлую или тёмную?",
+      "after": {
+        "client": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        },
+        "studio": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        }
+      }
+    },
+    {
+      "input": "Работаем по готовым макетам. От студии нужна только вёрстка. Для афиши используйте тёмную фотографию сцены.",
+      "model": "qwen2.5:7b",
+      "mode": "live",
+      "message_id": "8839a3d1-0c74-46de-b55a-b9856c4a2293",
+      "analysis_id": "9809a60b-89f9-4644-a7d0-662926376948",
+      "replies": [
+        {
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "input": "Работаем по готовым макетам. От студии нужна только вёрстка. Для афиши используйте тёмную фотографию сцены.",
+          "model": "qwen2.5:7b",
+          "reply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"8839a3d1-0c74-46de-b55a-b9856c4a2293\"\n}"
+        },
+        {
+          "options": [
+            "Только вёрстка",
+            "Не определено"
+          ],
+          "input": "Работаем по готовым макетам. От студии нужна только вёрстка. Для афиши используйте тёмную фотографию сцены.",
+          "model": "qwen2.5:7b",
+          "reply": "{ \"answer\": \"Только вёрстка\",\"message_id\": \"8839a3d1-0c74-46de-b55a-b9856c4a2293\" }"
+        },
+        {
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"Обычно выбираю светлый фон\"}],\"previous_question\":null}\nLATEST statement: «Работаем по готовым макетам. От студии нужна только вёрстка. Для афиши используйте тёмную фотографию сцены.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "model": "qwen2.5:7b",
+          "reply": "{ \"answer\": \"unspecified\",\"message_id\": \"8839a3d1-0c74-46de-b55a-b9856c4a2293\" }"
+        }
+      ],
+      "expected": {
+        "work": "Только вёрстка"
+      },
+      "fields": [
+        {
+          "field": "work",
+          "value": "Только вёрстка",
+          "quote": "Работаем по готовым макетам. От студии нужна только вёрстка. Для афиши используйте тёмную фотографию сцены."
+        }
+      ],
+      "before": {
+        "client": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        },
+        "studio": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        }
+      },
+      "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nРаботаем по готовым макетам. От студии нужна только вёрстка. Для афиши используйте тёмную фотографию сцены.\nВнести в бриф\nОтклонить",
+      "after": {
+        "client": {
+          "version": 2,
+          "brief": {
+            "work": "Только вёрстка"
+          },
+          "displayed": "Не указано"
+        },
+        "studio": {
+          "version": 2,
+          "brief": {
+            "work": "Только вёрстка"
+          },
+          "displayed": "Не указано"
+        }
+      }
+    },
+    {
+      "input": "Фон всей страницы сделайте тёмным, а логотип оставьте светлым.",
+      "model": "qwen2.5:7b",
+      "mode": "live",
+      "message_id": "200c78df-37b5-4f2f-a9d5-d74d765a867a",
+      "analysis_id": "d72cbc4b-396a-42d2-829b-7f1fd9cf6162",
+      "replies": [
+        {
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "input": "Фон всей страницы сделайте тёмным, а логотип оставьте светлым.",
+          "model": "qwen2.5:7b",
+          "reply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"200c78df-37b5-4f2f-a9d5-d74d765a867a\"\n}"
+        },
+        {
+          "options": [
+            "Только дизайн",
+            "Дизайн и вёрстка",
+            "Только вёрстка",
+            "Не определено"
+          ],
+          "input": "Фон всей страницы сделайте тёмным, а логотип оставьте светлым.",
+          "model": "qwen2.5:7b",
+          "reply": "{ \"answer\": \"Не определено\",\"message_id\": \"200c78df-37b5-4f2f-a9d5-d74d765a867a\" }"
+        },
+        {
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "input": "Background (reference only): {\"brief\":{\"work\":\"Только вёрстка\"},\"preferences\":[{\"id\":\"light\",\"label\":\"Обычно выбираю светлый фон\"}],\"previous_question\":null}\nLATEST statement: «Фон всей страницы сделайте тёмным, а логотип оставьте светлым.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "model": "qwen2.5:7b",
+          "reply": "{\"answer\":\"unspecified\",\"message_id\":\"200c78df-37b5-4f2f-a9d5-d74d765a867a\"}"
+        }
+      ],
+      "expected": {
+        "theme": "Тёмная"
+      },
+      "fields": [
+        {
+          "field": "theme",
+          "value": "Тёмная",
+          "quote": "Фон всей страницы сделайте тёмным"
+        }
+      ],
+      "before": {
+        "client": {
+          "version": 2,
+          "brief": {
+            "work": "Только вёрстка"
+          },
+          "displayed": "Не указано"
+        },
+        "studio": {
+          "version": 2,
+          "brief": {
+            "work": "Только вёрстка"
+          },
+          "displayed": "Не указано"
+        }
+      },
+      "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nТема\nТёмная\nФон всей страницы сделайте тёмным\n\nДля этого заказа выбрана другая тема. В переданных пожеланиях — «Обычно выбираю светлый фон».\n\nВнести в бриф\nОтклонить",
+      "after": {
+        "client": {
+          "version": 3,
+          "brief": {
+            "work": "Только вёрстка",
+            "theme": "Тёмная"
+          },
+          "displayed": "Тёмная"
+        },
+        "studio": {
+          "version": 3,
+          "brief": {
+            "work": "Только вёрстка",
+            "theme": "Тёмная"
+          },
+          "displayed": "Тёмная"
+        }
+      }
+    }
+  ],
+  "shared": [
+    {
+      "id": "light",
+      "label": "Обычно выбираю светлый фон"
+    }
+  ],
+  "initialDraft": "Только вёрстка. Тёмная тема.",
+  "final": {
+    "client": {
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Только вёрстка. Тёмная тема.\nДобавьте программу выступлений и форму бронирования.",
+        "cents": 31500,
+        "due": "2026-12-11"
+      },
+      "accepted": 1,
+      "acceptedBrief": {
+        "work": "Только вёрстка",
+        "theme": "Тёмная"
+      },
+      "card": "Принятое предложение\nВерсия 1\n\nСогласуемые работы\n\nТолько вёрстка. Тёмная тема.\nДобавьте программу выступлений и форму бронирования.\n\nЦена заказа\n315 €\nДата сдачи\n11 декабря 2026 г.\nАнна приняла версию 1"
+    },
+    "studio": {
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Только вёрстка. Тёмная тема.\nДобавьте программу выступлений и форму бронирования.",
+        "cents": 31500,
+        "due": "2026-12-11"
+      },
+      "accepted": 1,
+      "acceptedBrief": {
+        "work": "Только вёрстка",
+        "theme": "Тёмная"
+      },
+      "card": "Принятое предложение\nВерсия 1\n\nСогласуемые работы\n\nТолько вёрстка. Тёмная тема.\nДобавьте программу выступлений и форму бронирования.\n\nЦена заказа\n315 €\nДата сдачи\n11 декабря 2026 г.\nАнна приняла версию 1"
+    }
+  }
+}

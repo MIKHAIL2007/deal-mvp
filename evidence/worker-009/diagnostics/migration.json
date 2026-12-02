@@ -1,0 +1,183 @@
+[
+  {
+    "input": "Только дизайн. Макеты для телефона и компьютера.",
+    "request_id": "ad99c61f-ecbf-4b9b-a3b7-d018aafb6211",
+    "message_id": "b42bc66f-e48a-4e3f-afa2-045048d7834b",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "base": 2,
+    "question": "",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только дизайн",
+        "quote": "Только дизайн. Макеты для телефона и компьютера."
+      },
+      {
+        "field": "formats",
+        "value": "Компьютер",
+        "quote": "Только дизайн. Макеты для телефона и компьютера."
+      }
+    ],
+    "scenario": "S1",
+    "run_id": "1134dacc-c6a0-4b71-9ec4-a140a61d775d"
+  },
+  {
+    "input": "Десктопную версию убираем. Оставьте один макет под экран смартфона.",
+    "request_id": "a540633f-2ea6-46e7-9ac7-88aaf57b8d4d",
+    "message_id": "f3bfbdbc-4fa4-4741-bcf4-0c40998a1e6c",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "base": 1,
+    "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "fields": [],
+    "scenario": "S2",
+    "run_id": "73c505d1-3202-45e6-9b90-b3bf72a0759c"
+  },
+  {
+    "input": "Макеты согласованы. Нужно собрать по ним страницу в HTML и CSS",
+    "request_id": "0af63c3c-b2bd-4e3a-a743-aeaeb5e6d292",
+    "message_id": "b0e60200-fc58-4521-9009-821b0b988379",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "base": 1,
+    "question": "Какое требование к странице нужно закрепить в общем брифе?",
+    "fields": [],
+    "scenario": "work-scope",
+    "run_id": "5ae65b80-1199-4bfb-a1ac-0fc94882e474",
+    "observation": {
+      "run_id": "5ae65b80-1199-4bfb-a1ac-0fc94882e474",
+      "input": "Макеты согласованы. Нужно собрать по ним страницу в HTML и CSS",
+      "expected": "Только вёрстка",
+      "message_id": "b0e60200-fc58-4521-9009-821b0b988379",
+      "request_id": "0af63c3c-b2bd-4e3a-a743-aeaeb5e6d292",
+      "mode": "live",
+      "model": "qwen2.5:7b",
+      "workInput": "Реплика клиента: «Макеты согласованы. Нужно собрать по ним страницу в HTML и CSS»\nКакой состав работ указан в поручении «Нужно собрать по ним страницу в HTML и CSS»?",
+      "workReply": "{\n  \"answer\": \"Дизайн и вёрстка\",\n  \"message_id\": \"b0e60200-fc58-4521-9009-821b0b988379\"\n}",
+      "fields": [],
+      "question": "Какое требование к странице нужно закрепить в общем брифе?",
+      "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nКакое требование к странице нужно закрепить в общем брифе?",
+      "before": {
+        "client": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        },
+        "studio": {
+          "version": 1,
+          "brief": {},
+          "displayed": "Не указано"
+        }
+      },
+      "confirmed": false
+    }
+  },
+  {
+    "input": "Передумали. Оставьте только версию для смартфона.",
+    "request_id": "a458e80e-3a10-4ac0-92cf-5b4de5ae3208",
+    "message_id": "ce805e44-28d1-44aa-b3d4-785b5c968e6b",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "base": 2,
+    "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "fields": [],
+    "scenario": "A2",
+    "run_id": "9542fa2b-3b1a-4a12-bc2a-f3b844464ad5",
+    "observation": {
+      "run_id": "9542fa2b-3b1a-4a12-bc2a-f3b844464ad5",
+      "input": "Передумали. Оставьте только версию для смартфона.",
+      "message_id": "ce805e44-28d1-44aa-b3d4-785b5c968e6b",
+      "request_id": "a458e80e-3a10-4ac0-92cf-5b4de5ae3208",
+      "model": "qwen2.5:7b",
+      "mode": "live",
+      "changes": [],
+      "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+      "before": {
+        "version": 2,
+        "brief": {
+          "formats": "Компьютер"
+        }
+      },
+      "pending": {
+        "version": 2,
+        "brief": {
+          "formats": "Компьютер"
+        }
+      },
+      "studioPending": {
+        "version": 2,
+        "brief": {
+          "formats": "Компьютер"
+        }
+      }
+    }
+  },
+  {
+    "input": "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+    "request_id": "46d8f553-7526-4ea4-97bb-0cbb2406ffb5",
+    "message_id": "b4839d56-3bc1-4efd-96e3-086e82c6ac6c",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "base": 3,
+    "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "fields": [],
+    "scenario": "A1-photo",
+    "run_id": "8f5a3018-c294-4c6d-9d8e-6c65f4102508",
+    "observation": {
+      "run_id": "8f5a3018-c294-4c6d-9d8e-6c65f4102508",
+      "input": "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+      "message_id": "b4839d56-3bc1-4efd-96e3-086e82c6ac6c",
+      "request_id": "46d8f553-7526-4ea4-97bb-0cbb2406ffb5",
+      "mode": "live",
+      "model": "qwen2.5:7b",
+      "replies": [
+        {
+          "question": "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"b4839d56-3bc1-4efd-96e3-086e82c6ac6c\" }"
+        },
+        {
+          "question": "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Только дизайн\",\"message_id\": \"b4839d56-3bc1-4efd-96e3-086e82c6ac6c\" }"
+        },
+        {
+          "question": "Does the author explicitly request or reject animation?",
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"b4839d56-3bc1-4efd-96e3-086e82c6ac6c\" }"
+        },
+        {
+          "question": "Версию для [смартфона] отменяем.",
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"excluded layout\", \"message_id\": \"b4839d56-3bc1-4efd-96e3-086e82c6ac6c\"}"
+        },
+        {
+          "question": "Оставьте только макет для [ноутбука].",
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"excluded layout\", \"message_id\": \"b4839d56-3bc1-4efd-96e3-086e82c6ac6c\"}"
+        }
+      ],
+      "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nДля каких экранов нужны макеты — телефона, компьютера или обоих?",
+      "fields": [],
+      "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+      "before": {
+        "client": {
+          "version": 3,
+          "brief": {
+            "formats": "Телефон и компьютер"
+          },
+          "displayedFormats": "Телефон и компьютер"
+        },
+        "studio": {
+          "version": 3,
+          "brief": {
+            "formats": "Телефон и компьютер"
+          },
+          "displayedFormats": "Телефон и компьютер"
+        }
+      },
+      "confirmed": false
+    }
+  }
+]

@@ -1,0 +1,677 @@
+[
+  {
+    "run_id": "53552a60-c492-4970-a664-18a0bbe41ac8",
+    "input": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка",
+    "expected": "Только вёрстка",
+    "message_id": "fe5769bf-6dee-42b5-8def-637f04a10d74",
+    "request_id": "d609102e-e614-4616-ab4d-daa2792aa450",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Реплика клиента: «Дизайн у нас уже есть в Figma. От вас нужна только вёрстка»\nКакой состав работ указан в поручении «От вас нужна только вёрстка»?",
+    "workOptions": [
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Только вёрстка\",\n  \"message_id\": \"fe5769bf-6dee-42b5-8def-637f04a10d74\"\n}",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "От вас нужна только вёрстка"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nОт вас нужна только вёрстка\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      }
+    }
+  },
+  {
+    "run_id": "5e0df90c-7c35-4d6f-b995-5bc779373a00",
+    "input": "От студии нужна только вёрстка",
+    "expected": "Только вёрстка",
+    "message_id": "dcc8c828-6b9c-494e-93a4-3667598fa542",
+    "request_id": "27929f61-f067-45c2-90e2-ab5145638741",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "От студии нужна только вёрстка",
+    "workOptions": [
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Только вёрстка\",\n  \"message_id\": \"dcc8c828-6b9c-494e-93a4-3667598fa542\"\n}",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "От студии нужна только вёрстка"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nОт студии нужна только вёрстка\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      }
+    }
+  },
+  {
+    "run_id": "5f60173d-55ac-46fd-9751-c96be82aedc8",
+    "input": "Макеты согласованы. Нужно собрать по ним страницу в HTML и CSS",
+    "expected": "Только вёрстка",
+    "message_id": "167c96e4-2c2a-40cf-8ea9-34219a6cba25",
+    "request_id": "464e3206-8759-4c88-9191-df3adfbf0f1e",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Реплика клиента: «Макеты согласованы. Нужно собрать по ним страницу в HTML и CSS»\nКакой состав работ указан в поручении «Нужно собрать по ним страницу в HTML и CSS»?",
+    "workOptions": [
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Только вёрстка\",\n  \"message_id\": \"167c96e4-2c2a-40cf-8ea9-34219a6cba25\"\n}",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "Нужно собрать по ним страницу в HTML и CSS"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nНужно собрать по ним страницу в HTML и CSS\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      }
+    }
+  },
+  {
+    "run_id": "326918da-2471-465a-9833-2cc4ad5e0d00",
+    "input": "Вёрстку сделает наша команда. У вас заказываем только дизайн",
+    "expected": "Только дизайн",
+    "message_id": "3d937243-dc53-40b8-b184-afce902d20cd",
+    "request_id": "e4adbab5-9b26-44da-9b8f-d10548259deb",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "У вас заказываем только дизайн",
+    "workOptions": [
+      "Только дизайн",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"3d937243-dc53-40b8-b184-afce902d20cd\"\n}",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только дизайн",
+        "quote": "У вас заказываем только дизайн"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько дизайн\nУ вас заказываем только дизайн\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Только дизайн"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Только дизайн"
+      }
+    }
+  },
+  {
+    "run_id": "fdb71057-833f-4aff-87ce-f9f0e8d25f0a",
+    "input": "Нужно и нарисовать макеты, и сверстать по ним страницу",
+    "expected": "Дизайн и вёрстка",
+    "message_id": "31c92899-41ee-431c-b723-0fded1192ada",
+    "request_id": "8613a3d0-4c16-46e9-b191-abbcda7f4297",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Нужно и нарисовать макеты, и сверстать по ним страницу",
+    "workOptions": [
+      "Только дизайн",
+      "Дизайн и вёрстка",
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Дизайн и вёрстка\",\n  \"message_id\": \"31c92899-41ee-431c-b723-0fded1192ada\"\n}",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Дизайн и вёрстка",
+        "quote": "Нужно и нарисовать макеты, и сверстать по ним страницу"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nДизайн и вёрстка\nНужно и нарисовать макеты, и сверстать по ним страницу\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Дизайн и вёрстка"
+        },
+        "displayed": "Дизайн и вёрстка"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Дизайн и вёрстка"
+        },
+        "displayed": "Дизайн и вёрстка"
+      }
+    }
+  },
+  {
+    "run_id": "be924815-32ae-488a-abc4-a5a9add1d300",
+    "input": "Макеты уже лежат в Figma. Что поручим студии, решим завтра",
+    "expected": null,
+    "message_id": "cf462854-118c-4a89-81e3-1f5862693fc4",
+    "request_id": "3c52d0b6-a65c-4714-8667-bcd25a48506c",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Реплика клиента: «Макеты уже лежат в Figma. Что поручим студии, решим завтра»\nКакой состав работ указан в поручении «Что поручим студии, решим завтра»?",
+    "workOptions": [
+      "Только дизайн",
+      "Дизайн и вёрстка",
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Не определено\",\n  \"message_id\": \"cf462854-118c-4a89-81e3-1f5862693fc4\"\n}",
+    "fields": [],
+    "question": "Какую тему выбираем для этой страницы — светлую или тёмную?",
+    "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nКакую тему выбираем для этой страницы — светлую или тёмную?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    }
+  },
+  {
+    "run_id": "89dc1fa1-2e0b-4f01-822c-12c9553d6039",
+    "input": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка",
+    "expected": "Только вёрстка",
+    "message_id": "aa41e2fd-17c2-41f9-982b-9360d13d3cf4",
+    "request_id": "47557caa-970a-4050-a2fa-69e77dec2791",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Реплика клиента: «Дизайн у нас уже есть в Figma. От вас нужна только вёрстка»\nКакой состав работ указан в поручении «От вас нужна только вёрстка»?",
+    "workOptions": [
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Только вёрстка\",\n  \"message_id\": \"aa41e2fd-17c2-41f9-982b-9360d13d3cf4\"\n}",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "От вас нужна только вёрстка"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nОт вас нужна только вёрстка\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      }
+    }
+  },
+  {
+    "run_id": "07fdf8ae-4fb6-4184-ae9f-dfce75559748",
+    "input": "От студии нужна только вёрстка",
+    "expected": "Только вёрстка",
+    "message_id": "cc7640e1-b943-4287-a57a-e73e15450107",
+    "request_id": "8c97e0ef-973d-4c97-9b18-efd44baacd96",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "От студии нужна только вёрстка",
+    "workOptions": [
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Только вёрстка\",\n  \"message_id\": \"cc7640e1-b943-4287-a57a-e73e15450107\"\n}",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "От студии нужна только вёрстка"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nОт студии нужна только вёрстка\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      }
+    }
+  },
+  {
+    "run_id": "f97d3681-c512-49a8-b77f-32d4602bc6c4",
+    "input": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка.",
+    "expected": "Только вёрстка",
+    "message_id": "c92fd0dc-2b8d-4476-ac2e-6159218c2ff4",
+    "request_id": "255766ed-9cea-41ec-a62a-ebc45cf478fe",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Реплика клиента: «Дизайн у нас уже есть в Figma. От вас нужна только вёрстка.»\nКакой состав работ указан в поручении «От вас нужна только вёрстка.»?",
+    "workOptions": [
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Только вёрстка\",\n  \"message_id\": \"c92fd0dc-2b8d-4476-ac2e-6159218c2ff4\"\n}",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "От вас нужна только вёрстка."
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nОт вас нужна только вёрстка.\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      }
+    }
+  },
+  {
+    "run_id": "a48d3ce3-2296-4b63-a00e-5ba3b39cd12d",
+    "input": "От студии нужна только вёрстка.",
+    "expected": "Только вёрстка",
+    "message_id": "b03fa766-2396-486f-8790-6ee36d9a4aee",
+    "request_id": "ad484c7a-f13b-4bdf-bce6-6bcae83d5db8",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "От студии нужна только вёрстка.",
+    "workOptions": [
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Только вёрстка\",\n  \"message_id\": \"b03fa766-2396-486f-8790-6ee36d9a4aee\"\n}",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "От студии нужна только вёрстка."
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nОт студии нужна только вёрстка.\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      }
+    }
+  },
+  {
+    "run_id": "09974d08-2357-443c-b836-37f18e9dc90a",
+    "input": "Эскизы утверждены. Превратите их в работающую веб-страницу.",
+    "expected": "Только вёрстка",
+    "message_id": "813fd56b-d2ab-4db4-bd82-86696a5ed806",
+    "request_id": "f0701daa-ed9a-446a-ac66-ac3528c3e8ea",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Реплика клиента: «Эскизы утверждены. Превратите их в работающую веб-страницу.»\nКакой состав работ указан в поручении «Превратите их в работающую веб-страницу.»?",
+    "workOptions": [
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Только вёрстка\",\n  \"message_id\": \"813fd56b-d2ab-4db4-bd82-86696a5ed806\"\n}",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "Превратите их в работающую веб-страницу."
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nПревратите их в работающую веб-страницу.\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Только вёрстка"
+      }
+    }
+  },
+  {
+    "run_id": "6424de39-7399-4b6c-9269-7f0771dc5837",
+    "input": "HTML и CSS напишем сами. От вас ждём визуальную концепцию страницы.",
+    "expected": "Только дизайн",
+    "message_id": "d383c0dd-9b1b-4c5a-927c-5bb669f2563f",
+    "request_id": "c1a38fea-9134-4b17-897e-6571b917b000",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "От вас ждём визуальную концепцию страницы.",
+    "workOptions": [
+      "Только дизайн",
+      "Не определено"
+    ],
+    "workReply": "{ \"answer\": \"Только дизайн\",\"message_id\": \"d383c0dd-9b1b-4c5a-927c-5bb669f2563f\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только дизайн",
+        "quote": "От вас ждём визуальную концепцию страницы."
+      }
+    ],
+    "question": "Какую тему выбираем для этой страницы — светлую или тёмную?",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько дизайн\nОт вас ждём визуальную концепцию страницы.\n\nКакую тему выбираем для этой страницы — светлую или тёмную?\n\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Только дизайн"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Только дизайн"
+      }
+    }
+  },
+  {
+    "run_id": "79ff262a-eb05-45f2-a2fc-9b30f8a84742",
+    "input": "Готовим страницу нового курса.",
+    "expected": null,
+    "message_id": "89963758-0248-40b2-bf22-aa7fa7d648b3",
+    "request_id": "dde57cd6-c973-443c-b75d-78b2892b8257",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Готовим страницу нового курса.",
+    "workOptions": [
+      "Только дизайн",
+      "Дизайн и вёрстка",
+      "Только вёрстка",
+      "Не определено"
+    ],
+    "workReply": "{\n  \"answer\": \"Не определено\",\n  \"message_id\": \"89963758-0248-40b2-bf22-aa7fa7d648b3\"\n}",
+    "fields": [],
+    "question": "Какое требование к странице нужно закрепить в общем брифе?",
+    "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nКакое требование к странице нужно закрепить в общем брифе?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано"
+      }
+    }
+  }
+]

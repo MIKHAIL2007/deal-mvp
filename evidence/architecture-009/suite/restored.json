@@ -1,0 +1,151 @@
+[
+  {
+    "run_id": "746f6a15-bf5c-45cc-afd9-c9f13bdf01be",
+    "client": {
+      "version": 3,
+      "brief": {
+        "work": "Только вёрстка"
+      },
+      "displayed": "Не указано",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    },
+    "studio": {
+      "version": 3,
+      "brief": {
+        "work": "Только вёрстка"
+      },
+      "displayed": "Не указано",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    }
+  },
+  {
+    "run_id": "13257968-2c32-483f-897c-aab8de0c6933",
+    "client": {
+      "version": 3,
+      "brief": {
+        "work": "Только вёрстка"
+      },
+      "displayed": "Не указано",
+      "preferences": []
+    },
+    "studio": {
+      "version": 3,
+      "brief": {
+        "work": "Только вёрстка"
+      },
+      "displayed": "Не указано",
+      "preferences": []
+    }
+  },
+  {
+    "run_id": "f7b1eb4d-d092-44cf-a098-828d257850e7",
+    "client": {
+      "version": 2,
+      "brief": {
+        "theme": "Тёмная"
+      },
+      "displayed": "Тёмная",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    },
+    "studio": {
+      "version": 2,
+      "brief": {
+        "theme": "Тёмная"
+      },
+      "displayed": "Тёмная",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    }
+  },
+  {
+    "run_id": "3db3c07d-8a92-478a-b26b-74b5a9b84ba8",
+    "client": {
+      "version": 3,
+      "brief": {
+        "theme": "Тёмная"
+      },
+      "displayed": "Тёмная",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    },
+    "studio": {
+      "version": 3,
+      "brief": {
+        "theme": "Тёмная"
+      },
+      "displayed": "Тёмная",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    }
+  },
+  {
+    "run_id": "ed149347-78db-414e-87c9-79cf910045eb",
+    "client": {
+      "version": 1,
+      "brief": {},
+      "displayed": "Не указано",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    },
+    "studio": {
+      "version": 1,
+      "brief": {},
+      "displayed": "Не указано",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    }
+  },
+  {
+    "run_id": "89bb0119-e660-4fc2-9aba-98a7be47da6b",
+    "client": {
+      "version": 1,
+      "brief": {},
+      "displayed": "Не указано",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    },
+    "studio": {
+      "version": 1,
+      "brief": {},
+      "displayed": "Не указано",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    }
+  },
+  {
+    "run_id": "f4f2ad2c-79e1-497b-ba48-bbe2d93bf1e3",
+    "client": {
+      "version": 2,
+      "brief": {
+        "theme": "Тёмная"
+      },
+      "displayed": "Тёмная",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    },
+    "studio": {
+      "version": 2,
+      "brief": {
+        "theme": "Тёмная"
+      },
+      "displayed": "Тёмная",
+      "preferences": [
+        "Обычно выбираю светлый фон"
+      ]
+    }
+  }
+]

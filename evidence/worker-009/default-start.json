@@ -1,0 +1,58 @@
+{
+  "command": "npm start",
+  "origin": "http://127.0.0.1:4173",
+  "chrome": "158.0.8127.91",
+  "restored": [
+    "7104b3d0-ce26-40c9-b252-5b56c398f7d8",
+    "e9a50e3d-dc69-4c53-84c7-53202d6da03a",
+    "90288fc8-f037-473a-8f45-8ba2109fd268",
+    "472fcd7d-33ba-4bf4-9d9c-4f4175659d0c",
+    "1c27a2ea-4c98-45d6-a4c0-d82a62d40d9b",
+    "94c48ea2-4ba1-4dde-820e-d0ee4efaa1fb",
+    "7a52bb5a-656f-4ed0-bcfb-7722fd6d95da"
+  ],
+  "run_id": "f28ea63b-6450-4c39-8d54-f25aaba5fa26",
+  "input": "От студии нужна только вёрстка",
+  "analysis": {
+    "id": "610a8467-e79b-4d70-a6c3-0383cf590dd7",
+    "messageId": "0e88d822-8e2a-412a-8151-a0c4830b4f3b",
+    "base": 1,
+    "mode": "live",
+    "status": "suggested",
+    "changes": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "От студии нужна только вёрстка"
+      }
+    ],
+    "question": "",
+    "error": "",
+    "model": "qwen2.5:7b"
+  },
+  "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nОт студии нужна только вёрстка\nВнести в бриф\nОтклонить",
+  "before": {
+    "client": {
+      "version": 1,
+      "brief": {}
+    },
+    "studio": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  "afterReload": {
+    "client": {
+      "version": 2,
+      "brief": {
+        "work": "Только вёрстка"
+      }
+    },
+    "studio": {
+      "version": 2,
+      "brief": {
+        "work": "Только вёрстка"
+      }
+    }
+  }
+}

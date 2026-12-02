@@ -1,0 +1,750 @@
+{
+  "b1df91f1-7ec3-4761-b85b-f29a8bb3e9ac": {
+    "scenario": "editable-questions",
+    "inputs": [
+      {
+        "id": "82e3205e-3d76-43cd-9b9f-965112381144",
+        "role": "client",
+        "body": "Нужен сайт для кружка гончаров. Для этой страницы сделайте светлый фон."
+      },
+      {
+        "id": "bfcc5eb0-3833-4d3b-82fd-367ce539be57",
+        "role": "studio",
+        "body": "Поручите ли нам вёрстку? Для каких экранов подготовить макеты?\nПришлите, пожалуйста, ссылку на ваш текущий сайт"
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "264a58d5-1ccb-422d-98dd-cee06b7b8c19": {
+    "scenario": "editable-questions",
+    "inputs": [
+      {
+        "id": "5239f8dc-ed6a-46e1-bd7d-fc4c395e6e97",
+        "role": "client",
+        "body": "Нужен сайт для кружка гончаров. Для этой страницы сделайте светлый фон."
+      },
+      {
+        "id": "43918744-8857-4c82-b5f9-62d955806b06",
+        "role": "studio",
+        "body": "Ещё один момент по срокам\nПоручите ли нам вёрстку? Для каких экранов подготовить макеты?\nПришлите, пожалуйста, ссылку на ваш текущий сайт"
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "39bb49ee-ddaf-45e0-b33a-db54bcd42c50": {
+    "scenario": "editable-questions",
+    "inputs": [
+      {
+        "id": "e29847f5-aad3-42f6-9919-72aa96b1429b",
+        "role": "client",
+        "body": "Нужен лендинг для курса, с форматами пока не решили"
+      },
+      {
+        "id": "ecc1aaed-bbb7-4171-9230-4a640e1ec11a",
+        "role": "studio",
+        "body": "Подскажите, какие работы включить в заказ: дизайн, вёрстку или оба этапа?\nПришлите, пожалуйста, ссылку на ваш текущий сайт"
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "f4ee6be9-54fc-4a4b-84f5-996bb90aed71": {
+    "scenario": "editable-questions",
+    "inputs": [
+      {
+        "id": "984d25a9-4c02-4007-8dea-f2840d79be91",
+        "role": "client",
+        "body": "Нужен лендинг для курса, с форматами пока не решили"
+      },
+      {
+        "id": "3ae170d0-1e43-4b6f-a18d-2713cc7db976",
+        "role": "studio",
+        "body": "Поручите ли нам вёрстку? Для каких экранов подготовить макеты?\nПришлите, пожалуйста, ссылку на ваш текущий сайт"
+      },
+      {
+        "id": "5cf0ee77-beed-4e10-8c8c-8b1123e52925",
+        "role": "studio",
+        "body": "Какие работы включить в заказ: дизайн, вёрстку или оба этапа?"
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "2c1dc5f5-646f-4e5f-b4a8-889125b170ee": {
+    "scenario": "theme",
+    "inputs": [
+      {
+        "id": "dde164d4-0d56-47bc-bdbc-d52bcbbac3ab",
+        "role": "client",
+        "body": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов"
+      },
+      {
+        "id": "250cd48c-9589-403e-82a7-0528ec00b0e3",
+        "role": "client",
+        "body": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов"
+      }
+    ],
+    "final": {
+      "version": 3,
+      "stage": "shared"
+    }
+  },
+  "0efa388e-b711-48f5-b483-84f5c22fbb5d": {
+    "scenario": "theme",
+    "inputs": [
+      {
+        "id": "4187b273-11a9-46f5-ab79-93e9532d8f5c",
+        "role": "client",
+        "body": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов"
+      },
+      {
+        "id": "dda2ab57-9c7d-46e6-972c-ea1fa8ac1d8c",
+        "role": "client",
+        "body": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов"
+      }
+    ],
+    "final": {
+      "version": 3,
+      "stage": "shared"
+    }
+  },
+  "012066a7-f058-4ca0-a269-06a6be39cf55": {
+    "scenario": "theme",
+    "inputs": [
+      {
+        "id": "eae6e326-0efd-40da-9ef2-e8619845fdd7",
+        "role": "client",
+        "body": "На этот раз хочу тёмную тему для страницы"
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "5137f3f0-9746-4673-8af5-83394ee037a3": {
+    "scenario": "theme",
+    "inputs": [
+      {
+        "id": "c2493e88-b050-4d6d-b5fb-49de78e976dd",
+        "role": "client",
+        "body": "Для этой страницы сделайте светлый фон"
+      },
+      {
+        "id": "390935f7-ba7b-4bd4-9cd8-7ba2b24fa626",
+        "role": "client",
+        "body": "Поменяйте фон всей страницы на тёмный"
+      }
+    ],
+    "final": {
+      "version": 3,
+      "stage": "shared"
+    }
+  },
+  "7c4570cd-4a59-4c48-9726-d4988695d6ba": {
+    "scenario": "theme",
+    "inputs": [
+      {
+        "id": "f851a14e-3192-48a4-a01f-5e4577c2b66a",
+        "role": "client",
+        "body": "В шапке поставьте тёмную фотографию сцены"
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "bb4b8a19-4abb-46eb-a1b2-dbacc4c32784": {
+    "scenario": "theme",
+    "inputs": [
+      {
+        "id": "605bcf23-1b61-449c-99cb-138e0248a3d1",
+        "role": "client",
+        "body": "Обычно я выбираю светлый фон, но для этого заказа мы ещё не решили"
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "47a116be-599f-4928-b933-8c392b68d439": {
+    "scenario": "theme",
+    "inputs": [
+      {
+        "id": "01fd67f3-6b9c-4b3d-ac72-a2af74192df7",
+        "role": "client",
+        "body": "Оформите весь сайт в тёмных тонах"
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "04afdee1-5da7-4572-bbd5-3eec51fe0148": {
+    "scenario": "S1",
+    "inputs": [
+      {
+        "id": "beccd532-1be5-4e43-b08f-5a179438fa43",
+        "role": "client",
+        "body": "Нужен промолендинг к запуску курса. На этот раз хочу тёмную тему."
+      },
+      {
+        "id": "b04fbb75-a67d-4a96-9eb5-696c6ab3f65d",
+        "role": "studio",
+        "body": "Нужна ли вёрстка? Для каких экранов подготовить макеты?"
+      },
+      {
+        "id": "a348a451-5c59-4413-91d2-8cd6bab958c2",
+        "role": "client",
+        "body": "Только дизайн. Макеты для телефона и компьютера."
+      }
+    ],
+    "final": {
+      "version": 3,
+      "stage": "accepted"
+    }
+  },
+  "b818afb4-7afe-4c56-ae0e-28ad720e485b": {
+    "scenario": "S2",
+    "inputs": [
+      {
+        "id": "488ca4ee-48b7-405e-9a41-9f19ff0e6814",
+        "role": "client",
+        "body": "Готовим страницу нового курса."
+      },
+      {
+        "id": "14714e23-921b-4580-922f-b555275cbc0a",
+        "role": "client",
+        "body": "У курса две аудитории: одни откроют страницу на телефоне, другие на компьютере. Подготовьте оба варианта."
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "c6a74073-4bb7-4d17-a66b-3b4c3939220b": {
+    "scenario": "S2",
+    "inputs": [
+      {
+        "id": "3225fe89-a5b7-4c1d-92d9-53856e4b1c14",
+        "role": "client",
+        "body": "Готовим страницу нового курса."
+      },
+      {
+        "id": "2fe7d91c-9402-43e4-a3de-0da44ab2e04c",
+        "role": "client",
+        "body": "Десктопную версию убираем. Оставьте один макет под экран смартфона."
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "10aee317-3463-4682-9289-7df21e2bba4f": {
+    "scenario": "S3",
+    "inputs": [
+      {
+        "id": "467a2692-3368-4dd1-8cc0-04f665920d17",
+        "role": "client",
+        "body": "Готовим страницу весеннего практикума."
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "sent"
+    }
+  },
+  "7539596e-d3a7-48f8-a054-17230279ec9d": {
+    "scenario": "S4",
+    "inputs": [
+      {
+        "id": "4ad03fd8-487c-450e-9560-8de2d50d825c",
+        "role": "client",
+        "body": "Планируем страницу семинара."
+      },
+      {
+        "id": "7704a562-259c-4458-9340-ca526a96e15a",
+        "role": "client",
+        "body": "Сделайте макет только для компьютера."
+      },
+      {
+        "id": "d456cc39-9923-4dc7-9f07-907c494cab81",
+        "role": "client",
+        "body": "Только дизайн. Макеты для телефона и компьютера."
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "96a6881e-6b76-4899-bbeb-320e55de29f4": {
+    "scenario": "S5",
+    "inputs": [
+      {
+        "id": "69315ad7-324c-413e-8d91-5b70447ce931",
+        "role": "client",
+        "body": "Нужен промолендинг к запуску курса. На этот раз хочу тёмную тему."
+      },
+      {
+        "id": "11da4a82-7a39-4d45-99db-5c9c187d4bb2",
+        "role": "client",
+        "body": "Выбираю светлую тему именно для этого курса."
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "accepted"
+    }
+  },
+  "efb38ec8-21a8-4505-a30b-d0e8134eeefb": {
+    "scenario": "S5",
+    "inputs": [],
+    "final": {
+      "version": 0,
+      "stage": "draft"
+    }
+  },
+  "43dbd467-5dbb-43f0-b829-1fa015c6bfca": {
+    "scenario": "S6",
+    "inputs": [
+      {
+        "id": "0376d378-f567-4e2f-b5ff-77fbc2ed5931",
+        "role": "client",
+        "body": "Нужен промолендинг к запуску курса. На этот раз хочу тёмную тему."
+      },
+      {
+        "id": "679c7c15-dfe0-496e-9ed4-4d6db46f6f85",
+        "role": "client",
+        "body": "Только дизайн. Нужны макеты для телефона и компьютера."
+      }
+    ],
+    "final": {
+      "version": 3,
+      "stage": "sent"
+    }
+  },
+  "a28c54ad-3753-4c36-92cf-a3626609758a": {
+    "scenario": "A1",
+    "inputs": [
+      {
+        "id": "274b5308-0835-4ee3-a489-a34ace4e48a4",
+        "role": "client",
+        "body": "Нужен промолендинг курса керамики. На первом экране обязательно покажите расписание занятий и форму записи"
+      },
+      {
+        "id": "82dc502a-069d-4d0a-adbd-75dc70515d41",
+        "role": "client",
+        "body": "Сделайте макет только для смартфона"
+      },
+      {
+        "id": "f7055dfd-067f-404e-b7df-673928f20773",
+        "role": "client",
+        "body": "Добавьте ещё макет для компьютера"
+      }
+    ],
+    "final": {
+      "version": 3,
+      "stage": "shared"
+    }
+  },
+  "ab4b08ff-f6e0-43d2-8942-40c2d5168c9a": {
+    "scenario": "A1",
+    "inputs": [
+      {
+        "id": "bcb20224-8a53-436c-a5fd-a30d70080849",
+        "role": "client",
+        "body": "В верхней части страницы разместите программу и кнопку регистрации"
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "e770ba9b-cb26-4f91-a4ee-1f5368d1803d": {
+    "scenario": "A1",
+    "inputs": [
+      {
+        "id": "84fe5347-7204-4619-a029-5756f35fe207",
+        "role": "client",
+        "body": "Сразу под обложкой поставьте календарь мастер-классов, а ниже оставьте место для отзывов."
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "f5b18357-7d77-4a63-b293-82ae28938224": {
+    "scenario": "A1",
+    "inputs": [
+      {
+        "id": "83d95c65-f156-4935-9232-4b77b308f211",
+        "role": "client",
+        "body": "В шапке укажите номер телефона мастерской и часы приёма звонков."
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "56731db6-82a8-49e4-b7f1-2cecb4acd810": {
+    "scenario": "A2",
+    "inputs": [
+      {
+        "id": "0302cc5d-fbe9-43d0-aecd-4c5314ad3009",
+        "role": "client",
+        "body": "Нужен промолендинг курса керамики. На первом экране обязательно покажите расписание занятий и форму записи"
+      },
+      {
+        "id": "ecd73604-4b41-41cb-ae6f-c095515598e0",
+        "role": "client",
+        "body": "Только дизайн. Сделайте макет для смартфона."
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "accepted"
+    }
+  },
+  "e50fca09-e529-4c40-9208-42f0bd4ae598": {
+    "scenario": "A2",
+    "inputs": [
+      {
+        "id": "6fff5775-f886-496d-b155-1dcf63e8fcd9",
+        "role": "client",
+        "body": "Готовим страницу выставки линогравюры. Покажите карту залов и часы открытия. Нужен макет только для компьютера."
+      },
+      {
+        "id": "139b23db-5247-4361-882d-2e1a0b8810e1",
+        "role": "client",
+        "body": "Передумали. Оставьте только версию для смартфона."
+      }
+    ],
+    "final": {
+      "version": 3,
+      "stage": "accepted"
+    }
+  },
+  "f9104f55-dfc9-4875-aa52-1644d640ed29": {
+    "scenario": "A3",
+    "inputs": [
+      {
+        "id": "b9fb20c3-55d8-40fb-b2b3-d5ed79cf2306",
+        "role": "client",
+        "body": "Готовим страницу открытой мастерской."
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "89ce3665-3fdd-448e-9374-2d30731878d7": {
+    "scenario": "A1-photo",
+    "inputs": [
+      {
+        "id": "79199126-fac4-4381-b743-3713945f24aa",
+        "role": "client",
+        "body": "Нужна страница фотовыставки. На первом экране разместите фотографию старого телефона и часы работы галереи."
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "cc5cfabb-0f50-458f-b7c3-62b660c61ccc": {
+    "scenario": "A1-photo",
+    "inputs": [
+      {
+        "id": "4c76df6a-98be-4dec-b7f5-a9202c1a5299",
+        "role": "client",
+        "body": "Нужна страница ремонтной мастерской. В каталоге покажите фото ноутбука и укажите стоимость замены батареи."
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "5c15c49c-e25b-4f4b-9e0c-dffce8bc68fd": {
+    "scenario": "A1-photo",
+    "inputs": [
+      {
+        "id": "fc3e808f-4b5e-4da3-a6d5-193061d9c7c1",
+        "role": "client",
+        "body": "На макете для ноутбука покажите фотографию телефона"
+      },
+      {
+        "id": "e050bf2b-f8be-45c8-91b7-77c361bb8e03",
+        "role": "client",
+        "body": "Добавьте ещё макет для смартфона."
+      },
+      {
+        "id": "5be37489-4f75-4ba4-aa0c-8a77ea419c63",
+        "role": "client",
+        "body": "Версию для смартфона отменяем. Оставьте только макет для ноутбука."
+      }
+    ],
+    "final": {
+      "version": 4,
+      "stage": "shared"
+    }
+  },
+  "0ad3c5ba-fabd-4964-938c-c398a5bc9b1e": {
+    "scenario": "A1-photo",
+    "inputs": [
+      {
+        "id": "8caf6794-6cbb-400e-8be8-be9aa412b88c",
+        "role": "client",
+        "body": "На макете для ноутбука покажите фотографию телефона."
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "5f060f04-0a6f-4b1c-8e3b-f3359ac27929": {
+    "scenario": "A1-photo",
+    "inputs": [
+      {
+        "id": "b39b7d28-96ab-4640-a4f6-e13e8ced1ecd",
+        "role": "client",
+        "body": "В каталоге покажите фото ноутбука и укажите стоимость замены батареи"
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "63bc833a-8ca6-4327-aeb0-6200ff405c6a": {
+    "scenario": "A1-photo",
+    "inputs": [
+      {
+        "id": "1de6280e-c1ca-4478-996b-065bb7c4c462",
+        "role": "client",
+        "body": "В версии для смартфона разместите снимок раскрытого ноутбука."
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "0035c62b-76c2-436a-afe8-dbe9f1c6eecb": {
+    "scenario": "A1-photo",
+    "inputs": [
+      {
+        "id": "699e77a9-2b82-433a-9bbd-9586cbea8389",
+        "role": "client",
+        "body": "На обложке будет нарисован ноутбук."
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "fa5caee0-57d5-4918-80c0-4c41d852fe5c": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "8c26e8d0-0eda-4ea4-8bd7-3fc1846db4ca",
+        "role": "client",
+        "body": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка"
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "b5b74538-6c51-40ee-944f-1fdf6c38ba64": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "db103f6a-9701-4fef-9ea0-98656d5053ae",
+        "role": "client",
+        "body": "От студии нужна только вёрстка"
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "2852750a-c6f6-4de1-a15b-411088e4f2e8": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "97a258be-0e44-4914-a1e7-270e3cd55086",
+        "role": "client",
+        "body": "Макеты согласованы. Нужно собрать по ним страницу в HTML и CSS"
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "a058958f-d9c5-4814-ae8c-4c905696e329": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "e9046df6-bc3b-40e9-89f3-63118af9eaae",
+        "role": "client",
+        "body": "Вёрстку сделает наша команда. У вас заказываем только дизайн"
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "02a83ffb-3a43-4479-b6f1-00f878569419": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "8adee5f2-07c9-4994-b508-cb1ebe93a86a",
+        "role": "client",
+        "body": "Нужно и нарисовать макеты, и сверстать по ним страницу"
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "f76025b0-1f55-4479-9d73-88700b0834c3": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "6a5731e9-ecf5-4c4e-8776-096172482ab9",
+        "role": "client",
+        "body": "Макеты уже лежат в Figma. Что поручим студии, решим завтра"
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  },
+  "30c9b280-3553-4510-ba68-c420a1520c4e": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "607a6fcc-0bc4-4ed5-838c-a2d5369d1322",
+        "role": "client",
+        "body": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка"
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "d2caaa93-4dc2-4968-9098-48381e894c2e": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "f489d0c1-1b62-4b9f-a1c5-e2e536c8f269",
+        "role": "client",
+        "body": "От студии нужна только вёрстка"
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "24691e70-c721-4b55-9850-02d8192dc89e": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "43f18fb1-4a0a-4b35-b719-a9cffc66ed95",
+        "role": "client",
+        "body": "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка."
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "74fd1823-34f4-4a85-86ec-486e7691d96f": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "6c4b51b7-fda2-42dc-89c6-da0fd9a5a241",
+        "role": "client",
+        "body": "От студии нужна только вёрстка."
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "1b83b2ca-2a45-41a3-a4f9-6af2642447c0": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "64932a6e-2846-451d-a542-337e149ac384",
+        "role": "client",
+        "body": "Эскизы утверждены. Превратите их в работающую веб-страницу."
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "032eebda-09ad-41ee-acbc-d12fadd7bbcb": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "7e35826a-ffa4-4e49-b1f0-9c175fb13b6c",
+        "role": "client",
+        "body": "HTML и CSS напишем сами. От вас ждём визуальную концепцию страницы."
+      }
+    ],
+    "final": {
+      "version": 2,
+      "stage": "shared"
+    }
+  },
+  "1b762a35-2e87-48b0-afe0-bdd96c580950": {
+    "scenario": "work-scope",
+    "inputs": [
+      {
+        "id": "3a24a9ed-386c-40e4-90b5-a63504187172",
+        "role": "client",
+        "body": "Готовим страницу нового курса."
+      }
+    ],
+    "final": {
+      "version": 1,
+      "stage": "shared"
+    }
+  }
+}

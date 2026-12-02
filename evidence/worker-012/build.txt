@@ -1,0 +1,17 @@
+
+> deal-room@0.1.0 build
+> npm run check && vite build
+
+
+> deal-room@0.1.0 check
+> tsc --noEmit
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1584 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.55 kB │ gzip:  0.36 kB
+dist/assets/index-DnEyV6tR.css   17.52 kB │ gzip:  5.16 kB
+dist/assets/index-Bt5u_umG.js   268.93 kB │ gzip: 82.09 kB
+✓ built in 1.07s

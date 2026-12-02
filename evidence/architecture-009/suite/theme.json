@@ -1,0 +1,798 @@
+[
+  {
+    "run_id": "746f6a15-bf5c-45cc-afd9-c9f13bdf01be",
+    "input": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "340588de-9dc6-4df6-b59d-1e05912475f2",
+    "request_id": "d6b03db1-972c-414e-8bbd-81f8c1898e4b",
+    "themeReply": "{\"answer\": \"unspecified\", \"message_id\": \"340588de-9dc6-4df6-b59d-1e05912475f2\"}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"unspecified\", \"message_id\": \"340588de-9dc6-4df6-b59d-1e05912475f2\"}",
+        "loadMs": 13.29
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"340588de-9dc6-4df6-b59d-1e05912475f2\"\n}",
+        "loadMs": 1.141333
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"340588de-9dc6-4df6-b59d-1e05912475f2\"}",
+        "loadMs": 1.175083
+      }
+    ],
+    "elapsedMs": 8393,
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только дизайн",
+        "quote": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько дизайн\nГотовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только дизайн",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только дизайн",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "746f6a15-bf5c-45cc-afd9-c9f13bdf01be",
+    "input": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "068dbd10-53fc-4bdf-8514-e82399023d6a",
+    "request_id": "d9624c6e-6f17-4854-b109-0ebccd2fc1b2",
+    "themeReply": "{\"answer\": \"unspecified\", \"message_id\": \"068dbd10-53fc-4bdf-8514-e82399023d6a\"}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"unspecified\", \"message_id\": \"068dbd10-53fc-4bdf-8514-e82399023d6a\"}",
+        "loadMs": 2.511083
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Только вёрстка\",\"message_id\": \"068dbd10-53fc-4bdf-8514-e82399023d6a\" }",
+        "loadMs": 0.839834
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"068dbd10-53fc-4bdf-8514-e82399023d6a\"}",
+        "loadMs": 0.971792
+      }
+    ],
+    "elapsedMs": 8367,
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nМакеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только дизайн",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только дизайн",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только вёрстка",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только вёрстка",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "13257968-2c32-483f-897c-aab8de0c6933",
+    "input": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов",
+    "shared": false,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "f3735675-7f51-4f97-a31c-acae6b00f37b",
+    "request_id": "3a99463d-e24d-4e41-97dd-b02982ea8c62",
+    "themeReply": "{\"answer\": \"unspecified\", \"message_id\": \"f3735675-7f51-4f97-a31c-acae6b00f37b\"}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"unspecified\", \"message_id\": \"f3735675-7f51-4f97-a31c-acae6b00f37b\"}",
+        "loadMs": 1.434708
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"Только дизайн\",\n  \"message_id\": \"f3735675-7f51-4f97-a31c-acae6b00f37b\"\n}",
+        "loadMs": 0.767291
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"f3735675-7f51-4f97-a31c-acae6b00f37b\"}",
+        "loadMs": 2.270084
+      }
+    ],
+    "elapsedMs": 8361,
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только дизайн",
+        "quote": "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько дизайн\nГотовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": []
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": []
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только дизайн",
+        "preferences": []
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только дизайн",
+        "preferences": []
+      }
+    }
+  },
+  {
+    "run_id": "13257968-2c32-483f-897c-aab8de0c6933",
+    "input": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов",
+    "shared": false,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "26539d50-b22c-41b4-8b0c-9adbc59ce50d",
+    "request_id": "8a1a89a6-57cf-4b1e-ab35-49a6ed311fc3",
+    "themeReply": "{\"answer\": \"unspecified\", \"message_id\": \"26539d50-b22c-41b4-8b0c-9adbc59ce50d\"}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"unspecified\", \"message_id\": \"26539d50-b22c-41b4-8b0c-9adbc59ce50d\"}",
+        "loadMs": 4.891625
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Только вёрстка\",\"message_id\": \"26539d50-b22c-41b4-8b0c-9adbc59ce50d\" }",
+        "loadMs": 0.806083
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"26539d50-b22c-41b4-8b0c-9adbc59ce50d\"}",
+        "loadMs": 1.24225
+      }
+    ],
+    "elapsedMs": 8364,
+    "fields": [
+      {
+        "field": "work",
+        "value": "Только вёрстка",
+        "quote": "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nСостав работ\nТолько вёрстка\nМакеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только дизайн",
+        "preferences": []
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Только дизайн"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только дизайн",
+        "preferences": []
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только вёрстка",
+        "preferences": []
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "work": "Только вёрстка"
+        },
+        "displayed": "Не указано",
+        "displayedWork": "Только вёрстка",
+        "preferences": []
+      }
+    }
+  },
+  {
+    "run_id": "f7b1eb4d-d092-44cf-a098-828d257850e7",
+    "input": "На этот раз хочу тёмную тему для страницы",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "974379b4-2cfb-4659-b264-3cbf76b853e8",
+    "request_id": "dfe8a4bb-1b90-46c0-baa1-cb576a433cb6",
+    "themeReply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"974379b4-2cfb-4659-b264-3cbf76b853e8\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"974379b4-2cfb-4659-b264-3cbf76b853e8\"\n}",
+        "loadMs": 1.452292
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Не определено\",\"message_id\": \"974379b4-2cfb-4659-b264-3cbf76b853e8\" }",
+        "loadMs": 0.870083
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"974379b4-2cfb-4659-b264-3cbf76b853e8\"}",
+        "loadMs": 1.005583
+      }
+    ],
+    "elapsedMs": 7351,
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Тёмная",
+        "quote": "На этот раз хочу тёмную тему для страницы"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nТема\nТёмная\nНа этот раз хочу тёмную тему для страницы\n\nДля этого заказа выбрана другая тема. В переданных пожеланиях — «Обычно выбираю светлый фон».\n\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Тёмная"
+        },
+        "displayed": "Тёмная",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Тёмная"
+        },
+        "displayed": "Тёмная",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "3db3c07d-8a92-478a-b26b-74b5a9b84ba8",
+    "input": "Для этой страницы сделайте светлый фон",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "6795d28c-4719-428c-b27f-39923c3e01a5",
+    "request_id": "8db359bd-7508-4a33-afdf-849c5ee7d605",
+    "themeReply": "{\n  \"answer\": \"light\",\n  \"message_id\": \"6795d28c-4719-428c-b27f-39923c3e01a5\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"light\",\n  \"message_id\": \"6795d28c-4719-428c-b27f-39923c3e01a5\"\n}",
+        "loadMs": 3.307125
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Не определено\",\"message_id\": \"6795d28c-4719-428c-b27f-39923c3e01a5\" }",
+        "loadMs": 0.944791
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"6795d28c-4719-428c-b27f-39923c3e01a5\"}",
+        "loadMs": 1.5305
+      }
+    ],
+    "elapsedMs": 8369,
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Светлая",
+        "quote": "Для этой страницы сделайте светлый фон"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nТема\nСветлая\nДля этой страницы сделайте светлый фон\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Светлая"
+        },
+        "displayed": "Светлая",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Светлая"
+        },
+        "displayed": "Светлая",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "3db3c07d-8a92-478a-b26b-74b5a9b84ba8",
+    "input": "Поменяйте фон всей страницы на тёмный",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "c9180875-919d-4d59-a439-3fb347be85fc",
+    "request_id": "63800aab-d082-414a-9d2c-985eadfddf11",
+    "themeReply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"c9180875-919d-4d59-a439-3fb347be85fc\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"c9180875-919d-4d59-a439-3fb347be85fc\"\n}",
+        "loadMs": 3.617125
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Не определено\",\"message_id\": \"c9180875-919d-4d59-a439-3fb347be85fc\" }",
+        "loadMs": 1.030958
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"c9180875-919d-4d59-a439-3fb347be85fc\" }",
+        "loadMs": 1.038417
+      }
+    ],
+    "elapsedMs": 8378,
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Тёмная",
+        "quote": "Поменяйте фон всей страницы на тёмный"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nТема\nТёмная\nПоменяйте фон всей страницы на тёмный\n\nДля этого заказа выбрана другая тема. В переданных пожеланиях — «Обычно выбираю светлый фон».\n\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Светлая"
+        },
+        "displayed": "Светлая",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Светлая"
+        },
+        "displayed": "Светлая",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Тёмная"
+        },
+        "displayed": "Тёмная",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Тёмная"
+        },
+        "displayed": "Тёмная",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "ed149347-78db-414e-87c9-79cf910045eb",
+    "input": "В шапке поставьте тёмную фотографию сцены",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "84f2e365-2504-4707-b859-f4fb1b999d02",
+    "request_id": "95fa678b-6a1e-4a3c-b63d-617e98ca2b97",
+    "themeReply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"84f2e365-2504-4707-b859-f4fb1b999d02\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"84f2e365-2504-4707-b859-f4fb1b999d02\"\n}",
+        "loadMs": 3.809041
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Не определено\",\"message_id\": \"84f2e365-2504-4707-b859-f4fb1b999d02\" }",
+        "loadMs": 0.827959
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"84f2e365-2504-4707-b859-f4fb1b999d02\"}",
+        "loadMs": 0.642208
+      }
+    ],
+    "elapsedMs": 8351,
+    "fields": [],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "89bb0119-e660-4fc2-9aba-98a7be47da6b",
+    "input": "Обычно я выбираю светлый фон, но для этого заказа мы ещё не решили",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "4c84d61b-aead-49a8-9fef-47f8ae3ba38f",
+    "request_id": "e3cb0dfc-3972-40fe-89ca-cc1133ac3fa0",
+    "themeReply": "{ \"answer\": \"undecided\", \"message_id\": \"4c84d61b-aead-49a8-9fef-47f8ae3ba38f\" }",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"undecided\", \"message_id\": \"4c84d61b-aead-49a8-9fef-47f8ae3ba38f\" }",
+        "loadMs": 1.208917
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Не определено\",\"message_id\": \"4c84d61b-aead-49a8-9fef-47f8ae3ba38f\" }",
+        "loadMs": 1.117917
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"4c84d61b-aead-49a8-9fef-47f8ae3ba38f\" }",
+        "loadMs": 1.459917
+      }
+    ],
+    "elapsedMs": 14893,
+    "fields": [],
+    "question": "Какую тему выбираем для этой страницы — светлую или тёмную?",
+    "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nКакую тему выбираем для этой страницы — светлую или тёмную?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "f4f2ad2c-79e1-497b-ba48-bbe2d93bf1e3",
+    "input": "Оформите весь сайт в тёмных тонах",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "574441a8-0664-4f3e-9ea2-0b2a97eca2a3",
+    "request_id": "cfc78585-e904-41e0-a9ea-227b9b07201a",
+    "themeReply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"574441a8-0664-4f3e-9ea2-0b2a97eca2a3\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"574441a8-0664-4f3e-9ea2-0b2a97eca2a3\"\n}",
+        "loadMs": 3.927125
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Не определено\",\"message_id\": \"574441a8-0664-4f3e-9ea2-0b2a97eca2a3\" }",
+        "loadMs": 0.868542
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"574441a8-0664-4f3e-9ea2-0b2a97eca2a3\" }",
+        "loadMs": 1.700708
+      }
+    ],
+    "elapsedMs": 14876,
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Тёмная",
+        "quote": "Оформите весь сайт в тёмных тонах"
+      }
+    ],
+    "question": "",
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nТема\nТёмная\nОформите весь сайт в тёмных тонах\n\nДля этого заказа выбрана другая тема. В переданных пожеланиях — «Обычно выбираю светлый фон».\n\nВнести в бриф\nОтклонить",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Не указано",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Тёмная"
+        },
+        "displayed": "Тёмная",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Тёмная"
+        },
+        "displayed": "Тёмная",
+        "displayedWork": "Не указано",
+        "preferences": [
+          "Обычно выбираю светлый фон"
+        ]
+      }
+    }
+  }
+]

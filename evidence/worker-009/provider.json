@@ -1,0 +1,61 @@
+{
+  "list": "NAME          ID              SIZE      MODIFIED       \nqwen2.5:7b    845dbda0ea48    4.7 GB    15 minutes ago    \nqwen2.5:3b    357c53fb659c    1.9 GB    4 hours ago       \n",
+  "ollamaVersion": "ollama version is 0.33.3\n",
+  "tag": {
+    "name": "qwen2.5:7b",
+    "model": "qwen2.5:7b",
+    "modified_at": "2026-12-02T21:21:32.632247493+02:00",
+    "size": 4683087332,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 3584
+    },
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "before": {
+    "ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    UNTIL \n",
+    "api_ps": {
+      "models": []
+    },
+    "time": 1796240218.2851698
+  },
+  "after_first_card": {
+    "ps": "NAME          ID              SIZE      PROCESSOR    CONTEXT    UNTIL              \nqwen2.5:7b    845dbda0ea48    4.7 GB    100% GPU     4096       4 minutes from now    \n",
+    "api_ps": {
+      "models": [
+        {
+          "name": "qwen2.5:7b",
+          "model": "qwen2.5:7b",
+          "size": 4740716952,
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "7.6B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-12-02T21:42:10.604914+02:00",
+          "size_vram": 4740716952,
+          "context_length": 4096
+        }
+      ]
+    },
+    "time": 1796240231.71561
+  }
+}

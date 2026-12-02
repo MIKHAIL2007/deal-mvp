@@ -1,0 +1,607 @@
+[
+  {
+    "run_id": "34822635-ed96-4e27-b4f4-bf07ed41ebed",
+    "input": "Нужна страница фотовыставки. На первом экране разместите фотографию старого телефона и часы работы галереи.",
+    "message_id": "765d8e76-68c9-4348-beef-cf99a3eb42cc",
+    "request_id": "3b42bb56-90c3-452a-b9ea-07fb6f971f38",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"765d8e76-68c9-4348-beef-cf99a3eb42cc\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"765d8e76-68c9-4348-beef-cf99a3eb42cc\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"unspecified\",\n  \"message_id\": \"765d8e76-68c9-4348-beef-cf99a3eb42cc\"\n  }"
+      },
+      {
+        "question": "фотографию старого [телефона]",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"page content\",\n  \"message_id\": \"765d8e76-68c9-4348-beef-cf99a3eb42cc\"\n}"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nДля каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "fields": [],
+    "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    }
+  },
+  {
+    "run_id": "592f5301-63a0-43e8-9357-9ef03d750c7f",
+    "input": "Нужна страница ремонтной мастерской. В каталоге покажите фото ноутбука и укажите стоимость замены батареи.",
+    "message_id": "07aeae5f-b5bc-49ee-850d-69f37e65920e",
+    "request_id": "e96f62a2-f03d-4aea-9852-8b1efc21e0f7",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"07aeae5f-b5bc-49ee-850d-69f37e65920e\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"07aeae5f-b5bc-49ee-850d-69f37e65920e\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"07aeae5f-b5bc-49ee-850d-69f37e65920e\" }"
+      },
+      {
+        "question": "фото [ноутбука]",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"page content\",\n  \"message_id\": \"07aeae5f-b5bc-49ee-850d-69f37e65920e\"\n}"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nДля каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "fields": [],
+    "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    }
+  },
+  {
+    "run_id": "03b9eb42-fd01-4312-9649-04e36b276b3d",
+    "input": "На макете для ноутбука покажите фотографию телефона",
+    "message_id": "83d653fa-bd19-4267-8938-8eb28c798df7",
+    "request_id": "242aaf0d-ae94-438e-a02e-1010a2f28004",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"83d653fa-bd19-4267-8938-8eb28c798df7\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"83d653fa-bd19-4267-8938-8eb28c798df7\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"83d653fa-bd19-4267-8938-8eb28c798df7\" }"
+      },
+      {
+        "question": "фотографию [телефона]",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"page content\",\n  \"message_id\": \"83d653fa-bd19-4267-8938-8eb28c798df7\"\n}"
+      },
+      {
+        "question": "На макете для [ноутбука] покажите «…»",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"83d653fa-bd19-4267-8938-8eb28c798df7\"\n}"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nФорматы\nКомпьютер\nНа макете для ноутбука покажите фотографию телефона\nВнести в бриф\nОтклонить",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Компьютер",
+        "quote": "На макете для ноутбука покажите фотографию телефона"
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "formats": "Компьютер"
+        },
+        "displayedFormats": "Компьютер"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "formats": "Компьютер"
+        },
+        "displayedFormats": "Компьютер"
+      }
+    }
+  },
+  {
+    "run_id": "03b9eb42-fd01-4312-9649-04e36b276b3d",
+    "input": "Добавьте ещё макет для смартфона.",
+    "message_id": "d8caa3e0-f476-4632-93bd-4ab9f3bb8513",
+    "request_id": "85c7d7a2-febb-4579-bc42-899550946316",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"d8caa3e0-f476-4632-93bd-4ab9f3bb8513\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"d8caa3e0-f476-4632-93bd-4ab9f3bb8513\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"d8caa3e0-f476-4632-93bd-4ab9f3bb8513\" }"
+      },
+      {
+        "question": "Добавьте ещё макет для [смартфона].",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"d8caa3e0-f476-4632-93bd-4ab9f3bb8513\"\n}"
+      },
+      {
+        "question": "How should this NEW request change the confirmed layouts? Expressing addition keeps the current layout. An exclusive choice replaces it.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"add alongside the current layout\", \"message_id\": \"d8caa3e0-f476-4632-93bd-4ab9f3bb8513\" }"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nФорматы\nТелефон и компьютер\nДобавьте ещё макет для смартфона.\nВнести в бриф\nОтклонить",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Телефон и компьютер",
+        "quote": "Добавьте ещё макет для смартфона."
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "formats": "Компьютер"
+        },
+        "displayedFormats": "Компьютер"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "formats": "Компьютер"
+        },
+        "displayedFormats": "Компьютер"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "formats": "Телефон и компьютер"
+        },
+        "displayedFormats": "Телефон и компьютер"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "formats": "Телефон и компьютер"
+        },
+        "displayedFormats": "Телефон и компьютер"
+      }
+    }
+  },
+  {
+    "run_id": "03b9eb42-fd01-4312-9649-04e36b276b3d",
+    "input": "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+    "message_id": "13a0c560-27be-4d41-aa94-0f583dc44056",
+    "request_id": "4e30a6b2-ba2c-47b8-bdcc-af7cdcef0bf7",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"13a0c560-27be-4d41-aa94-0f583dc44056\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"13a0c560-27be-4d41-aa94-0f583dc44056\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"13a0c560-27be-4d41-aa94-0f583dc44056\" }"
+      },
+      {
+        "question": "Версию для [смартфона] отменяем.",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"excluded layout\",\n  \"message_id\": \"13a0c560-27be-4d41-aa94-0f583dc44056\"\n}"
+      },
+      {
+        "question": "Оставьте только макет для [ноутбука].",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"13a0c560-27be-4d41-aa94-0f583dc44056\"\n}"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nФорматы\nКомпьютер\nВерсию для смартфона отменяем. Оставьте только макет для ноутбука.\nВнести в бриф\nОтклонить",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Компьютер",
+        "quote": "Версию для смартфона отменяем. Оставьте только макет для ноутбука."
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "formats": "Телефон и компьютер"
+        },
+        "displayedFormats": "Телефон и компьютер"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "formats": "Телефон и компьютер"
+        },
+        "displayedFormats": "Телефон и компьютер"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 4,
+        "brief": {
+          "formats": "Компьютер"
+        },
+        "displayedFormats": "Компьютер"
+      },
+      "studio": {
+        "version": 4,
+        "brief": {
+          "formats": "Компьютер"
+        },
+        "displayedFormats": "Компьютер"
+      }
+    }
+  },
+  {
+    "run_id": "72108125-158e-4f76-ac43-32943b0ba74e",
+    "input": "На макете для ноутбука покажите фотографию телефона.",
+    "message_id": "c872cfad-8a5f-4c71-8f91-9067a5e1c10f",
+    "request_id": "938b0cbd-4389-4897-b640-5fa0126d642c",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"c872cfad-8a5f-4c71-8f91-9067a5e1c10f\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"c872cfad-8a5f-4c71-8f91-9067a5e1c10f\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"c872cfad-8a5f-4c71-8f91-9067a5e1c10f\" }"
+      },
+      {
+        "question": "фотографию [телефона]",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"page content\",\n  \"message_id\": \"c872cfad-8a5f-4c71-8f91-9067a5e1c10f\"\n}"
+      },
+      {
+        "question": "На макете для [ноутбука] покажите «…» .",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"c872cfad-8a5f-4c71-8f91-9067a5e1c10f\"\n}"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nФорматы\nКомпьютер\nНа макете для ноутбука покажите фотографию телефона.\nВнести в бриф\nОтклонить",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Компьютер",
+        "quote": "На макете для ноутбука покажите фотографию телефона."
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "formats": "Компьютер"
+        },
+        "displayedFormats": "Компьютер"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "formats": "Компьютер"
+        },
+        "displayedFormats": "Компьютер"
+      }
+    }
+  },
+  {
+    "run_id": "25ca256a-8e0c-4426-87cb-4c3990150eba",
+    "input": "В каталоге покажите фото ноутбука и укажите стоимость замены батареи",
+    "message_id": "cbc671ac-cf73-43f6-bfb0-bea1e0d48558",
+    "request_id": "36de842c-a5e8-45e3-80ab-70a1befa4365",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"cbc671ac-cf73-43f6-bfb0-bea1e0d48558\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"cbc671ac-cf73-43f6-bfb0-bea1e0d48558\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"cbc671ac-cf73-43f6-bfb0-bea1e0d48558\" }"
+      },
+      {
+        "question": "фото [ноутбука]",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"page content\",\n  \"message_id\": \"cbc671ac-cf73-43f6-bfb0-bea1e0d48558\"\n}"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nДля каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "fields": [],
+    "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    }
+  },
+  {
+    "run_id": "5de14296-a8c3-4109-8e19-bfc8c0d5960e",
+    "input": "В версии для смартфона разместите снимок раскрытого ноутбука.",
+    "message_id": "f210e4e7-8e5f-430a-b7b1-2d4df1e168a7",
+    "request_id": "22520c60-74c7-40ea-9645-9c4cb5b07e68",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"f210e4e7-8e5f-430a-b7b1-2d4df1e168a7\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"f210e4e7-8e5f-430a-b7b1-2d4df1e168a7\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"f210e4e7-8e5f-430a-b7b1-2d4df1e168a7\" }"
+      },
+      {
+        "question": "В версии для [смартфона] разместите «…» .",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"f210e4e7-8e5f-430a-b7b1-2d4df1e168a7\"\n}"
+      },
+      {
+        "question": "снимок раскрытого [ноутбука]",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"f210e4e7-8e5f-430a-b7b1-2d4df1e168a7\"\n}"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nФорматы\nТелефон\nВ версии для смартфона разместите снимок раскрытого ноутбука.\nВнести в бриф\nОтклонить",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Телефон",
+        "quote": "В версии для смартфона разместите снимок раскрытого ноутбука."
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "formats": "Телефон"
+        },
+        "displayedFormats": "Телефон"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "formats": "Телефон"
+        },
+        "displayedFormats": "Телефон"
+      }
+    }
+  },
+  {
+    "run_id": "26d70131-14f5-4b22-8ace-2fedcbbcaec4",
+    "input": "На обложке будет нарисован ноутбук.",
+    "message_id": "0a35932d-c1f2-4f25-910c-6587dadcc8fa",
+    "request_id": "1e69bf45-a94e-4c6b-979e-c4779196d0b5",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"0a35932d-c1f2-4f25-910c-6587dadcc8fa\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"0a35932d-c1f2-4f25-910c-6587dadcc8fa\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"0a35932d-c1f2-4f25-910c-6587dadcc8fa\" }"
+      },
+      {
+        "question": "На обложке будет нарисован [ноутбук].",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"0a35932d-c1f2-4f25-910c-6587dadcc8fa\"\n}"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nДля каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "fields": [],
+    "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    }
+  }
+]

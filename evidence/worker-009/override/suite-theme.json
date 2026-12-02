@@ -1,0 +1,55 @@
+{
+  "6b84d793-d5f2-4f6d-b560-4924cadfe0d2": [
+    {
+      "message_id": "56a7e1ea-7ff4-484e-95e7-79c44ee92f88",
+      "input": "Планируем страницу семинара.",
+      "replies": [
+        {
+          "model": "qwen2.5:3b",
+          "content": "{\"answer\": \"unspecified\", \"message_id\": \"56a7e1ea-7ff4-484e-95e7-79c44ee92f88\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "2aaa2338-be4d-4078-80d1-dde6d9de63f9",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "20d3f2fc-3136-4de0-ae2f-8a418f9edee4",
+      "input": "Сделайте макет только для компьютера.",
+      "replies": [
+        {
+          "model": "qwen2.5:3b",
+          "content": "{\n  \"answer\": \"unspecified\",\n  \"message_id\": \"20d3f2fc-3136-4de0-ae2f-8a418f9edee4\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "031691e5-36cb-4dcb-b001-b60c3a91c191",
+          "base": 1,
+          "mode": "live",
+          "status": "error",
+          "fields": []
+        },
+        {
+          "id": "e38b9b3d-b7b8-4110-9184-ea2bde7e2c0f",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Компьютер",
+              "quote": "Сделайте макет только для компьютера."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

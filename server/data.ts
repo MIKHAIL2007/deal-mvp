@@ -1,0 +1,325 @@
+import { DatabaseSync } from "node:sqlite";
+import { dirname, resolve } from "node:path";
+import { mkdirSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { clarification } from "../shared/types";
+import type {
+  Brief,
+  Example,
+  Memory,
+  Preference,
+  Role,
+  Stage,
+  Terms,
+  View,
+  Analysis,
+  Message,
+  QuestionSuggestion,
+  Offer,
+} from "../shared/types";
+export const dbPath = resolve(process.env.DEAL_DB || "data/deal.sqlite");
+mkdirSync(dirname(dbPath), { recursive: true });
+export const db = new DatabaseSync(dbPath);
+db.exec(`
+PRAGMA journal_mode=WAL;
+PRAGMA foreign_keys=ON;
+PRAGMA busy_timeout=5000;
+CREATE TABLE IF NOT EXISTS rooms(number INTEGER PRIMARY KEY AUTOINCREMENT, run TEXT UNIQUE NOT NULL, order_id TEXT UNIQUE NOT NULL, stage TEXT NOT NULL DEFAULT 'draft', request TEXT NOT NULL DEFAULT '', version INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS client_memory(run TEXT PRIMARY KEY REFERENCES rooms(run), payload TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS studio_memory(run TEXT PRIMARY KEY REFERENCES rooms(run), payload TEXT NOT NULL, rate INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS permissions(run TEXT REFERENCES rooms(run), id TEXT, label TEXT NOT NULL, PRIMARY KEY(run,id));
+CREATE TABLE IF NOT EXISTS briefs(run TEXT REFERENCES rooms(run), version INTEGER, fields TEXT NOT NULL, PRIMARY KEY(run,version));
+CREATE TABLE IF NOT EXISTS messages(id TEXT PRIMARY KEY, run TEXT NOT NULL REFERENCES rooms(run), role TEXT NOT NULL, body TEXT NOT NULL, time TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS analyses(id TEXT PRIMARY KEY, run TEXT NOT NULL REFERENCES rooms(run), messageId TEXT NOT NULL REFERENCES messages(id), base INTEGER NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL, changes TEXT NOT NULL DEFAULT '[]', question TEXT NOT NULL DEFAULT '', error TEXT NOT NULL DEFAULT '', model TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS drafts(run TEXT PRIMARY KEY REFERENCES rooms(run), base INTEGER NOT NULL, revision INTEGER NOT NULL, terms TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS offers(run TEXT REFERENCES rooms(run), version INTEGER, briefVersion INTEGER NOT NULL, scope TEXT NOT NULL, cents INTEGER NOT NULL, due TEXT NOT NULL, PRIMARY KEY(run,version));
+CREATE TABLE IF NOT EXISTS acceptances(run TEXT PRIMARY KEY, version INTEGER NOT NULL, FOREIGN KEY(run,version) REFERENCES offers(run,version));
+CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY, time TEXT NOT NULL, run_id TEXT NOT NULL REFERENCES rooms(run), order_id TEXT NOT NULL, role TEXT NOT NULL, action TEXT NOT NULL, result TEXT NOT NULL, detail TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS events_run ON events(run_id,seq);
+`);
+// 009 recorded the starter only as a studio message with its original text.
+atomic(() => {
+  if (one<{ user_version: number }>("PRAGMA user_version")!.user_version >= 1)
+    return;
+  db.exec(`CREATE TABLE sent_questions(
+    run TEXT NOT NULL REFERENCES rooms(run), source TEXT NOT NULL,
+    messageId TEXT NOT NULL REFERENCES messages(id), PRIMARY KEY(run,source)
+  );
+  CREATE INDEX sent_questions_message ON sent_questions(messageId);`);
+  write(
+    `INSERT OR IGNORE INTO sent_questions(run,source,messageId)
+    SELECT run,'initial',id FROM messages WHERE role='studio' AND body=? ORDER BY rowid`,
+    clarification,
+  );
+  db.exec("PRAGMA user_version=1");
+});
+type Param = string | number | null;
+export function one<T>(sql: string, ...p: Param[]): T | undefined {
+  return db.prepare(sql).get(...p) as T | undefined;
+}
+export function rows<T>(sql: string, ...p: Param[]): T[] {
+  return db.prepare(sql).all(...p) as T[];
+}
+export function write(sql: string, ...p: Param[]) {
+  return db.prepare(sql).run(...p);
+}
+export function atomic<T>(fn: () => T): T {
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const result = fn();
+    db.exec("COMMIT");
+    return result;
+  } catch (e) {
+    db.exec("ROLLBACK");
+    throw e;
+  }
+}
+export class Problem extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+export function need(
+  condition: unknown,
+  status: number,
+  message: string,
+): asserts condition {
+  if (!condition) throw new Problem(status, message);
+}
+export const uid = randomUUID;
+export const now = () => new Date().toISOString();
+export interface Room {
+  number: number;
+  run: string;
+  order_id: string;
+  stage: Stage;
+  request: string;
+  version: number;
+}
+export function room(run: string) {
+  const r = one<Room>("SELECT * FROM rooms WHERE run=?", run);
+  need(r, 404, "Заказ не найден");
+  return r;
+}
+export function event(
+  r: Room,
+  role: Role | "system",
+  action: string,
+  detail: Record<string, unknown> = {},
+  result = "ok",
+) {
+  write(
+    "INSERT INTO events(time,run_id,order_id,role,action,result,detail) VALUES(?,?,?,?,?,?,?)",
+    now(),
+    r.run,
+    r.order_id,
+    role,
+    action,
+    result,
+    JSON.stringify(detail),
+  );
+}
+const memories: Memory[] = [
+  {
+    id: "light",
+    label: "Обычно выбираю светлый фон",
+    project: "Лекции о свете",
+    studio: "Бюро Пиксель",
+    quote: "На светлом фоне материалы курса читать легче. Оставим так.",
+  },
+  {
+    id: "still",
+    label: "Без анимации",
+    project: "Атлас звука",
+    studio: "Мастерская Линия",
+    quote: "Пусть страницы будут спокойными. Уберём движение при прокрутке.",
+  },
+];
+const examples: Example[] = [
+  {
+    title: "Курс «Типографика»",
+    work: "Только дизайн",
+    formats: "Телефон и компьютер",
+    hours: 4,
+    note: "Два макета по готовой структуре.",
+  },
+  {
+    title: "Школа «Контур»",
+    work: "Только дизайн",
+    formats: "Телефон и компьютер",
+    hours: 6,
+    note: "Два макета с отдельной композицией обложки.",
+  },
+  {
+    title: "Практикум «Ритм»",
+    work: "Только дизайн",
+    formats: "Телефон",
+    hours: 3,
+    note: "Один мобильный макет.",
+  },
+];
+export function createRoom() {
+  return atomic(() => {
+    const run = uid();
+    write("INSERT INTO rooms(run,order_id) VALUES(?,?)", run, uid());
+    write(
+      "INSERT INTO client_memory VALUES(?,?)",
+      run,
+      JSON.stringify(memories),
+    );
+    write(
+      "INSERT INTO studio_memory VALUES(?,?,?)",
+      run,
+      JSON.stringify(examples),
+      5000,
+    );
+    write("INSERT INTO briefs VALUES(?,0,?)", run, "{}");
+    event(room(run), "system", "session.created");
+    return run;
+  });
+}
+export function sharedContext(r: Room) {
+  const brief: Brief = JSON.parse(
+    one<{ fields: string }>(
+      "SELECT fields FROM briefs WHERE run=? AND version=?",
+      r.run,
+      r.version,
+    )!.fields,
+  );
+  const shared = rows<Preference>(
+    "SELECT id,label FROM permissions WHERE run=? ORDER BY rowid",
+    r.run,
+  );
+  return { brief, shared };
+}
+export function clientMemory(run: string): Memory[] {
+  return JSON.parse(
+    one<{ payload: string }>(
+      "SELECT payload FROM client_memory WHERE run=?",
+      run,
+    )!.payload,
+  );
+}
+export function estimate(brief: Brief, catalog: Example[], rate: number) {
+  const matches = catalog.filter(
+    (e) => e.work === brief.work && e.formats === brief.formats,
+  );
+  const costs = matches.map((e) => e.hours * rate);
+  const range: [number, number] | null = costs.length
+    ? [Math.min(...costs), Math.max(...costs)]
+    : null;
+  return { matches, range };
+}
+export function roleView(run: string, role: Role): View {
+  const r = room(run),
+    { brief, shared } = sharedContext(r);
+  const view: View = {
+    run,
+    order: r.order_id,
+    number: r.number,
+    role,
+    stage: r.stage,
+    request: r.request,
+    version: r.version,
+    brief,
+    shared,
+    messages: rows<Message>(
+      "SELECT id,role,body,time FROM messages WHERE run=? ORDER BY rowid",
+      run,
+    ),
+    analyses: rows<Omit<Analysis, "changes"> & { changes: string }>(
+      "SELECT id,messageId,base,mode,status,changes,question,error,model FROM analyses WHERE run=? ORDER BY rowid",
+      run,
+    ).map((a) => ({
+      ...a,
+      question: role === "studio" ? a.question : "",
+      changes: JSON.parse(a.changes),
+    })),
+    offer:
+      one<Offer>(
+        "SELECT version,briefVersion,scope,cents,due FROM offers WHERE run=? ORDER BY version DESC LIMIT 1",
+        run,
+      ) ?? null,
+    accepted:
+      one<{ version: number }>(
+        "SELECT version FROM acceptances WHERE run=?",
+        run,
+      )?.version ?? null,
+  };
+  if (view.accepted && view.offer)
+    view.acceptedBrief = JSON.parse(
+      one<{ fields: string }>(
+        "SELECT fields FROM briefs WHERE run=? AND version=?",
+        run,
+        view.offer.briefVersion,
+      )!.fields,
+    );
+  if (role === "client") view.client = { memories: clientMemory(run) };
+  else {
+    const store = one<{ payload: string; rate: number }>(
+      "SELECT * FROM studio_memory WHERE run=?",
+      run,
+    )!;
+    const examples: Example[] = JSON.parse(store.payload);
+    const draft = one<{ base: number; revision: number; terms: string }>(
+      "SELECT * FROM drafts WHERE run=?",
+      run,
+    );
+    const sent = new Set(
+      rows<{ source: string }>(
+        "SELECT source FROM sent_questions WHERE run=?",
+        run,
+      ).map((q) => q.source),
+    );
+    const questions: QuestionSuggestion[] = [];
+    if (r.stage === "shared" || r.stage === "sent") {
+      if ((!brief.work || !brief.formats) && !sent.has("initial"))
+        questions.push({ source: "initial", text: clarification });
+      const latest = new Map(view.analyses.map((a) => [a.messageId, a]));
+      for (const a of latest.values()) {
+        if (a.question && a.mode === "live" && !sent.has(a.messageId))
+          questions.push({
+            source: a.messageId,
+            analysisId: a.id,
+            text: a.question,
+          });
+      }
+    }
+    view.studio = {
+      questions,
+      examples,
+      rate: store.rate,
+      ...estimate(brief, examples, store.rate),
+      draft:
+        draft?.base === r.version ? (JSON.parse(draft.terms) as Terms) : null,
+      draftRevision: draft?.revision ?? 0,
+    };
+  }
+  return view;
+}
+export function addMessage(r: Room, role: Role, body: string) {
+  const id = uid();
+  write("INSERT INTO messages VALUES(?,?,?,?,?)", id, r.run, role, body, now());
+  event(r, role, "message.added", { message_id: id, brief_version: r.version });
+  return id;
+}
+export function share(r: Room, role: Role, request: string, ids: string[]) {
+  need(role === "client", 403, "Бриф передаёт клиент");
+  need(r.stage === "draft", 409, "Бриф уже передан");
+  const history = clientMemory(r.run);
+  for (const id of new Set(ids)) {
+    const m = history.find((m) => m.id === id);
+    need(m, 400, "Неизвестное пожелание");
+    write("INSERT INTO permissions VALUES(?,?,?)", r.run, id, m.label);
+  }
+  write(
+    "UPDATE rooms SET stage='shared',request=?,version=1 WHERE run=?",
+    request,
+    r.run,
+  );
+  write("INSERT INTO briefs VALUES(?,1,'{}')", r.run);
+  event(r, role, "brief.shared", { before: 0, after: 1, source_ids: ids });
+  return addMessage(room(r.run), role, request);
+}

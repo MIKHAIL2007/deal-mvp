@@ -1,0 +1,114 @@
+[
+  {
+    "run_id": "76be7335-cdcd-462a-a9ed-9ccbd941ef5d",
+    "input": "На макете для ноутбука покажите фотографию телефона",
+    "message_id": "1311ef42-fc93-472d-87e9-7229bc185d78",
+    "request_id": "1b761283-843f-4655-9d7d-5ad37a1e00f3",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"1311ef42-fc93-472d-87e9-7229bc185d78\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"1311ef42-fc93-472d-87e9-7229bc185d78\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"1311ef42-fc93-472d-87e9-7229bc185d78\" }"
+      },
+      {
+        "question": "What role does the PHONE / smartphone play in this excerpt? A device for viewing the page or receiving a layout is a requested layout. A drawing, product, illustration or contact is page content. Excluded layout means the client drops this device layout. Choose undecided if the client is still choosing.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"1311ef42-fc93-472d-87e9-7229bc185d78\" }"
+      },
+      {
+        "question": "What role does the COMPUTER / laptop play in this excerpt? A device for viewing the page or receiving a layout is a requested layout. A drawing, product, illustration or contact is page content. Excluded layout means the client drops this device layout. Choose undecided if the client is still choosing.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"1311ef42-fc93-472d-87e9-7229bc185d78\" }"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\n\nНовых полей для брифа нет.\n\nДля каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "fields": [],
+    "question": "Для каких экранов нужны макеты — телефона, компьютера или обоих?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Не указано"
+      }
+    },
+    "confirmed": false
+  },
+  {
+    "run_id": "0d64e775-6ea1-4f57-8e8c-30b52623786f",
+    "input": "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+    "message_id": "2b99fd28-5d45-4e76-9de5-2b053f32beee",
+    "request_id": "c03251cd-19b5-49cf-8c7a-fee9df65a10d",
+    "mode": "live",
+    "model": "qwen2.5:3b",
+    "replies": [
+      {
+        "question": "What color theme is explicitly chosen?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"2b99fd28-5d45-4e76-9de5-2b053f32beee\" }"
+      },
+      {
+        "question": "Does the author EXPLICITLY specify whether the studio is responsible for design or implementation? Asking for a screen size or for a mockup alone does not specify service scope.",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"2b99fd28-5d45-4e76-9de5-2b053f32beee\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:3b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"2b99fd28-5d45-4e76-9de5-2b053f32beee\" }"
+      },
+      {
+        "question": "Версию для [смартфона] отменяем. Оставьте только макет для ноутбука.",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"2b99fd28-5d45-4e76-9de5-2b053f32beee\"\n}"
+      },
+      {
+        "question": "Версию для смартфона отменяем. Оставьте только макет для [ноутбука].",
+        "model": "qwen2.5:3b",
+        "content": "{\n  \"answer\": \"excluded layout\",\n  \"message_id\": \"2b99fd28-5d45-4e76-9de5-2b053f32beee\"\n}"
+      }
+    ],
+    "card": "Помощник Deal\nЖивая модель\nПредложение к брифу\nФорматы\nТелефон\nВерсию для смартфона отменяем. Оставьте только макет для ноутбука.\nВнести в бриф\nОтклонить",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Телефон",
+        "quote": "Версию для смартфона отменяем. Оставьте только макет для ноутбука."
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "formats": "Телефон и компьютер"
+        },
+        "displayedFormats": "Телефон и компьютер"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "formats": "Телефон и компьютер"
+        },
+        "displayedFormats": "Телефон и компьютер"
+      }
+    },
+    "confirmed": false
+  }
+]
