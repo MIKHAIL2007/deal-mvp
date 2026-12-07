@@ -13,6 +13,7 @@ import type {
   Terms,
   View,
   Analysis,
+  Change,
   Message,
   QuestionSuggestion,
   Offer,
@@ -49,7 +50,7 @@ atomic(() => {
   write(
     `INSERT OR IGNORE INTO sent_questions(run,source,messageId)
     SELECT run,'initial',id FROM messages WHERE role='studio' AND body=? ORDER BY rowid`,
-    clarification,
+    "Нужна ли вёрстка? Для каких экранов подготовить макеты?",
   );
   db.exec("PRAGMA user_version=1");
 });
@@ -100,7 +101,7 @@ export interface Room {
 }
 export function room(run: string) {
   const r = one<Room>("SELECT * FROM rooms WHERE run=?", run);
-  need(r, 404, "Заказ не найден");
+  need(r, 404, "Order not found");
   return r;
 }
 export function event(
@@ -124,40 +125,41 @@ export function event(
 const memories: Memory[] = [
   {
     id: "light",
-    label: "Обычно выбираю светлый фон",
-    project: "Лекции о свете",
-    studio: "Бюро Пиксель",
-    quote: "На светлом фоне материалы курса читать легче. Оставим так.",
+    label: "I usually prefer a light background",
+    project: "Lectures on Light",
+    studio: "Pixel Bureau",
+    quote:
+      "The course materials are easier to read on a light background. Let’s keep it.",
   },
   {
     id: "still",
-    label: "Без анимации",
-    project: "Атлас звука",
-    studio: "Мастерская Линия",
-    quote: "Пусть страницы будут спокойными. Уберём движение при прокрутке.",
+    label: "No animation",
+    project: "Atlas of Sound",
+    studio: "Line Workshop",
+    quote: "Keep the pages calm. Please remove the scroll animation.",
   },
 ];
 const examples: Example[] = [
   {
-    title: "Курс «Типографика»",
-    work: "Только дизайн",
-    formats: "Телефон и компьютер",
+    title: "Typography course",
+    work: "Design only",
+    formats: "Mobile and desktop layouts",
     hours: 4,
-    note: "Два макета по готовой структуре.",
+    note: "Two layouts using the supplied page structure.",
   },
   {
-    title: "Школа «Контур»",
-    work: "Только дизайн",
-    formats: "Телефон и компьютер",
+    title: "Contour School",
+    work: "Design only",
+    formats: "Mobile and desktop layouts",
     hours: 6,
-    note: "Два макета с отдельной композицией обложки.",
+    note: "Two layouts with a custom hero composition.",
   },
   {
-    title: "Практикум «Ритм»",
-    work: "Только дизайн",
-    formats: "Телефон",
+    title: "Rhythm Workshop",
+    work: "Design only",
+    formats: "Mobile layout",
     hours: 3,
-    note: "Один мобильный макет.",
+    note: "One mobile layout.",
   },
 ];
 export function createRoom() {
@@ -180,8 +182,35 @@ export function createRoom() {
     return run;
   });
 }
+// Older SQLite snapshots store Russian enum labels. Decode only structured
+// values; the original message, evidence quote and proposal stay verbatim.
+const legacyValues = new Map(
+  Object.entries({
+    Тёмная: "Dark",
+    Светлая: "Light",
+    "Только дизайн": "Design only",
+    "Только вёрстка": "Implementation only",
+    "Дизайн и вёрстка": "Design and implementation",
+    Телефон: "Mobile layout",
+    Компьютер: "Desktop layout",
+    "Телефон и компьютер": "Mobile and desktop layouts",
+    "Без анимации": "No animation",
+    "С анимацией": "Include animation",
+  }),
+);
+const fieldValue = (value: string) => legacyValues.get(value) ?? value;
+function readBrief(json: string): Brief {
+  const values: Brief = JSON.parse(json);
+  return Object.fromEntries(
+    Object.entries(values).map(([field, value]) => [field, fieldValue(value)]),
+  );
+}
+export function readChanges(json: string): Change[] {
+  const changes: Change[] = JSON.parse(json);
+  return changes.map((c) => ({ ...c, value: fieldValue(c.value) }));
+}
 export function sharedContext(r: Room) {
-  const brief: Brief = JSON.parse(
+  const brief = readBrief(
     one<{ fields: string }>(
       "SELECT fields FROM briefs WHERE run=? AND version=?",
       r.run,
@@ -235,7 +264,7 @@ export function roleView(run: string, role: Role): View {
     ).map((a) => ({
       ...a,
       question: role === "studio" ? a.question : "",
-      changes: JSON.parse(a.changes),
+      changes: readChanges(a.changes),
     })),
     offer:
       one<Offer>(
@@ -249,7 +278,7 @@ export function roleView(run: string, role: Role): View {
       )?.version ?? null,
   };
   if (view.accepted && view.offer)
-    view.acceptedBrief = JSON.parse(
+    view.acceptedBrief = readBrief(
       one<{ fields: string }>(
         "SELECT fields FROM briefs WHERE run=? AND version=?",
         run,
@@ -262,7 +291,12 @@ export function roleView(run: string, role: Role): View {
       "SELECT * FROM studio_memory WHERE run=?",
       run,
     )!;
-    const examples: Example[] = JSON.parse(store.payload);
+    const stored: Example[] = JSON.parse(store.payload);
+    const examples = stored.map((e) => ({
+      ...e,
+      work: fieldValue(e.work),
+      formats: fieldValue(e.formats),
+    }));
     const draft = one<{ base: number; revision: number; terms: string }>(
       "SELECT * FROM drafts WHERE run=?",
       run,
@@ -306,12 +340,12 @@ export function addMessage(r: Room, role: Role, body: string) {
   return id;
 }
 export function share(r: Room, role: Role, request: string, ids: string[]) {
-  need(role === "client", 403, "Бриф передаёт клиент");
-  need(r.stage === "draft", 409, "Бриф уже передан");
+  need(role === "client", 403, "Only the client can share the brief");
+  need(r.stage === "draft", 409, "The brief has already been shared");
   const history = clientMemory(r.run);
   for (const id of new Set(ids)) {
     const m = history.find((m) => m.id === id);
-    need(m, 400, "Неизвестное пожелание");
+    need(m, 400, "Unknown preference");
     write("INSERT INTO permissions VALUES(?,?,?)", r.run, id, m.label);
   }
   write(

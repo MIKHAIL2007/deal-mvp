@@ -1,0 +1,73 @@
+[
+  {
+    "run_id": "5f2d2496-7884-47a6-926e-963ad3bf83b8",
+    "input": "We are planning an open studio page.",
+    "message_id": "db54a08b-0268-4b9e-bb89-9adcc997d6c9",
+    "request_id": "5202b87f-f68b-44be-a415-afce07c55a5c",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "changes": [],
+    "question": "Which requirement should we add to the brief?",
+    "replies": [
+      {
+        "input": "We are planning an open studio page.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"undecided\", \"message_id\": \"db54a08b-0268-4b9e-bb89-9adcc997d6c9\" }"
+      },
+      {
+        "input": "We are planning an open studio page.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"db54a08b-0268-4b9e-bb89-9adcc997d6c9\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We are planning an open studio page.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"db54a08b-0268-4b9e-bb89-9adcc997d6c9\"}"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We are planning an open studio page.»\nQuestion about the LATEST statement: Which topic does the latest statement discuss or leave undecided? Screen sizes include choices of devices and layouts. Use other for a general project description. Ignore the background.\nOptions: color theme OR services OR screen sizes OR animation OR other",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"other\",\"message_id\": \"db54a08b-0268-4b9e-bb89-9adcc997d6c9\" }"
+      }
+    ],
+    "before": {
+      "version": 0,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "5f2d2496-7884-47a6-926e-963ad3bf83b8",
+    "clientSources": [
+      {
+        "id": "light",
+        "project": "Lectures on Light",
+        "studio": "Pixel Bureau"
+      },
+      {
+        "id": "still",
+        "project": "Atlas of Sound",
+        "studio": "Line Workshop"
+      }
+    ],
+    "shared": [
+      {
+        "id": "light",
+        "label": "I usually prefer a light background"
+      }
+    ],
+    "privacyChecked": [
+      "studio DOM",
+      "studio API",
+      "Ollama payloads"
+    ],
+    "wireCount": 4
+  }
+]

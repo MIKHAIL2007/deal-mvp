@@ -1,0 +1,76 @@
+[
+  {
+    "run_id": "72ff42e9-4bf5-4b3d-9155-81a74a8798f7",
+    "input": "Use a dark theme for the entire page with the concert photos.",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"ff74653a-3cdd-4145-b5cc-39aa973f6b82\"\n}"
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"ff74653a-3cdd-4145-b5cc-39aa973f6b82\" }"
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"ff74653a-3cdd-4145-b5cc-39aa973f6b82\" }"
+      }
+    ],
+    "card": [],
+    "before": {},
+    "after": {
+      "client": {
+        "version": 1,
+        "brief": {}
+      },
+      "studio": {
+        "version": 1,
+        "brief": {}
+      }
+    }
+  },
+  {
+    "run_id": "72ff42e9-4bf5-4b3d-9155-81a74a8798f7",
+    "input": "Use a dark theme for the entire page.",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"2993d122-2d5c-4e52-860a-3c9aa0668401\"\n}"
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"Unspecified\", \"message_id\": \"2993d122-2d5c-4e52-860a-3c9aa0668401\"}"
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"2993d122-2d5c-4e52-860a-3c9aa0668401\" }"
+      }
+    ],
+    "card": [
+      {
+        "field": "theme",
+        "value": "Dark",
+        "quote": "Use a dark theme for the entire page."
+      }
+    ],
+    "before": {},
+    "after": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark"
+        }
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark"
+        }
+      }
+    }
+  }
+]

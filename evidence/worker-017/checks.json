@@ -1,0 +1,18 @@
+{
+  "check": "> deal-room@0.1.0 check\n> tsc --noEmit",
+  "build": "> deal-room@0.1.0 build\n> npm run check && vite build\n\n\n> deal-room@0.1.0 check\n> tsc --noEmit\n\nvite v6.4.6 building for production...\ntransforming...\n✓ 1584 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.53 kB │ gzip:  0.33 kB\ndist/assets/index-CTaI7cTq.css   15.57 kB │ gzip:  4.48 kB\ndist/assets/index-DZ8y0_n3.js   264.47 kB │ gzip: 80.65 kB\n✓ built in 931ms",
+  "domain": "> deal-room@0.1.0 test\n> tsx --test tests/domain.test.ts\n\n(node:61164) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ Диапазон в центах и отсутствие аналогов (2.711667ms)\n✔ Снимок разрешений и контекст модели (3.233792ms)\n✔ Роли, конфликт черновика, неизменяемые предложения и одно принятие (4.5395ms)\n✔ После изменения брифа согласование сохраняет отправленные условия и исходный бриф (2.317083ms)\n✔ Проверка формата требует выбранного целевого устройства в цитате (49.586625ms)\n✔ Изображённое или исключённое устройство не может стать форматом через наследование (25.346666ms)\n✔ Черновик использует подтверждённую замену и сохраняет редакцию менеджера (101.841ms)\n✔ Поручение студии сохраняет заказанные этапы и отделяет работу клиента (9.925459ms)\n✔ Тема требует текущего выбора для страницы; лишняя тема не блокирует состав работ (18.533125ms)\n✔ Theme evidence distinguishes page styling from the contents of a photograph (5.20775ms)\n✔ Отправленный вопрос привязан к источнику и выдерживает повтор из другой вкладки (5.850917ms)\n✔ Legacy orders preserve authored text and can apply a pending pre-English change (2.334333ms)\nℹ tests 12\nℹ suites 0\nℹ pass 12\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 575.446875",
+  "chrome": {
+    "S1": 1,
+    "S2": 2,
+    "S3": 1,
+    "S4": 1,
+    "S5": 2,
+    "S6": 1,
+    "theme": 10
+  },
+  "runtime": [
+    "concert-page 236f5c84-7362-4ea0-acfe-12d2d926c2f2 2 Dark 158.0.8127.108",
+    "laptop-photo f64a3de2-0eda-49e6-8a90-078f610261c7 1 Open 158.0.8127.108"
+  ]
+}

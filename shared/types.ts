@@ -1,22 +1,29 @@
 export type Role = "client" | "studio";
 export type Stage = "draft" | "shared" | "sent" | "accepted";
 export const stages: Record<Stage, string> = {
-  draft: "Черновик",
-  shared: "Бриф отправлен",
-  sent: "Предложение отправлено",
-  accepted: "Принято",
+  draft: "Draft",
+  shared: "Brief shared",
+  sent: "Proposal sent",
+  accepted: "Accepted",
 };
 export const fields = {
-  theme: { label: "Тема", options: ["Тёмная", "Светлая"] },
+  theme: { label: "Theme", options: ["Dark", "Light"] },
   work: {
-    label: "Состав работ",
-    options: ["Только дизайн", "Дизайн и вёрстка", "Только вёрстка"],
+    label: "Scope of work",
+    options: [
+      "Design only",
+      "Design and implementation",
+      "Implementation only",
+    ],
   },
   formats: {
-    label: "Форматы",
-    options: ["Телефон", "Компьютер", "Телефон и компьютер"],
+    label: "Layouts",
+    options: ["Mobile layout", "Desktop layout", "Mobile and desktop layouts"],
   },
-  motion: { label: "Анимация", options: ["Без анимации", "С анимацией"] },
+  motion: {
+    label: "Animation",
+    options: ["No animation", "Include animation"],
+  },
 } as const;
 export type Field = keyof typeof fields;
 export type Brief = Partial<Record<Field, string>>;
@@ -99,8 +106,8 @@ export interface View {
   };
 }
 export const initialRequest =
-  "Нужен промолендинг к запуску курса. На этот раз хочу тёмную тему.";
+  "We need a landing page for our new course. For this project, use a dark theme.";
 export const clarification =
-  "Нужна ли вёрстка? Для каких экранов подготовить макеты?";
+  "Do you need us to build the page? Which screen sizes should we design for?";
 export const exampleMessage =
-  "Только дизайн. Макеты для телефона и компьютера.";
+  "Design only. We need layouts for both mobile and desktop.";

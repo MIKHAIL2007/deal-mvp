@@ -23,7 +23,7 @@ import {
 } from "./browser";
 
 const pottery =
-  "Нужен промолендинг курса керамики. На первом экране обязательно покажите расписание занятий и форму записи";
+  "We need a pottery course landing page. Show the class schedule and a registration form above the fold.";
 const notes: Record<string, unknown>[] = [];
 function record(entry: Record<string, unknown>) {
   notes.push(entry);
@@ -61,7 +61,14 @@ async function inspect(
     model: a.model,
     mode: a.mode,
     changes: a.changes,
-    question: a.question,
+    question: (await get(s, "studio")).analyses.find((item) => item.id === a.id)
+      ?.question,
+    replies: observed
+      .filter((call) => call.messageId === m.id)
+      .map((call) => ({
+        input: JSON.parse(call.wire).messages[1].content,
+        ...call.reply,
+      })),
     before: snapshot(before),
     pending,
     studioPending,
@@ -75,7 +82,7 @@ async function inspect(
   assert.deepEqual(pending, studioPending);
   for (const p of a.changes) assert.ok(input.includes(p.quote));
   if (apply) {
-    await button(card, "Внести в бриф").click();
+    await button(card, "Apply to brief").click();
     for (const [key, value] of Object.entries(expected)) {
       await isText(brief(c, key as keyof Brief), value);
       await isText(brief(s, key as keyof Brief), value);
@@ -99,18 +106,18 @@ async function includeSource(s: Page, fragment: string) {
   const line = s
     .locator(".offer-source .source-line")
     .filter({ hasText: fragment });
-  await button(line, "Включить").click();
+  await button(line, "Include").click();
 }
 async function accept(c: Page, s: Page, price: string, scope: string) {
-  await s.getByLabel("Цена, €").fill(price);
-  await s.getByLabel("Дата сдачи").fill("2026-12-11");
-  await button(s, "Отправить предложение").click();
+  await s.getByLabel("Price (€)").fill(price);
+  await s.getByLabel("Delivery date").fill("2026-12-11");
+  await button(s, "Send proposal").click();
   await isText(c.getByTestId("offer").locator(".scope"), scope);
-  await button(c, "Принять предложение").click();
-  await isText(c.getByTestId("offer"), "Анна приняла версию 1");
+  await button(c, "Accept proposal").click();
+  await isText(c.getByTestId("offer"), "Anna accepted version 1");
   for (const page of [c, s]) {
     await page.reload();
-    await isText(page.getByTestId("offer"), "Анна приняла версию 1");
+    await isText(page.getByTestId("offer"), "Anna accepted version 1");
     assert.equal(
       await page.getByTestId("offer").locator(".scope").innerText(),
       scope,
@@ -132,30 +139,30 @@ export async function reviewScenarios() {
   await check("A1", async () => {
     for (const phrase of [
       pottery,
-      "В верхней части страницы разместите программу и кнопку регистрации",
-      "Сразу под обложкой поставьте календарь мастер-классов, а ниже оставьте место для отзывов.",
-      "В шапке укажите номер телефона мастерской и часы приёма звонков.",
+      "Put the programme and a registration button at the top of the page",
+      "Put the workshop calendar below the hero and leave space for reviews further down.",
+      "List the workshop phone number and opening hours in the header.",
     ]) {
       const { c, s } = await twoRoles();
       const card = await inspect(c, s, phrase, true, {});
-      await isText(brief(c, "formats"), "Не указано");
+      await isText(brief(c, "formats"), "Open");
       if (phrase === pottery) {
         await card.scrollIntoViewIfNeeded();
         await c.screenshot({ path: join(output, "first-screen.png") });
         await inspect(
           c,
           s,
-          "Сделайте макет только для смартфона",
+          "Make a layout for smartphones only",
           false,
-          { formats: "Телефон" },
+          { formats: "Mobile layout" },
           true,
         );
         await inspect(
           c,
           s,
-          "Добавьте ещё макет для компьютера",
+          "Add a desktop layout as well",
           false,
-          { formats: "Телефон и компьютер" },
+          { formats: "Mobile and desktop layouts" },
           true,
         );
       }
@@ -165,31 +172,38 @@ export async function reviewScenarios() {
     for (const subject of ["ceramics", "exhibition"]) {
       const { c, s } = await twoRoles();
       const editor = s.getByRole("textbox", {
-        name: "Состав работ",
+        name: "Scope of work",
         exact: true,
       });
       const original =
         subject === "ceramics"
           ? pottery
-          : "Готовим страницу выставки линогравюры. Покажите карту залов и часы открытия. Нужен макет только для компьютера.";
+          : "We need a page for a linocut exhibition. Include a gallery map and opening hours. Make a desktop layout only.";
       if (subject === "ceramics") {
         await inspect(c, s, original, true, {});
         await inspect(
           c,
           s,
-          "Только дизайн. Сделайте макет для смартфона.",
+          "Design only. Make a layout for smartphones.",
           false,
-          { work: "Только дизайн", formats: "Телефон" },
+          { work: "Design only", formats: "Mobile layout" },
           true,
         );
       } else {
-        await inspect(c, s, original, true, { formats: "Компьютер" }, true);
         await inspect(
           c,
           s,
-          "Передумали. Оставьте только версию для смартфона.",
+          original,
+          true,
+          { formats: "Desktop layout" },
+          true,
+        );
+        await inspect(
+          c,
+          s,
+          "We changed our minds. Keep only the smartphone version.",
           false,
-          { formats: "Телефон" },
+          { formats: "Mobile layout" },
           true,
         );
       }
@@ -198,10 +212,10 @@ export async function reviewScenarios() {
       if (subject === "exhibition")
         await isText(
           s.locator(".offer-source .basis"),
-          "с «Компьютер» на «Телефон»",
+          "from “Desktop layout” to “Mobile layout”",
         );
-      assert.match(initial, /телефон/i);
-      assert.doesNotMatch(initial, /компьютер|Без анимации/i);
+      assert.match(initial, /mobile/i);
+      assert.doesNotMatch(initial, /desktop|no animation/i);
       const fragments = await s.locator(".source-line span").allTextContents();
       assert.equal(fragments.join(" "), original);
       for (const f of fragments.slice(0, 2)) await includeSource(s, f);
@@ -210,11 +224,11 @@ export async function reviewScenarios() {
         assembled +
         "\n" +
         (subject === "ceramics"
-          ? "Передача макета в Figma."
-          : "Передача макета куратору выставки.");
+          ? "Deliver the design in Figma."
+          : "Deliver the layout to the exhibition curator.");
       await editor.fill(edited);
       for (const f of fragments.slice(0, 2)) assert.ok(edited.includes(f));
-      assert.doesNotMatch(edited, /компьютер|Без анимации/i);
+      assert.doesNotMatch(edited, /desktop|no animation/i);
       record({
         run_id: runOf(c),
         original,
@@ -233,13 +247,13 @@ export async function reviewScenarios() {
       history = (await get(c)).client!.memories;
     assert.equal(history.length, 2);
     for (const m of history) {
-      assert.notEqual(m.studio, "Форма");
+      assert.notEqual(m.studio, "Forma Studio");
       const source = c.locator(".pref").filter({ hasText: m.label });
-      await source.getByText("Источник", { exact: true }).click();
+      await source.getByText("View source", { exact: true }).click();
       assert.ok((await source.innerText()).includes(m.studio));
       assert.ok((await source.innerText()).includes(m.quote));
     }
-    const input = "Готовим страницу открытой мастерской.";
+    const input = "We are planning an open studio page.";
     await inspect(c, s, input, true, {});
     const v = await get(s, "studio");
     const shared = history.find((m) => m.id === "light")!,
@@ -259,7 +273,7 @@ export async function reviewScenarios() {
       assert.ok(!api.includes(secret));
       for (const wire of wires) assert.ok(!wire.includes(secret));
     }
-    await button(c, "Личный профиль").click();
+    await button(c, "My preferences").click();
     for (const d of await c.locator(".source summary").all()) await d.click();
     for (const m of history) {
       assert.ok((await c.locator(".body").innerText()).includes(m.quote));

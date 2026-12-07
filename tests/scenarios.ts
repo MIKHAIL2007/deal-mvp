@@ -29,12 +29,14 @@ import {
   setFault,
 } from "./browser";
 import { editableQuestionsScenario } from "./questions";
+import { englishScenario } from "./english";
 import { themeScenario } from "./theme";
 import { workScopeScenario } from "./work-scope";
 import { deviceRolesScenario } from "./device-roles";
 import { reviewScenarios } from "./review";
 try {
   await ready();
+  await englishScenario();
   await editableQuestionsScenario();
   await themeScenario();
   await check("S1", async () => {
@@ -42,37 +44,43 @@ try {
       s = await open(url(runOf(c), "studio"));
     await share(c);
     const theme = await result(c, initialRequest);
-    assert.match(await theme.innerText(), /Обычно выбираю светлый фон/);
+    assert.match(
+      await theme.innerText(),
+      /I usually prefer a light background/,
+    );
     await stateField(c, "theme");
-    await button(theme, "Внести в бриф").click();
-    await isText(brief(s, "theme"), "Тёмная");
-    await button(s, "Отправить вопрос").click();
+    await button(theme, "Apply to brief").click();
+    await isText(brief(s, "theme"), "Dark");
+    await button(s, "Send question").click();
     await c
-      .getByText("Нужна ли вёрстка? Для каких экранов подготовить макеты?", {
-        exact: true,
-      })
+      .getByText(
+        "Do you need us to build the page? Which screen sizes should we design for?",
+        {
+          exact: true,
+        },
+      )
       .waitFor();
     await send(c, exampleMessage);
     const a = await result(c, exampleMessage);
     await stateField(c, "work");
     await stateField(c, "formats");
-    assert.match(await a.innerText(), /Телефон и компьютер/);
-    assert.match(await a.innerText(), /Только дизайн/);
-    await button(a, "Внести в бриф").click();
-    await isText(brief(s, "formats"), "Телефон и компьютер");
-    await isText(brief(s, "work"), "Только дизайн");
+    assert.match(await a.innerText(), /Mobile and desktop layouts/);
+    assert.match(await a.innerText(), /Design only/);
+    await button(a, "Apply to brief").click();
+    await isText(brief(s, "formats"), "Mobile and desktop layouts");
+    await isText(brief(s, "work"), "Design only");
     await offerTab(s);
-    await s.getByText("Основание оценки", { exact: true }).click();
-    assert.match(await s.locator(".examples").innerText(), /4 ч/);
-    assert.match(await s.locator(".examples").innerText(), /6 ч/);
-    assert.equal(await s.getByLabel("Цена, €").inputValue(), "250");
+    await s.getByText("Estimate details", { exact: true }).click();
+    assert.match(await s.locator(".examples").innerText(), /4 h/);
+    assert.match(await s.locator(".examples").innerText(), /6 h/);
+    assert.equal(await s.getByLabel("Price (€)").inputValue(), "250");
     assert.deepEqual((await get(s, "studio")).studio?.range, [20000, 30000]);
     await editAndSend(s, "275");
-    await button(c, "Принять предложение").click();
+    await button(c, "Accept proposal").click();
     await c.reload();
     await s.reload();
-    await isText(c.getByTestId("offer"), "Анна приняла версию 1");
-    await isText(s.getByTestId("offer"), "Анна приняла версию 1");
+    await isText(c.getByTestId("offer"), "Anna accepted version 1");
+    await isText(s.getByTestId("offer"), "Anna accepted version 1");
     const cv = await get(c),
       sv = await get(s, "studio");
     assert.deepEqual(cv.offer, sv.offer);
@@ -80,25 +88,25 @@ try {
     assert.equal(cv.offer!.due, "2026-12-11");
     assert.equal(cv.accepted, 1);
     assert.equal(sv.stage, "accepted");
-    assert.ok(!cv.offer!.scope.includes("анимации"));
+    assert.ok(!cv.offer!.scope.includes("animation"));
     await c.screenshot({ path: join(output, "accepted.png") });
   });
   await check("S2", async () => {
     for (const [index, msg, expected] of [
       [
         0,
-        "У курса две аудитории: одни откроют страницу на телефоне, другие на компьютере. Подготовьте оба варианта.",
-        "Телефон и компьютер",
+        "Some visitors will open the page on a phone, others on a computer. Prepare both versions.",
+        "Mobile and desktop layouts",
       ],
       [
         1,
-        "Десктопную версию убираем. Оставьте один макет под экран смартфона.",
-        "Телефон",
+        "Drop the desktop version. Keep a single layout for smartphones.",
+        "Mobile layout",
       ],
     ] as const) {
       const c = await begin(),
         s = await open(url(runOf(c), "studio"));
-      const neutral = "Готовим страницу нового курса.";
+      const neutral = "We are planning a page for a new course.";
       await share(c, neutral);
       await result(c, neutral);
       await send(c, msg);
@@ -113,10 +121,10 @@ try {
         [["formats", expected]],
       );
       assert.ok(msg.includes(analysis.changes[0].quote));
-      await isText(brief(s, "formats"), "Не указано");
+      await isText(brief(s, "formats"), "Open");
       await stateField(c, "formats");
       if (index === 0) {
-        await button(a, "Внести в бриф").click();
+        await button(a, "Apply to brief").click();
         await isText(brief(s, "formats"), expected);
         await stateField(c, "formats", expected);
       } else {
@@ -131,10 +139,10 @@ try {
   await check("S3", async () => {
     const c = await begin(),
       s = await open(url(runOf(c), "studio"));
-    const text = "Готовим страницу весеннего практикума.",
-      hidden = "Обычно выбираю светлый фон";
-    await c.getByText("Источник", { exact: true }).first().click();
-    await c.getByText("Лекции о свете", { exact: true }).waitFor();
+    const text = "We are planning a page for our spring workshop.",
+      hidden = "I usually prefer a light background";
+    await c.getByText("View source", { exact: true }).first().click();
+    await c.getByText("Lectures on Light", { exact: true }).waitFor();
     await share(c, text, hidden);
     await result(c, text);
     const cv = await get(c),
@@ -158,7 +166,7 @@ try {
       const input = JSON.parse(wire);
       const prompt = input.messages.at(-1).content;
       if (
-        input.format.properties.answer.enum.includes("Не определено") ||
+        input.format.properties.answer.enum.includes("Unspecified") ||
         input.format.properties.answer.enum.includes("dark")
       ) {
         assert.equal(prompt, text);
@@ -189,29 +197,29 @@ try {
     const client = await get(c);
     assert.ok(!JSON.stringify(client.offer).includes(hidden));
     assert.equal(client.studio, undefined);
-    assert.ok(!JSON.stringify(client).includes("Типографика"));
+    assert.ok(!JSON.stringify(client).includes("Typography"));
     assert.equal(client.offer!.cents, 19000);
   });
   await check("S4", async () => {
     const c = await begin(),
-      neutral = "Планируем страницу семинара.";
+      neutral = "We are planning a seminar page.";
     await share(c, neutral);
     await result(c, neutral);
     const before = await get(c),
-      msg = "Сделайте макет только для компьютера.";
+      msg = "Make a desktop layout only.";
     setFault(true);
     await send(c, msg);
     const failure = await result(c, msg, "error");
-    assert.match(await failure.innerText(), /Модель недоступна/);
+    assert.match(await failure.innerText(), /Model unavailable/);
     assert.equal((await get(c)).version, before.version);
-    await button(failure, "Отправить учебный пример").click();
+    await button(failure, "Try practice example").click();
     const sample = await result(c, exampleMessage);
-    assert.match(await sample.innerText(), /Учебный пример/);
+    assert.match(await sample.innerText(), /Practice example/);
     assert.equal((await get(c)).version, before.version);
     setFault(false);
-    await button(failure, "Повторить запрос").click();
+    await button(failure, "Retry analysis").click();
     const recovered = await result(c, msg, "suggested", 2);
-    assert.match(await recovered.innerText(), /Живая модель/);
+    assert.match(await recovered.innerText(), /Live model/);
     const v = await get(c),
       m = v.messages.find((m) => m.body === msg)!;
     const attempts = v.analyses.filter((a) => a.messageId === m.id);
@@ -224,7 +232,7 @@ try {
     );
     assert.equal(
       attempts[1].changes.find((c) => c.field === "formats")?.value,
-      "Компьютер",
+      "Desktop layout",
     );
     assert.equal(v.version, before.version);
   });
@@ -240,35 +248,35 @@ try {
       api = "**/api/runs/" + run + "/client";
     // Hold refreshes in this tab, as on a slow connection, until its command reaches the server.
     await old.route(api, (r) => r.fulfill({ json: snapshot }));
-    const newer = "Выбираю светлую тему именно для этого курса.";
+    const newer = "Use a light theme for this course.";
     await send(c, newer);
-    await button(await result(c, newer), "Внести в бриф").click();
-    await isText(brief(c, "theme"), "Светлая");
-    await button(oldChange, "Внести в бриф").click();
-    await isText(old.getByRole("alert"), "Бриф изменился");
+    await button(await result(c, newer), "Apply to brief").click();
+    await isText(brief(c, "theme"), "Light");
+    await button(oldChange, "Apply to brief").click();
+    await isText(old.getByRole("alert"), "The brief has changed");
     await old.unroute(api);
-    await isText(brief(old, "theme"), "Светлая");
+    await isText(brief(old, "theme"), "Light");
     const s = await open(url(run, "studio"));
-    await editAndSend(s, "210", "Макет страницы курса");
-    await button(c, "Принять предложение").waitFor();
+    await editAndSend(s, "210", "Course page layout");
+    await button(c, "Accept proposal").waitFor();
     const firstOffer = await get(c);
     await c.route(api, (r) => r.fulfill({ json: firstOffer }));
-    await s.getByLabel("Цена, €").fill("225");
-    await button(s, "Отправить новую версию").click();
-    await isText(s.getByTestId("offer"), "Версия 2");
-    await button(c, "Принять предложение").click();
-    await isText(c.getByRole("alert"), "новую версию");
+    await s.getByLabel("Price (€)").fill("225");
+    await button(s, "Send revised proposal").click();
+    await isText(s.getByTestId("offer"), "Version 2");
+    await button(c, "Accept proposal").click();
+    await isText(c.getByRole("alert"), "new version");
     await c.unroute(api);
-    await isText(c.getByTestId("offer"), "Версия 2");
+    await isText(c.getByTestId("offer"), "Version 2");
     const acceptAgain = await open(url(run));
-    await button(acceptAgain, "Принять предложение").waitFor();
+    await button(acceptAgain, "Accept proposal").waitFor();
     const currentOffer = await get(acceptAgain);
     await acceptAgain.route(api, (r) => r.fulfill({ json: currentOffer }));
-    await button(c, "Принять предложение").click();
-    await isText(c.getByTestId("offer"), "Анна приняла версию 2");
-    await button(acceptAgain, "Принять предложение").click();
+    await button(c, "Accept proposal").click();
+    await isText(c.getByTestId("offer"), "Anna accepted version 2");
+    await button(acceptAgain, "Accept proposal").click();
     await acceptAgain.unroute(api);
-    await isText(acceptAgain.getByTestId("offer"), "Анна приняла версию 2");
+    await isText(acceptAgain.getByTestId("offer"), "Anna accepted version 2");
     const db = new DatabaseSync(dbPath, { readOnly: true });
     assert.equal(
       db.prepare("SELECT count(*) n FROM acceptances WHERE run=?").get(run)?.n,
@@ -283,8 +291,8 @@ try {
       1,
     );
     db.close();
-    await button(c, "Новый прогон").click();
-    await button(c, "Передать бриф").waitFor();
+    await button(c, "New order").click();
+    await button(c, "Share brief").waitFor();
     catalog.S5.push(runOf(c));
     assert.notEqual(runOf(c), run);
     const fresh = await get(c);
@@ -305,30 +313,33 @@ try {
       .getByTestId("brief")
       .getByText(initialRequest, { exact: true })
       .waitFor();
-    await button(c, "Развернуть Клиент").click();
+    await button(c, "Expand Client").click();
     assert.equal(await s.isVisible(), false);
-    await button(await result(c, initialRequest), "Внести в бриф").click();
-    await isText(brief(work, "theme"), "Тёмная");
-    await send(c, "Только дизайн. Нужны макеты для телефона и компьютера.");
+    await button(await result(c, initialRequest), "Apply to brief").click();
+    await isText(brief(work, "theme"), "Dark");
+    await send(
+      c,
+      "Design only. Please provide layouts for mobile and desktop.",
+    );
     const a = await result(
       c,
-      "Только дизайн. Нужны макеты для телефона и компьютера.",
+      "Design only. Please provide layouts for mobile and desktop.",
     );
-    await isText(brief(c, "formats"), "Не указано");
-    assert.match(await a.innerText(), /Телефон и компьютер/);
+    await isText(brief(c, "formats"), "Open");
+    assert.match(await a.innerText(), /Mobile and desktop layouts/);
     const applied = c.locator('[data-status="applied"]').first();
     const header = await applied.locator(".ai-head").boundingBox();
     const title = await applied.locator(".change-title").boundingBox();
     assert.ok(
       header && title && title.y >= header.y + header.height,
-      "Заголовок применённой правки должен находиться под автором",
+      "The applied change heading must appear below its author",
     );
     await a.scrollIntoViewIfNeeded();
     await p.screenshot({ path: join(output, "presentation.png") });
-    await button(a, "Внести в бриф").click();
-    await isText(brief(work, "formats"), "Телефон и компьютер");
-    await button(c, "Показать обе роли").click();
-    await isText(brief(s, "formats"), "Телефон и компьютер");
+    await button(a, "Apply to brief").click();
+    await isText(brief(work, "formats"), "Mobile and desktop layouts");
+    await button(c, "Show both roles").click();
+    await isText(brief(s, "formats"), "Mobile and desktop layouts");
     await editAndSend(s, "260");
     await isText(c.getByTestId("offer"), "260");
     await isText(work.getByTestId("offer"), "260");
@@ -342,11 +353,11 @@ try {
       ),
     );
     await work.screenshot({ path: join(output, "mobile.png") });
-    await work.getByRole("link", { name: "Клиент", exact: true }).click();
-    await button(work, "Принять предложение").waitFor();
+    await work.getByRole("link", { name: "Client", exact: true }).click();
+    await button(work, "Accept proposal").waitFor();
     await p.setViewportSize({ width: 390, height: 844 });
     assert.equal(await s.isVisible(), false);
-    await p.getByRole("link", { name: "Студия", exact: true }).click();
+    await p.getByRole("link", { name: "Studio", exact: true }).click();
     await s.getByTestId("offer").waitFor();
     assert.equal(await c.isVisible(), false);
     assert.ok(
@@ -358,7 +369,7 @@ try {
   await reviewScenarios();
   await deviceRolesScenario();
   await workScopeScenario();
-  console.log("Доказательства:", output);
+  console.log("Evidence:", output);
 } finally {
   await close();
 }

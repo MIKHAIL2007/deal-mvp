@@ -25,14 +25,14 @@ export async function themeScenario() {
   await check("theme", async () => {
     const notes: object[] = [];
     const play =
-      "Готовим страницу школьного спектакля. Для начала от студии нужен только дизайн. Добавьте расписание показов";
+      "We’re planning a page for a school play. Start with design only. Include the performance schedule";
     const markup =
-      "Макеты уже подготовил наш художник. Сверстайте по ним страницу с расписанием показов";
-    const pref = "Обычно выбираю светлый фон";
-    const design = { work: "Только дизайн" },
-      coding = { work: "Только вёрстка" };
-    const dark = { theme: "Тёмная" },
-      light = { theme: "Светлая" };
+      "Our artist has prepared the designs. Build the page with the performance schedule from those files";
+    const pref = "I usually prefer a light background";
+    const design = { work: "Design only" },
+      coding = { work: "Implementation only" };
+    const dark = { theme: "Dark" },
+      light = { theme: "Light" };
 
     async function room() {
       const c = await begin();
@@ -84,7 +84,7 @@ export async function themeScenario() {
         async function state(page: Page, role: "client" | "studio") {
           const snap = await visibleBrief(page, role, "theme");
           const displayedWork = await brief(page, "work").innerText();
-          assert.equal(displayedWork, snap.brief.work ?? "Не указано");
+          assert.equal(displayedWork, snap.brief.work ?? "Open");
           const preferences = (await get(page, role)).shared.map(
             (p) => p.label,
           );
@@ -141,13 +141,13 @@ export async function themeScenario() {
         Object.fromEntries(analysis.changes.map((p) => [p.field, p.value])),
         expected,
       );
-      if (expected.theme === "Тёмная" && shared)
+      if (expected.theme === "Dark" && shared)
         assert.ok(row.card.includes(pref));
       if (
         (input === markup && shared) ||
-        (expected.theme === "Тёмная" &&
+        (expected.theme === "Dark" &&
           !previous.theme &&
-          input.startsWith("На этот раз"))
+          input.startsWith("This time"))
       ) {
         await card.scrollIntoViewIfNeeded();
         await c.screenshot({
@@ -158,13 +158,13 @@ export async function themeScenario() {
         });
       }
       if (Object.keys(expected).length) {
-        await button(card, "Внести в бриф").click();
+        await button(card, "Apply to brief").click();
         await c
           .getByTestId("brief")
           .getByText("v" + (version + 1), { exact: true })
           .waitFor();
         row.confirmed = true;
-      } else assert.equal(await button(card, "Внести в бриф").count(), 0);
+      } else assert.equal(await button(card, "Apply to brief").count(), 0);
       await Promise.all([c.reload(), s.reload()]);
       row.afterReload = await states();
       save();
@@ -183,16 +183,22 @@ export async function themeScenario() {
       await step(c, s, play, 1, {}, design, true, shared);
       await step(c, s, markup, 2, design, coding, false, shared);
     }
-    const initialLight = "Для этой страницы сделайте светлый фон";
+    const initialLight = "Use a light background for this page";
     for (const [input, expected] of [
-      ["На этот раз хочу тёмную тему для страницы", dark],
-      [initialLight, light],
-      ["В шапке поставьте тёмную фотографию сцены", {}],
+      ["Use a dark theme for the entire page with the concert photos.", dark],
+      ["Add a photo of a dark laptop to the hero section.", {}],
       [
-        "Обычно я выбираю светлый фон, но для этого заказа мы ещё не решили",
+        "Use a light palette for the website featuring rehearsal pictures.",
+        light,
+      ],
+      ["This time I want a dark theme for the page", dark],
+      [initialLight, light],
+      ["Place a dark photo of the stage in the header", {}],
+      [
+        "I usually choose a light background, but we haven’t decided for this project",
         {},
       ],
-      ["Оформите весь сайт в тёмных тонах", dark],
+      ["Please give the entire website a dark palette", dark],
     ] as const) {
       const { c, s } = await room();
       await step(c, s, input, 1, {}, expected);
@@ -200,7 +206,7 @@ export async function themeScenario() {
         await step(
           c,
           s,
-          "Поменяйте фон всей страницы на тёмный",
+          "Change the background of the entire page to dark",
           2,
           light,
           dark,

@@ -28,7 +28,7 @@ export function Source({ memory: m }: { memory: Memory }) {
     <details className="source">
       <summary>
         <BookOpen size={13} />
-        Источник
+        View source
         <ChevronDown size={12} />
       </summary>
       <div>
@@ -43,7 +43,7 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
     [ids, setIds] = useState<string[]>(["light", "still"]);
   return (
     <section className="card">
-      <SectionHead title="Первый бриф" icon={Send}>
+      <SectionHead title="Start your brief" icon={Send}>
         <Private />
       </SectionHead>
       <form
@@ -53,7 +53,9 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
           await act("share", { request, ids });
         }}
       >
-        <label htmlFor={"req-" + v.run}>Запрос для студии</label>
+        <label htmlFor={"req-" + v.run}>
+          What do you need from the studio?
+        </label>
         <textarea
           id={"req-" + v.run}
           value={request}
@@ -63,14 +65,12 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
           rows={3}
         />
         <div className="form-subhead">
-          <h3>Пожелания из профиля</h3>
+          <h3>Preferences to share</h3>
           <span>
-            {ids.length} из {v.client!.memories.length}
+            {ids.length} of {v.client!.memories.length}
           </span>
         </div>
-        <p className="help">
-          Выберите, чем поделиться со студией в этом заказе.
-        </p>
+        <p className="help">Only checked preferences will be shared.</p>
         <div className="pref-box">
           {v.client!.memories.map((m) => (
             <div key={m.id} className="pref">
@@ -95,7 +95,7 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
         <div className="actions">
           <button className="primary" disabled={busy || !request.trim()}>
             <Send size={16} />
-            Передать бриф
+            Share brief
           </button>
         </div>
       </form>
@@ -105,7 +105,7 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
 export function Profile({ v }: { v: View }) {
   return (
     <section className="card">
-      <SectionHead title="Память клиента" icon={History}>
+      <SectionHead title="Your preferences" icon={History}>
         <Private />
       </SectionHead>
       <div className="body">
@@ -155,26 +155,26 @@ function Assistant({
         <span className="ai-symbol">
           <Sparkles size={16} />
         </span>
-        <b>Помощник Deal</b>
+        <b>Deal assistant</b>
         <Tag tone={a.mode === "fixture" ? "warm" : "teal"}>
-          {a.mode === "fixture" ? "Учебный пример" : "Живая модель"}
+          {a.mode === "fixture" ? "Practice example" : "Live model"}
         </Tag>
       </div>
       {a.status === "running" ? (
         <p className="inline">
           <LoaderCircle className="spin" size={16} />
-          Разбирает реплику…
+          Reading your message…
         </p>
       ) : a.status === "error" ? (
         <>
           <strong>
             {a.error === "invalid_response"
-              ? "Ответ модели не прошёл проверку"
-              : "Модель недоступна"}
+              ? "The model returned an invalid response"
+              : "Model unavailable"}
           </strong>
           <p>
-            Реплика сохранена. Бриф остаётся в версии {a.base} на момент
-            запроса.
+            Message saved. The brief was at version {a.base} when this request
+            began.
           </p>
           {editable && !older && (
             <div className="button-row">
@@ -183,7 +183,7 @@ function Assistant({
                 onClick={() => act("analyze", { messageId: a.messageId })}
               >
                 <RefreshCw size={14} />
-                Повторить запрос
+                Retry analysis
               </button>
               <button
                 onClick={() =>
@@ -192,7 +192,7 @@ function Assistant({
                 disabled={busy}
               >
                 <FlaskConical size={14} />
-                Отправить учебный пример
+                Try practice example
               </button>
             </div>
           )}
@@ -203,10 +203,10 @@ function Assistant({
             <>
               <div className="change-title">
                 {a.status === "applied"
-                  ? "Правка внесена"
+                  ? "Applied to brief"
                   : a.status === "declined"
-                    ? "Правка отклонена"
-                    : "Предложение к брифу"}
+                    ? "Suggestion dismissed"
+                    : "Suggested brief update"}
               </div>
               {a.changes.map((c) => (
                 <div key={c.field} className="change">
@@ -221,13 +221,13 @@ function Assistant({
               </div>
             </>
           ) : (
-            <p>Новых полей для брифа нет.</p>
+            <p>No brief changes suggested.</p>
           )}
-          {a.changes.some((c) => c.field === "theme" && c.value === "Тёмная") &&
+          {a.changes.some((c) => c.field === "theme" && c.value === "Dark") &&
             v.shared.some((p) => p.id === "light") && (
               <p className="basis">
-                Для этого заказа выбрана другая тема. В переданных пожеланиях —
-                «Обычно выбираю светлый фон».
+                Shared preference: “
+                {v.shared.find((p) => p.id === "light")?.label}”.
               </p>
             )}
           {question}
@@ -237,12 +237,12 @@ function Assistant({
             !older &&
             (stale ? (
               <div className="button-row">
-                <small>Бриф обновлён до v{v.version}</small>
+                <small>Brief updated to v{v.version}</small>
                 <button
                   onClick={() => act("analyze", { messageId: a.messageId })}
                   disabled={busy}
                 >
-                  Разобрать заново
+                  Review again
                 </button>
               </div>
             ) : (
@@ -253,20 +253,20 @@ function Assistant({
                   disabled={busy}
                 >
                   <Check size={16} />
-                  Внести в бриф
+                  Apply to brief
                 </button>
                 <button
                   onClick={() => act("decline", { id: a.id })}
                   disabled={busy}
                 >
-                  Отклонить
+                  Dismiss
                 </button>
               </div>
             ))}
           {a.status === "applied" && (
             <small className="applied-note">
               <Check size={15} />
-              Внесено в версию {a.base + 1}
+              Applied in version {a.base + 1}
             </small>
           )}
         </>
@@ -311,28 +311,22 @@ export function Discussion({
     if (sent) setDraft({ body: "", sources: [] });
   };
   function questionActions(q?: QuestionSuggestion) {
-    if (!q) return null;
+    if (!q || sources.includes(q.source)) return null;
     return (
       <div className="question-actions" data-source={q.source}>
         <p>{q.text}</p>
         <div className="button-row">
-          <button
-            disabled={busy}
-            onClick={async () => {
-              if (
-                await act("question", { body: q.text, sources: [q.source] })
-              ) {
-                if (
-                  sources.length === 1 &&
-                  sources[0] === q.source &&
-                  body === q.text
-                )
-                  setDraft({ body: "", sources: [] });
+          {!sources.length && (
+            <button
+              className="quiet"
+              disabled={busy}
+              onClick={() =>
+                act("question", { body: q.text, sources: [q.source] })
               }
-            }}
-          >
-            Отправить вопрос
-          </button>
+            >
+              Send question
+            </button>
+          )}
           <button
             disabled={busy}
             onClick={() => {
@@ -347,7 +341,7 @@ export function Discussion({
               editor.current?.focus();
             }}
           >
-            Дополнить
+            Edit question
           </button>
         </div>
       </div>
@@ -355,7 +349,7 @@ export function Discussion({
   }
   return (
     <section className="card discussion">
-      <SectionHead title="Обсуждение" icon={MessageSquare}>
+      <SectionHead title="Conversation" icon={MessageSquare}>
         <Tag>{v.messages.length}</Tag>
       </SectionHead>
       <div
@@ -368,8 +362,8 @@ export function Discussion({
         }}
       >
         {v.messages.length === 0 ? (
-          <Empty title="Студия ждёт бриф">
-            Когда Анна передаст запрос, здесь начнётся общее обсуждение.
+          <Empty title="Waiting for Anna’s brief">
+            Anna’s request and shared preferences will appear here.
           </Empty>
         ) : (
           v.messages.map((m) => (
@@ -380,11 +374,11 @@ export function Discussion({
                     "avatar sm " + (m.role === "client" ? "peach" : "mint")
                   }
                 >
-                  {m.role === "client" ? "А" : "Ф"}
+                  {m.role === "client" ? "A" : "F"}
                 </span>
-                <b>{m.role === "client" ? "Анна" : "Студия «Форма»"}</b>
+                <b>{m.role === "client" ? "Anna" : "Forma Studio"}</b>
                 <time>
-                  {new Date(m.time).toLocaleTimeString("ru-RU", {
+                  {new Date(m.time).toLocaleTimeString("en-GB", {
                     hour: "2-digit",
                     minute: "2-digit",
                   })}
@@ -408,41 +402,48 @@ export function Discussion({
       </div>
       {v.stage !== "draft" && v.stage !== "accepted" && (
         <div className="composer">
-          {initial && (
+          {initial && !sources.includes(initial.source) && (
             <div className="suggest-question">
               <Sparkles size={16} />
               <div>
-                <strong>Уточните объём работ</strong>
+                <strong>Suggested question</strong>
                 {questionActions(initial)}
               </div>
             </div>
           )}
           {unavailable && (
             <div role="status">
-              Подсказка уже использована или обновлена. Ваш черновик сохранён в
-              поле.{" "}
+              This question has changed or was sent in another tab. Your draft
+              is still here.{" "}
               <button
                 type="button"
                 onClick={() => setDraft({ body: "", sources: [] })}
               >
-                Очистить черновик
+                Clear draft
               </button>
             </div>
           )}
           {body.length > 2000 && (
-            <p role="status">Сократите сообщение до 2000 символов.</p>
+            <p role="status">Shorten your message to 2,000 characters.</p>
+          )}
+          {sources.length > 0 && (
+            <label className="editor-label" htmlFor={"message-" + v.role}>
+              Edit question <span>Only you can see this draft</span>
+            </label>
           )}
           <form
+            className={sources.length ? "editing-question" : ""}
             onSubmit={(e) => {
               e.preventDefault();
               void send();
             }}
           >
             <textarea
+              id={"message-" + v.role}
               ref={editor}
               disabled={busy}
-              aria-label="Сообщение"
-              placeholder="Написать сообщение…"
+              aria-label="Message"
+              placeholder="Write a message…"
               rows={2}
               maxLength={2000}
               value={body}
@@ -450,7 +451,7 @@ export function Discussion({
                 const value = e.target.value;
                 setDraft((draft) => ({
                   body: value,
-                  sources: draft.sources,
+                  sources: value.trim() ? draft.sources : [],
                 }));
               }}
               onKeyDown={(e) => {
@@ -461,11 +462,21 @@ export function Discussion({
               }}
             />
             <button
-              className="primary square"
-              aria-label="Отправить сообщение"
+              className={
+                sources.length ? "primary send-edited" : "primary square"
+              }
+              aria-label={
+                sources.length ? "Send edited question" : "Send message"
+              }
               disabled={!canSend}
             >
-              <ArrowUp size={19} />
+              {sources.length ? (
+                <>
+                  Send edited question <Send size={15} />
+                </>
+              ) : (
+                <ArrowUp size={19} />
+              )}
             </button>
           </form>
         </div>

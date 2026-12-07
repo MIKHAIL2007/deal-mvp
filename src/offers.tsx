@@ -19,7 +19,7 @@ export function Estimate({ v, all = false }: { v: View; all?: boolean }) {
   return (
     <section className="card">
       <SectionHead
-        title={all ? "Опыт студии" : "Оценка студии"}
+        title={all ? "Studio portfolio" : "Studio estimate"}
         icon={all ? BookOpen : Calculator}
       >
         <Private />
@@ -27,18 +27,17 @@ export function Estimate({ v, all = false }: { v: View; all?: boolean }) {
       <div className="body">
         {!all && (
           <>
-            <span className="small-title">Ориентир по стоимости</span>
+            <span className="small-title">Estimated price</span>
             <div className="estimate-price">
               {s.range
                 ? s.range[0] === s.range[1]
                   ? money(s.range[0])
                   : money(s.range[0]) + " – " + money(s.range[1])
-                : "Ручная оценка"}
+                : "Set a price"}
             </div>
             {!s.range && (
               <p className="help">
-                Для такого сочетания работ и форматов аналогов пока нет. Укажите
-                цену в предложении.
+                No matching projects yet. Enter your own price below.
               </p>
             )}
           </>
@@ -46,13 +45,13 @@ export function Estimate({ v, all = false }: { v: View; all?: boolean }) {
         {(all ? s.examples : s.matches).length > 0 && (
           <details className="examples" open={all}>
             <summary>
-              {all ? "Проекты и фактические часы" : "Основание оценки"}
+              {all ? "Past projects and hours" : "Estimate details"}
             </summary>
             {(all ? s.examples : s.matches).map((ex) => (
               <div key={ex.title}>
                 <strong>{ex.title}</strong>
                 <span>
-                  {ex.hours} ч × {money(s.rate)}
+                  {ex.hours} h × {money(s.rate)}
                 </span>
                 <p>{ex.note}</p>
               </div>
@@ -76,10 +75,10 @@ export function defaultTerms(v: View): Terms {
   );
   const conditions = [
     b.work,
-    b.formats && "Макеты: " + b.formats.toLocaleLowerCase("ru"),
-    b.theme && b.theme + " тема",
+    b.formats,
+    b.theme && b.theme + " theme",
     b.motion ||
-      (v.shared.some((p) => p.id === "still") ? "Без анимации" : null),
+      (v.shared.some((p) => p.id === "still") ? "No animation" : null),
   ].filter(Boolean);
   // After a confirmed revision the original wording is a source for the
   // editor. Bulk copying it back could reinstate a superseded requirement.
@@ -131,7 +130,7 @@ function Editor({
     v.studio!.draftRevision !== base.draftRevision ||
     (v.offer?.version ?? 0) !== base.offerVersion;
   const fragments = Array.from(
-    new Intl.Segmenter("ru", { granularity: "sentence" }).segment(v.request),
+    new Intl.Segmenter("en", { granularity: "sentence" }).segment(v.request),
     (s) => s.segment.trim(),
   ).filter(Boolean);
   const superseded = v.analyses
@@ -155,8 +154,8 @@ function Editor({
   };
   return (
     <section className="card">
-      <SectionHead title="Черновик предложения" icon={PenLine}>
-        <Private />
+      <SectionHead title="Proposal draft" icon={PenLine}>
+        <span className="private">Studio only</span>
       </SectionHead>
       <form
         className="body offer-form"
@@ -168,16 +167,17 @@ function Editor({
         }}
         onChange={() => setSaved(false)}
       >
-        <p className="help">По подтверждённому брифу v{base.briefVersion}</p>
-        <div className="offer-source" aria-label="Исходные требования">
-          <h3>Исходные требования</h3>
+        <p className="help">Based on confirmed brief v{base.briefVersion}</p>
+        <div className="offer-source" aria-label="Original requirements">
+          <h3>Original requirements</h3>
           <p className="help">
-            Выберите фразы, которые действуют для брифа v{base.briefVersion}.
+            Include any requirements that still apply to brief v
+            {base.briefVersion}.
           </p>
           {superseded.map((c) => (
             <p className="basis" key={c.field}>
-              В брифе v{v.version} поле «{fields[c.field].label}» изменилось с «
-              {c.value}» на «{v.brief[c.field]}».
+              In brief v{v.version} the field “{fields[c.field].label}” changed
+              from “{c.value}” to “{v.brief[c.field]}”.
             </p>
           ))}
           {fragments.map((fragment, index) => {
@@ -190,14 +190,14 @@ function Editor({
                   disabled={included || stale}
                   onClick={() => include(fragment)}
                 >
-                  {included ? "В составе" : "Включить"}
+                  {included ? "Included" : "Include"}
                 </button>
               </div>
             );
           })}
         </div>
         <label>
-          Состав работ
+          Scope of work
           <textarea
             required
             maxLength={2000}
@@ -207,11 +207,11 @@ function Editor({
           />
         </label>
         {scope.length > 2000 && (
-          <p className="notice">Сократите состав работ до 2000 символов.</p>
+          <p className="notice">Shorten the scope to 2,000 characters.</p>
         )}
         <div className="form-pair">
           <label>
-            Цена, €
+            Price (€)
             <input
               inputMode="decimal"
               pattern="[0-9]+([.,][0-9]{1,2})?"
@@ -221,7 +221,7 @@ function Editor({
             />
           </label>
           <label>
-            Дата сдачи
+            Delivery date
             <input
               type="date"
               required
@@ -232,9 +232,9 @@ function Editor({
         </div>
         {stale ? (
           <div className="notice">
-            Бриф или условия обновлены.{" "}
+            The brief or proposal has changed.{" "}
             <button type="button" onClick={reset}>
-              Открыть свежий черновик
+              Open latest draft
             </button>
           </div>
         ) : (
@@ -245,15 +245,15 @@ function Editor({
               disabled={busy || scope.length > 2000}
             >
               <Send size={16} />
-              {v.offer ? "Отправить новую версию" : "Отправить предложение"}
+              {v.offer ? "Send revised proposal" : "Send proposal"}
             </button>
             <button value="draft" disabled={busy || scope.length > 2000}>
               <Save size={16} />
-              Сохранить
+              Save draft
             </button>
           </div>
         )}
-        {saved && <p role="status">Черновик сохранён</p>}
+        {saved && <p role="status">Draft saved</p>}
       </form>
     </section>
   );
@@ -274,28 +274,28 @@ export function OfferCard({
       data-testid="offer"
     >
       <SectionHead
-        title={v.accepted ? "Принятое предложение" : "Предложение студии"}
+        title={v.accepted ? "Accepted proposal" : "Studio proposal"}
         icon={v.accepted ? FileCheck2 : FileText}
       >
-        <Tag tone="teal">Версия {o.version}</Tag>
+        <Tag tone="teal">Version {o.version}</Tag>
       </SectionHead>
       <div className="body">
-        <p className="small-title">Согласуемые работы</p>
+        <p className="small-title">Scope of work</p>
         <p className="scope">{o.scope}</p>
         <div className="terms">
           <div>
-            <span>Цена заказа</span>
+            <span>Total price</span>
             <strong>{money(o.cents)}</strong>
           </div>
           <div>
-            <span>Дата сдачи</span>
+            <span>Delivery date</span>
             <strong>{dateLabel(o.due)}</strong>
           </div>
         </div>
         {v.accepted ? (
           <div className="success">
             <CheckCheck size={17} />
-            Анна приняла версию {o.version}
+            Anna accepted version {o.version}
           </div>
         ) : v.role === "client" ? (
           <button
@@ -304,10 +304,10 @@ export function OfferCard({
             onClick={() => act("accept", { version: o.version })}
           >
             <Check size={16} />
-            Принять предложение
+            Accept proposal
           </button>
         ) : (
-          <p className="help">Ожидает решения клиента</p>
+          <p className="help">Waiting for Anna to review</p>
         )}
       </div>
     </section>
@@ -329,10 +329,10 @@ export function Offers({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
         </>
       ) : !v.offer ? (
         <section className="card">
-          <Empty icon={ClipboardList} title="Предложение появится здесь">
+          <Empty icon={ClipboardList} title="Waiting for a proposal">
             {v.stage === "draft"
-              ? "Сначала клиент передаёт бриф студии."
-              : "Студия готовит состав работ, цену и дату сдачи."}
+              ? "Share the brief to start this order."
+              : "The studio will send the scope, price and delivery date here."}
           </Empty>
         </section>
       ) : null}

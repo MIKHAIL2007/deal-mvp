@@ -1,0 +1,309 @@
+[
+  {
+    "run_id": "39400b8c-bb69-444f-b829-da638a0c7a30",
+    "input": "We need a pottery course landing page. Show the class schedule and a registration form above the fold.",
+    "message_id": "7b6ee2dc-a57e-48e6-998b-cfe649085e25",
+    "request_id": "9f5121db-2f6e-4bb6-b768-b6fb6f3e53f9",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "changes": [],
+    "question": "Which requirement should we add to the brief?",
+    "replies": [
+      {
+        "input": "We need a pottery course landing page. Show the class schedule and a registration form above the fold.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"7b6ee2dc-a57e-48e6-998b-cfe649085e25\" }"
+      },
+      {
+        "input": "We need a pottery course landing page. Show the class schedule and a registration form above the fold.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Design and implementation\", \"message_id\": \"7b6ee2dc-a57e-48e6-998b-cfe649085e25\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We need a pottery course landing page. Show the class schedule and a registration form above the fold.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"7b6ee2dc-a57e-48e6-998b-cfe649085e25\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We need a pottery course landing page. Show the class schedule and a registration form above the fold.»\nQuestion about the LATEST statement: Which topic does the latest statement discuss or leave undecided? Screen sizes include choices of devices and layouts. Use other for a general project description. Ignore the background.\nOptions: color theme OR services OR screen sizes OR animation OR other",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"other\",\"message_id\":\"7b6ee2dc-a57e-48e6-998b-cfe649085e25\"}"
+      }
+    ],
+    "before": {
+      "version": 0,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "39400b8c-bb69-444f-b829-da638a0c7a30",
+    "input": "Design only. Make a layout for smartphones.",
+    "message_id": "aac216bc-2b80-44f3-8053-a2930e038377",
+    "request_id": "e5af7c12-ad71-428e-a195-7c950648c256",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "changes": [
+      {
+        "field": "work",
+        "value": "Design only",
+        "quote": "Design only. Make a layout for smartphones."
+      },
+      {
+        "field": "formats",
+        "value": "Mobile layout",
+        "quote": "Design only. Make a layout for smartphones."
+      }
+    ],
+    "question": "",
+    "replies": [
+      {
+        "input": "Design only. Make a layout for smartphones.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"aac216bc-2b80-44f3-8053-a2930e038377\" }"
+      },
+      {
+        "input": "Design only. Make a layout for smartphones.",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"Design only\", \"message_id\": \"aac216bc-2b80-44f3-8053-a2930e038377\"}"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «Design only. Make a layout for smartphones.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"aac216bc-2b80-44f3-8053-a2930e038377\" }"
+      },
+      {
+        "input": "Design only. Make a layout for [smartphones].",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"aac216bc-2b80-44f3-8053-a2930e038377\"}"
+      }
+    ],
+    "before": {
+      "version": 1,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "39400b8c-bb69-444f-b829-da638a0c7a30",
+    "applied": "e5af7c12-ad71-428e-a195-7c950648c256",
+    "client": {
+      "version": 2,
+      "brief": {
+        "work": "Design only",
+        "formats": "Mobile layout"
+      }
+    },
+    "studio": {
+      "version": 2,
+      "brief": {
+        "work": "Design only",
+        "formats": "Mobile layout"
+      }
+    }
+  },
+  {
+    "run_id": "39400b8c-bb69-444f-b829-da638a0c7a30",
+    "original": "We need a pottery course landing page. Show the class schedule and a registration form above the fold.",
+    "initialDraft": "Design only. Mobile layout.",
+    "sourceFragments": [
+      "We need a pottery course landing page.",
+      "Show the class schedule and a registration form above the fold."
+    ],
+    "assembledDraft": "Design only. Mobile layout.\nWe need a pottery course landing page.\nShow the class schedule and a registration form above the fold.",
+    "edited": "Design only. Mobile layout.\nWe need a pottery course landing page.\nShow the class schedule and a registration form above the fold.\nDeliver the design in Figma."
+  },
+  {
+    "run_id": "39400b8c-bb69-444f-b829-da638a0c7a30",
+    "accepted": {
+      "version": 1,
+      "briefVersion": 2,
+      "scope": "Design only. Mobile layout.\nWe need a pottery course landing page.\nShow the class schedule and a registration form above the fold.\nDeliver the design in Figma.",
+      "cents": 26550,
+      "due": "2026-12-11"
+    },
+    "clientVersion": 1,
+    "studioVersion": 1
+  },
+  {
+    "run_id": "671521ac-498b-4ed1-b61c-50a4017d17cc",
+    "input": "We need a page for a linocut exhibition. Include a gallery map and opening hours. Make a desktop layout only.",
+    "message_id": "ceec179c-9117-4917-9694-db0a4a5a84b2",
+    "request_id": "6834a611-a488-4c5a-b80a-fe2ff0a8d71b",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Desktop layout",
+        "quote": "We need a page for a linocut exhibition. Include a gallery map and opening hours. Make a desktop layout only."
+      }
+    ],
+    "question": "",
+    "replies": [
+      {
+        "input": "We need a page for a linocut exhibition. Include a gallery map and opening hours. Make a desktop layout only.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"ceec179c-9117-4917-9694-db0a4a5a84b2\" }"
+      },
+      {
+        "input": "We need a page for a linocut exhibition. Include a gallery map and opening hours. Make a desktop layout only.",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"Design only\", \"message_id\": \"ceec179c-9117-4917-9694-db0a4a5a84b2\"}"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We need a page for a linocut exhibition. Include a gallery map and opening hours. Make a desktop layout only.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"ceec179c-9117-4917-9694-db0a4a5a84b2\" }"
+      },
+      {
+        "input": "We need a page for a linocut exhibition. Include a gallery map and opening hours. Make a [desktop] layout only.",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"ceec179c-9117-4917-9694-db0a4a5a84b2\"}"
+      }
+    ],
+    "before": {
+      "version": 0,
+      "brief": {}
+    },
+    "pending": {
+      "version": 1,
+      "brief": {}
+    },
+    "studioPending": {
+      "version": 1,
+      "brief": {}
+    }
+  },
+  {
+    "run_id": "671521ac-498b-4ed1-b61c-50a4017d17cc",
+    "applied": "6834a611-a488-4c5a-b80a-fe2ff0a8d71b",
+    "client": {
+      "version": 2,
+      "brief": {
+        "formats": "Desktop layout"
+      }
+    },
+    "studio": {
+      "version": 2,
+      "brief": {
+        "formats": "Desktop layout"
+      }
+    }
+  },
+  {
+    "run_id": "671521ac-498b-4ed1-b61c-50a4017d17cc",
+    "input": "We changed our minds. Keep only the smartphone version.",
+    "message_id": "f8656637-c4e6-46f8-84b1-1bfee026bfa9",
+    "request_id": "0f27aa1d-36a0-458c-90e0-01e163b46c5a",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Mobile layout",
+        "quote": "We changed our minds. Keep only the smartphone version."
+      }
+    ],
+    "question": "",
+    "replies": [
+      {
+        "input": "We changed our minds. Keep only the smartphone version.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"f8656637-c4e6-46f8-84b1-1bfee026bfa9\" }"
+      },
+      {
+        "input": "We changed our minds. Keep only the smartphone version.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"f8656637-c4e6-46f8-84b1-1bfee026bfa9\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{\"formats\":\"Desktop layout\"},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We changed our minds. Keep only the smartphone version.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"f8656637-c4e6-46f8-84b1-1bfee026bfa9\" }"
+      },
+      {
+        "input": "We changed our minds. Keep only the [smartphone] version.",
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"f8656637-c4e6-46f8-84b1-1bfee026bfa9\"\n}"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{\"formats\":\"Desktop layout\"},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We changed our minds. Keep only the smartphone version.»\nQuestion about the LATEST statement: How should this NEW request change the confirmed layouts? Expressing addition keeps the current layout. An exclusive choice replaces it.\nOptions: add alongside the current layout OR replace with the named layout only OR undecided",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"replace with the named layout only\",\"message_id\":\"f8656637-c4e6-46f8-84b1-1bfee026bfa9\"}"
+      }
+    ],
+    "before": {
+      "version": 2,
+      "brief": {
+        "formats": "Desktop layout"
+      }
+    },
+    "pending": {
+      "version": 2,
+      "brief": {
+        "formats": "Desktop layout"
+      }
+    },
+    "studioPending": {
+      "version": 2,
+      "brief": {
+        "formats": "Desktop layout"
+      }
+    }
+  },
+  {
+    "run_id": "671521ac-498b-4ed1-b61c-50a4017d17cc",
+    "applied": "0f27aa1d-36a0-458c-90e0-01e163b46c5a",
+    "client": {
+      "version": 3,
+      "brief": {
+        "formats": "Mobile layout"
+      }
+    },
+    "studio": {
+      "version": 3,
+      "brief": {
+        "formats": "Mobile layout"
+      }
+    }
+  },
+  {
+    "run_id": "671521ac-498b-4ed1-b61c-50a4017d17cc",
+    "original": "We need a page for a linocut exhibition. Include a gallery map and opening hours. Make a desktop layout only.",
+    "initialDraft": "Mobile layout.",
+    "sourceFragments": [
+      "We need a page for a linocut exhibition.",
+      "Include a gallery map and opening hours.",
+      "Make a desktop layout only."
+    ],
+    "assembledDraft": "Mobile layout.\nWe need a page for a linocut exhibition.\nInclude a gallery map and opening hours.",
+    "edited": "Mobile layout.\nWe need a page for a linocut exhibition.\nInclude a gallery map and opening hours.\nDeliver the layout to the exhibition curator."
+  },
+  {
+    "run_id": "671521ac-498b-4ed1-b61c-50a4017d17cc",
+    "accepted": {
+      "version": 1,
+      "briefVersion": 3,
+      "scope": "Mobile layout.\nWe need a page for a linocut exhibition.\nInclude a gallery map and opening hours.\nDeliver the layout to the exhibition curator.",
+      "cents": 31000,
+      "due": "2026-12-11"
+    },
+    "clientVersion": 1,
+    "studioVersion": 1
+  }
+]

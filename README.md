@@ -1,111 +1,108 @@
 # Deal
 
-Локальная учебная комната заказа для Анны и студии «Форма». Две роли обсуждают промолендинг курса, подтверждают изменения брифа и согласуют версию предложения. Рабочий язык — русский.
+Deal is a local order room for Anna and Forma Studio. The two sides can discuss a landing page, confirm changes to a shared brief and agree on a versioned proposal. The live assistant runs on your computer. Each new order starts in English.
 
-## Первый запуск на своём компьютере
+## Run Deal
 
-Весь заказ можно пройти на одном компьютере в двух вкладках браузера. Каждый участник, запустивший свою копию, получает отдельную SQLite-базу с новыми заказами. Адрес `127.0.0.1` всегда ведёт на компьютер того, кто открыл ссылку.
+1. Get the code. For the team's published version, [download the public ZIP](https://github.com/MIKHAIL2007/deal-mvp/archive/refs/heads/main.zip) or clone the repository. Open a terminal in the folder containing `package.json`. To reproduce the English edition from its cumulative patch, use the commands under **Apply the handoff** below.
+2. Install Node.js with npm and Ollama. Node.js 24.x is recommended for this project. The minimum is 22.18, which includes SQLite. Start the Ollama app or run `ollama serve` in a separate terminal. [Node.js](https://nodejs.org/en/download) · [Ollama](https://ollama.com/download) · [Git](https://git-scm.com/install/)
+3. Download the weights once (about 4.7 GB), then build and start the application.
 
-### 1. Получите проект
+```sh
+ollama pull qwen2.5:7b
+ollama list
+npm ci
+npm run build
+npm start
+```
 
-Для запуска демо [скачайте ZIP без входа в GitHub](https://github.com/MIKHAIL2007/deal-mvp/archive/refs/heads/main.zip), распакуйте архив и откройте терминал в папке `deal-mvp-main` с файлом `package.json`. Переходите к шагу 2.
+Open [the local order room](http://127.0.0.1:4173). Leave Ollama and Deal running. After the first build, `npm start` starts the same version again. Ctrl+C stops the server. Orders stay in `data/deal.sqlite`. A saved order link works on the machine that holds that database. **New order** creates a separate room.
 
-Для разработки или получения обновлений клонируйте репозиторий через Git.
+To get a development checkout, run these commands.
 
 ```sh
 git clone https://github.com/MIKHAIL2007/deal-mvp.git
 cd deal-mvp
 ```
 
-Ветка `main` уже содержит рабочее приложение. Каталог `patches/` хранит историю поставок.
+## Walk through an order
 
-### 2. Установите Node.js и Ollama
+1. Choose **Presentation view** to see Client and Studio side by side, or open Studio in another tab of the same order. Both URLs must contain the same `run` ID. On a phone, use **Client** and **Studio** to switch roles.
+2. As Anna, leave **I usually prefer a light background** checked, uncheck **No animation** and share the prefilled request “We need a landing page for our new course. For this project, use a dark theme.” **View source** opens the private project and review behind each preference. Choose **Share brief**.
+3. Wait for **Live model** and inspect the quote. The shared Theme field stays **Open** until you choose **Apply to brief**. Both roles then see **Dark**, with the shared light preference listed separately.
+4. As Studio, select **Edit question** on the suggested question about the build and screen sizes. Add “Could you also send us a link to your current site?” Choose **Send edited question**. Edits are private until sent. To use the original wording, choose **Send question** before editing. Clearing the editor removes its link to the suggestion and restores ordinary messaging.
+5. As Client, send “Design only. We need layouts for both mobile and desktop.” Check the quoted evidence and apply the two changes. The confirmed brief now includes **Design only** and **Mobile and desktop layouts**.
+6. As Studio, open **Proposal**. **Estimate details** shows matching projects at 4 and 6 hours at €50 per hour. The range is €200–300 and the draft starts at €250. Review the scope and include any relevant original requirements. Enter €275 and 11 December 2026. **Save draft** keeps the terms private. **Send proposal** shares a version with Anna.
+7. As Client, review the scope, price and date, then choose **Accept proposal**. Refresh the room. Both roles show the same accepted version. Presentation view supports the entire walkthrough at normal browser zoom.
 
-Нужны Node.js с npm и Ollama. Для воспроизведения подойдёт Node.js 24.x, минимальная версия проекта — 22.18. SQLite входит в Node.js. Установщики доступны для macOS, Windows и Linux. [Node.js](https://nodejs.org/en/download) · [Ollama](https://ollama.com/download) · [Git для клонирования](https://git-scm.com/install/)
+## Checks and traces
 
-Откройте приложение Ollama или запустите `ollama serve` в отдельном терминале. В новом терминале проверьте инструменты и один раз загрузите модель. Для загрузки `qwen2.5:7b` нужно около 4,7 ГБ на диске плюс место для зависимостей проекта. Обработка реплик идёт на вашем компьютере, API-ключ не требуется.
-
-```sh
-node --version
-npm --version
-ollama pull qwen2.5:7b
-ollama list
-```
-
-Продолжайте, когда в списке появится `qwen2.5:7b`.
-
-### 3. Соберите и откройте Deal
-
-Из каталога с `package.json` выполните команды по очереди. В Windows можно использовать командную строку (cmd), в macOS и Linux — обычный терминал.
+With Ollama running, build first and run the checks from the project root. On macOS the browser scenarios use installed Google Chrome. Elsewhere install Chromium with `npx playwright install chromium` or set `CHROME_PATH` to an installed browser executable. On Linux, `npx playwright install --with-deps chromium` also installs the required system libraries. [Playwright browser setup](https://playwright.dev/docs/browsers)
 
 ```sh
-npm ci
-npm run build
-npm start
-```
-
-Когда терминал выведет `Deal http://127.0.0.1:4173`, откройте [комнату заказа](http://127.0.0.1:4173). Оставьте терминал и Ollama работающими во время прогона. Для остановки Deal нажмите **Ctrl+C**. При следующем запуске той же версии достаточно открыть Ollama и выполнить `npm start` в папке проекта. Сохранённые заказы останутся в `data/deal.sqlite`.
-
-## Первый заказ от запроса до принятия
-
-1. **Клиент.** Откройте стартовый адрес и оставьте предложенный запрос «Нужен промолендинг к запуску курса. На этот раз хочу тёмную тему.». У пожеланий можно раскрыть «Источник». Оставьте светлый фон выбранным, снимите «Без анимации» и нажмите **«Передать бриф»**.
-2. **Две роли одного заказа.** Откройте «Студия» в новой вкладке или включите «Режим показа» для просмотра обеих ролей рядом. В адресах двух вкладок значение `run=` должно совпадать. Студия увидит только переданное пожелание. Дождитесь карточки «Живая модель» и подтвердите предложенную тёмную тему кнопкой **«Внести в бриф»**. Обе стороны увидят тёмную тему в общем брифе.
-3. **Вопрос студии.** На подсказке о вёрстке и экранах нажмите **«Дополнить»**. Например, добавьте «Пришлите ссылку на ваш текущий сайт» и отправьте **стрелкой рядом с полем сообщения**. У клиента появится одно сообщение от студии с вашей редакцией. Кнопка «Отправить вопрос» на самой карточке отправляет исходную формулировку. В версии 012 нажатие этой кнопки в процессе редактирования блокирует отправку оставшегося черновика. [Два известных ограничения редактора](project.md#приёмка-012)
-4. **Ответ клиента.** Напишите «Только дизайн. Макеты для телефона и компьютера.». Проверьте цитату и предложенные значения, затем нажмите **«Внести в бриф»**. В обеих ролях должны появиться «Только дизайн» и «Телефон и компьютер».
-5. **Предложение студии.** Откройте раздел «Предложение» и раскройте «Основание оценки». Для этого примера аналоги на 4 и 6 часов при €50/ч дают диапазон €200–300. Введите цену **275 евро** и дату **11 декабря 2026 года**. Кнопкой «Включить» можно добавить фразу исходного запроса в состав работ. Нажмите **«Отправить предложение»**.
-6. **Приёмка.** От имени клиента нажмите **«Принять предложение»**. Обновите обе вкладки. Прогон прошёл, если у обеих ролей открывается принятое предложение версии 1 с той же ценой, датой и составом работ. Скопируйте адрес заказа, если хотите открыть его позже. Кнопка «Новый прогон» создаёт отдельную сессию.
-
-## Если запуск остановился
-
-| Что видно | Что сделать |
-| --- | --- |
-| GitHub показывает 404 или Git пишет `Repository not found` | Откройте [страницу проекта](https://github.com/MIKHAIL2007/deal-mvp) и выберите **Code → Download ZIP**. |
-| npm не находит `package.json` | Перейдите в распакованную или клонированную папку, где рядом лежат `README.md` и `package.json`. |
-| Node сообщает об ошибке `node:sqlite` | Проверьте `node --version`. Установите Node.js 24.x и откройте новый терминал. Повторите `npm ci` и сборку. |
-| «Модель недоступна» или Ollama не отвечает | Запустите Ollama, проверьте `ollama list` и при необходимости выполните `ollama pull qwen2.5:7b`. В карточке нажмите «Повторить запрос». «Учебный пример» отмечен отдельно и использует подготовленный ответ. |
-| Порт 4173 занят | Если Deal уже запущен, откройте его адрес из терминала. Для второго экземпляра в macOS/Linux выполните `PORT=4174 npm start`. В PowerShell задайте `$env:PORT="4174"` и затем выполните `npm start`. |
-| Старая ссылка на заказ из отчёта не открывается в новой копии | Для ручной проверки откройте стартовый адрес и создайте свой заказ. Сохранённый журнал исторического прогона доступен через команду `trace`, приведённую ниже. |
-
-## Устройство
-
-| Файлы | Ответственность |
-| --- | --- |
-| `server/data.ts` | Схема SQLite, начальные учебные материалы, транзакции, проекции ролей, подбор аналогов и оценка в евроцентах. |
-| `server/main.ts`, `server/orders.ts` | Локальный HTTP-сервер, проверка роли, состояния заказа и ожидаемой версии в командах, отправка и принятие. |
-| `server/model.ts`, `server/model-config.ts` | Контекст из разрешённых полей, выбранная модель Ollama, запрос с JSON Schema, проверка ответа, хранение попытки и применение правки. |
-| `server/theme.ts`, `server/work.ts`, `server/formats.ts` | Основания выбора темы страницы, заказанных этапов и целевых устройств в исходной реплике. |
-| `shared/types.ts` | Общий словарь полей, этапы заказа, типы сообщений и представлений. |
-| `src/main.tsx`, `src/useRoom.ts` | Рабочий и презентационный режимы, изоляция проекций в интерфейсе, синхронизация вкладок. |
-| `src/discussion.tsx`, `src/offers.tsx`, `src/ui.tsx` | Передача брифа, карточка предлагаемой правки, оценки, условия и принятая версия. |
-| `tests/`, `scripts/trace.ts` | Браузерные сценарии, проверки доменной логики, чтение журнала по прогону. |
-
-В `rooms` одна строка объединяет идентификаторы сессии и заказа, этап и указатель на текущую версию брифа. `client_memory` и `studio_memory` содержат отдельные частные снимки. В `permissions` копируются только разрешённые ID и формулировки. Общие данные хранятся в `messages`, `briefs` и `analyses`. Подтверждение правки записывает новый снимок брифа и событие одной транзакцией. Отказ от правки оставляет бриф прежним. Запись анализа содержит режим, сообщение, базовую версию, предлагаемые поля и исход.
-
-`drafts` хранит последнюю сохранённую редакцию студии и её ревизию. `offers` хранит все отправленные версии, каждая с номером исходного брифа, суммой в евроцентах, составом и календарной датой. `acceptances` допускает одну запись на заказ и ссылается на конкретную версию предложения. `events` связывает команды, результаты и версии по `run_id`. В финальной карточке показывается бриф той версии, на которой построено принятое предложение. Полная подсказка модели и частные отзывы в журнал не записываются.
-
-## Автоматический прогон и журнал
-
-Откройте второй терминал в папке проекта. После `npm ci` и `npm run build` можно запустить доменные тесты и основной сквозной сценарий. Для браузерных тестов оставьте Ollama с моделью `qwen2.5:7b` работающей. На macOS с установленным Google Chrome тесты используют его автоматически. В остальных случаях один раз установите Chromium командой `npx playwright install chromium`. Если в Linux отсутствуют системные библиотеки браузера, используйте `npx playwright install --with-deps chromium`. [Установка браузеров Playwright](https://playwright.dev/docs/browsers)
-
-```sh
+npm run check
 npm test
-npm run test:ui -- S1
+npm run build
+npm run test:ui -- english
+npm run test:ui -- editable-questions
+npm run test:ui
 ```
 
-Успешный запуск выводит `S1 OK`: браузер провёл заказ до принятого предложения на €275 и сверил обе роли после обновления. Команда `npm run test:ui -- editable-questions` отдельно проверяет редактирование вопросов, а `npm run test:ui` запускает все 13 сценариев. Тесты поднимают собственный сервер на свободном порту и создают отдельную БД. Ручной заказ на порту 4173 можно держать открытым.
+The `english` scenario exercises both roles at desktop and mobile widths, captures the actual model replies and accepts a €275 proposal. The full suite also checks consent and outgoing model requests, retries after a simulated HTTP 503, stale versions, pricing, isolation, source requirements and the roles of devices in a request. S4 labels its sample as **Practice example** and retries the original message with the live provider.
 
-Для ручного заказа возьмите значение параметра `run` из адреса вкладки. Команда ниже содержит настоящий идентификатор из поставки. Замените его своим UUID, чтобы увидеть события своего заказа.
+The browser runner starts its own local server and database and prints the evidence directory under `data/checks/`. Each directory contains `runs.json` and per-order JSONL traces. The example below reads the accepted English order. For another order, use the UUID in its URL.
 
 ```sh
-npm run --silent trace -- 39bb49ee-ddaf-45e0-b33a-db54bcd42c50
+npm run --silent trace -- c271219d-392d-4567-be98-01ddff47501d
 ```
 
-В отчёте каждого браузерного запуска указан каталог `data/checks/<время>/`. Файл `runs.json` связывает сценарии и UUID заказов, а `<UUID>.jsonl` содержит события по порядку. Архивные следы прежних прогонов хранятся в `evidence/`. Подробности проверок и их результаты приведены в [отчёте worker](HANDOFF.md) и [архитектурной приёмке](project.md#приёмка-012).
+Archived traces under `evidence/` are also readable on a clean installation. [Handoff and verified order links](HANDOFF.md)
 
-### Настройки для разработки
+## Apply the handoff
 
-`npm run dev` запускает сервер с Vite для работы над исходниками. Конфигурация читается из окружения процесса. Значения по умолчанию — `OLLAMA_URL=http://127.0.0.1:11434`, `OLLAMA_MODEL=qwen2.5:7b`, `MODEL_TIMEOUT_MS=90000`, `PORT=4173` и `DEAL_DB=data/deal.sqlite`. Для браузерных тестов путь к своему Chrome задаётся в `CHROME_PATH`. Чтобы попробовать другую установленную модель на macOS/Linux, запустите, например, `OLLAMA_MODEL=qwen2.5:3b npm start`. Браузерные проверки также учитывают `OLLAMA_MODEL`.
+The 017 patch is cumulative. In a separate clone, check out the original two-file base, then apply the downloaded patch using its absolute path.
 
-## Границы
+```sh
+git switch --detach 5394783
+git apply --check /path/to/017-deal-page-theme.patch
+git apply /path/to/017-deal-page-theme.patch
+```
 
-Роли предназначены для одного ведущего на локальном компьютере. Подбор аналогов использует точное совпадение подтверждённого типа работ и форматов. Модель может предложить только тему, состав работ, форматы и анимацию. Для другой детали доступно обсуждение и ручное редактирование предложения. Для состава работ предусмотрены три значения брифа и ответ «Не определено». Если в поручении названы конкретные этапы, JSON Schema предлагает модели варианты, для которых в тексте есть основание, и возможность оставить поле открытым. Готовые макеты служат контекстом, а работы команды клиента отделяются от поручения студии. Сервер сверяет выбранные этапы с текстом поручения. Для каждого упомянутого устройства Ollama определяет его роль в реплике. Сервер сверяет предложение с цитатой в исходном контексте. Для нового формата требуется связь с макетом или просмотром страницы. Фотография устройства и контактный номер относятся к содержанию. При уже выбранном формате модель отдельно различает добавление и замену. При отсутствии выбора помощник может задать один уточняющий вопрос. Каждый ответ ограничен JSON Schema и содержит ID сообщения. Сервер проверяет ответы, объединяет их в список правок и прикладывает дословную цитату из исходной реплики. При ошибке любой части вся попытка завершается без применения полей. Смысл предложения оценивает человек. Публикация, многопользовательская аутентификация и реальные проекты выходят за рамки этого MVP.
+Then run the installation and build commands above. Keep an existing database if you want to reopen earlier orders. The server recognises older structured field values. Stored messages, quoted text and proposal terms retain their original wording.
+
+## Configuration and troubleshooting
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `4173` | Loopback HTTP port |
+| `DEAL_DB` | `data/deal.sqlite` | Order database |
+| `OLLAMA_URL` | `http://127.0.0.1:11434` | Local provider |
+| `OLLAMA_MODEL` | `qwen2.5:7b` | Installed model tag |
+| `MODEL_TIMEOUT_MS` | `90000` | Timeout for a live analysis |
+
+Use `npm run dev` for the development server. To select a different installed tag on macOS/Linux, run e.g. `OLLAMA_MODEL=qwen2.5:3b npm start`. On PowerShell set `$env:OLLAMA_MODEL="qwen2.5:3b"` before starting Deal. For a busy port, use `PORT=4174 npm start` or set the corresponding PowerShell environment variable.
+
+If the assistant says **Model unavailable**, start Ollama, check `ollama list` and choose **Retry analysis**. The first request can take longer while the model loads. A missing `node:sqlite` module calls for a newer Node.js installation. If npm cannot find the package, reopen your terminal in the directory containing this README and `package.json`.
+
+## How it fits together
+
+| Files | Responsibility |
+| --- | --- |
+| `server/data.ts` | SQLite schema, sample projects, private role views and the estimate in euro cents |
+| `server/main.ts`, `server/orders.ts` | Local HTTP API, role and version checks, sending and accepting an offer |
+| `server/model.ts`, `server/model-config.ts` | Allowed model context, Ollama model tag, structured replies, retries and confirmed updates |
+| `server/theme.ts`, `server/work.ts`, `server/formats.ts` | Evidence in the current message for page styling, commissioned work and target devices |
+| `shared/types.ts`, `src/` | Shared fields, two role views, the discussion, proposal editor and presentation |
+| `tests/`, `scripts/trace.ts` | Chrome scenarios, domain checks and order traces |
+
+SQLite keeps the client profile, studio project history and shared preferences separately. Each applied brief change creates a version. Sending terms creates a proposal tied to its source brief. Acceptance records the proposal version the client reviewed. A trace links actions across roles by order UUID.
+
+Ollama receives one structured question at a time. For page styling it sees the current message. For work it distinguishes an assignment from material the client already has. For each device it reads whether the customer wants a layout, excludes it or depicts the device in the page content. Where needed, a further question distinguishes adding a layout from replacing one. Each reply includes its message ID. The server validates the answers and quotes the original text before showing suggested changes. An interrupted or invalid analysis can be retried from the conversation.
+
+Run one case with `npm run test:ui -- S3`, or pass several names. S1 covers acceptance, S2 live interpretation, S3 privacy, S4 provider failure, S5 version conflicts, repeated acceptance and order isolation, and S6 presentation and mobile layout. The other cases are `A1`, `A2`, `A3`, `A1-photo`, `work-scope`, `theme`, `editable-questions` and `english`.
+
+## Demo boundaries
+
+The role switch is intended for a local demonstration on one computer. Studio estimates come from matching the confirmed work and layout fields to historical examples. The assistant proposes changes to four fields covering theme, scope of work, layouts and animation. A person confirms each proposed update. Other requests can be discussed and included in the editable scope. An unsent question draft lives in the current discussion tab until navigation or refresh.
+
+The `theme` Chrome scenario checks a dark theme for an entire page with concert photos and a photo of a dark laptop in the hero section. Only the page-wide choice offers **Apply to brief**.

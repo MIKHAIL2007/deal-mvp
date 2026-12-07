@@ -51,7 +51,7 @@ app.post(path + "/:action", (req, res, next) => {
   }
 });
 app.use("/api", (_req, res) => {
-  res.status(404).json({ error: "Маршрут не найден" });
+  res.status(404).json({ error: "Route not found" });
 });
 app.use(((err: unknown, _req, res, _next) => {
   const status =
@@ -62,8 +62,8 @@ app.use(((err: unknown, _req, res, _next) => {
       err instanceof Problem
         ? err.message
         : status === 400
-          ? "Проверьте введённые значения"
-          : "Ошибка сервера",
+          ? "Check the values you entered"
+          : "Server error",
   });
 }) as express.ErrorRequestHandler);
 if (process.argv.includes("--production")) {

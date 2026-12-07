@@ -1,0 +1,21 @@
+{
+  "typecheck": "> deal-room@0.1.0 check\n> tsc --noEmit",
+  "build": "> deal-room@0.1.0 build\n> npm run check && vite build --emptyOutDir=false\n\n\n> deal-room@0.1.0 check\n> tsc --noEmit\n\nvite v6.4.6 building for production...\ntransforming...\n✓ 1584 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.53 kB │ gzip:  0.33 kB\ndist/assets/index-CTaI7cTq.css   15.57 kB │ gzip:  4.48 kB\ndist/assets/index-DZ8y0_n3.js   264.47 kB │ gzip: 80.65 kB\n✓ built in 1.29s",
+  "domain": "> deal-room@0.1.0 test\n> tsx --test tests/domain.test.ts\n\n(node:31641) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ Диапазон в центах и отсутствие аналогов (3.249459ms)\n✔ Снимок разрешений и контекст модели (4.191208ms)\n✔ Роли, конфликт черновика, неизменяемые предложения и одно принятие (5.356667ms)\n✔ После изменения брифа согласование сохраняет отправленные условия и исходный бриф (6.1315ms)\n✔ Проверка формата требует выбранного целевого устройства в цитате (52.268792ms)\n✔ Изображённое или исключённое устройство не может стать форматом через наследование (26.68625ms)\n✔ Черновик использует подтверждённую замену и сохраняет редакцию менеджера (99.727458ms)\n✔ Поручение студии сохраняет заказанные этапы и отделяет работу клиента (9.821917ms)\n✔ Тема требует текущего выбора для страницы; лишняя тема не блокирует состав работ (18.8095ms)\n✔ Отправленный вопрос привязан к источнику и выдерживает повтор из другой вкладки (6.261584ms)\n✔ Legacy orders preserve authored text and can apply a pending pre-English change (3.17175ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 473.498666",
+  "browser": {
+    "S1": 1,
+    "S2": 2,
+    "S3": 1,
+    "S4": 1,
+    "S5": 2,
+    "S6": 1,
+    "A1": 4,
+    "A2": 2,
+    "A3": 1,
+    "A1-photo": 7,
+    "work-scope": 13,
+    "theme": 7,
+    "editable-questions": 5,
+    "english": 4
+  }
+}

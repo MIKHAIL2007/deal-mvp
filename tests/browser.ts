@@ -92,7 +92,7 @@ const app = spawn(
 );
 const context = await browser.newContext({
   viewport: { width: 1440, height: 940 },
-  locale: "ru-RU",
+  locale: "en-GB",
 });
 const errors: string[] = [];
 context.on("page", (p) => p.on("pageerror", (e) => errors.push(e.message)));
@@ -123,7 +123,7 @@ export async function visibleBrief(
     .getByText("v" + view.version, { exact: true })
     .waitFor();
   const displayed = await brief(page, field).innerText();
-  assert.equal(displayed, view.brief[field] ?? "Не указано");
+  assert.equal(displayed, view.brief[field] ?? "Open");
   return { version: view.version, brief: view.brief, displayed };
 }
 async function isText(loc: Locator, s: string) {
@@ -134,7 +134,7 @@ const catalog: Record<string, string[]> = {};
 let current = "";
 async function begin(present = false) {
   const c = await open(origin + (present ? "/?mode=present" : "/"));
-  await button(c, "Передать бриф").waitFor();
+  await button(c, "Share brief").waitFor();
   const run = runOf(c);
   (catalog[current] ??= []).push(run);
   console.log(current, run);
@@ -143,11 +143,11 @@ async function begin(present = false) {
 async function share(
   c: Page | Locator,
   request = initialRequest,
-  hidden = "Без анимации",
+  hidden = "No animation",
 ) {
-  await c.getByLabel("Запрос для студии").fill(request);
+  await c.getByLabel("What do you need from the studio?").fill(request);
   await c.getByRole("checkbox", { name: hidden }).uncheck();
-  await button(c, "Передать бриф").click();
+  await button(c, "Share brief").click();
 }
 async function result(
   root: Page | Locator,
@@ -175,11 +175,11 @@ async function result(
   return target;
 }
 async function send(root: Page | Locator, msg: string) {
-  await root.getByRole("textbox", { name: "Сообщение", exact: true }).fill(msg);
-  await button(root, "Отправить сообщение").click();
+  await root.getByRole("textbox", { name: "Message", exact: true }).fill(msg);
+  await button(root, "Send message").click();
 }
 async function offerTab(root: Page | Locator) {
-  await button(root, "Предложение").click();
+  await button(root, "Proposal").click();
 }
 async function editAndSend(
   root: Page | Locator,
@@ -189,11 +189,11 @@ async function editAndSend(
   await offerTab(root);
   if (scope)
     await root
-      .getByRole("textbox", { name: "Состав работ", exact: true })
+      .getByRole("textbox", { name: "Scope of work", exact: true })
       .fill(scope);
-  await root.getByLabel("Цена, €").fill(price);
-  await root.getByLabel("Дата сдачи").fill("2026-12-11");
-  await button(root, "Отправить предложение").click();
+  await root.getByLabel("Price (€)").fill(price);
+  await root.getByLabel("Delivery date").fill("2026-12-11");
+  await button(root, "Send proposal").click();
   await root.getByTestId("offer").waitFor();
 }
 async function stateField(c: Page, field: Field, value?: string) {
@@ -222,7 +222,7 @@ async function check(name: string, fn: () => Promise<void>) {
         .prepare("SELECT id, body FROM messages WHERE run=? ORDER BY rowid")
         .all(run);
       for (const [field, option] of [
-        ["work", "Не определено"],
+        ["work", "Unspecified"],
         ["theme", "dark"],
       ]) {
         const entries = [];
@@ -283,7 +283,10 @@ export function setFault(value: boolean) {
   fault = value;
 }
 export async function ready() {
-  assert.ok(existsSync("dist/index.html"), "Сначала выполните npm run build");
+  assert.ok(
+    existsSync("dist/index.html"),
+    "Build the application first with npm run build",
+  );
   for (let i = 0; i < 100; i++) {
     if (
       await fetch(origin)

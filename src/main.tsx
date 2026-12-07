@@ -2,9 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   BriefcaseBusiness,
-  ChevronRight,
   CircleAlert,
-  ClipboardList,
   Expand,
   FileText,
   FolderClosed,
@@ -19,13 +17,13 @@ import {
 } from "lucide-react";
 import { api } from "./api";
 import { useRoom } from "./useRoom";
-import { BriefCard, Cover, Tag } from "./ui";
+import { BriefCard, Tag } from "./ui";
 import { Discussion, Profile, Share } from "./discussion";
 import { Estimate, OfferCard, Offers } from "./offers";
 import { stages, type Role, type View } from "../shared/types";
 import "./style.css";
 type Tab = "room" | "memory" | "offer";
-const names = { client: "Клиент", studio: "Студия" };
+const names = { client: "Client", studio: "Studio" };
 function href(run: string, role: Role, present = false) {
   const p = new URLSearchParams({ run, role });
   if (present) p.set("mode", "present");
@@ -41,7 +39,7 @@ function Roles({
   present?: boolean;
 }) {
   return (
-    <nav className="roles" aria-label="Выбор роли">
+    <nav className="roles" aria-label="Switch role">
       {(["client", "studio"] as Role[]).map((r) => {
         const Icon = r === "client" ? UserRound : BriefcaseBusiness;
         return (
@@ -77,16 +75,16 @@ function Nav({
   onTab: (t: Tab) => void;
 }) {
   const items = [
-    { key: "room", name: "Комната заказа", icon: LayoutDashboard },
-    { key: "offer", name: "Предложение", icon: FileText },
+    { key: "room", name: "Order room", icon: LayoutDashboard },
+    { key: "offer", name: "Proposal", icon: FileText },
     {
       key: "memory",
-      name: role === "client" ? "Личный профиль" : "Опыт студии",
+      name: role === "client" ? "My preferences" : "Studio portfolio",
       icon: role === "client" ? History : FolderClosed,
     },
   ] as const;
   return (
-    <nav className="work-nav" aria-label="Раздел заказа">
+    <nav className="work-nav" aria-label="Order navigation">
       {items.map(({ key, name, icon: Icon }) => (
         <button
           key={key}
@@ -124,7 +122,7 @@ function NewRun({ role, present = false }: { role: Role; present?: boolean }) {
         }}
       >
         <Plus size={16} />
-        Новый прогон
+        New order
       </button>
       {error && <span role="alert">{error}</span>}
     </>
@@ -143,24 +141,23 @@ function Sidebar({
     <aside className="sidebar">
       <Brand />
       <div className="nav-area">
-        <div className="side-label">Рабочее пространство</div>
         <Nav role={v.role} active={tab} onTab={onTab} />
       </div>
       <div className="sidebar-bottom">
         <a className="side-link" href={href(v.run, v.role, true)}>
           <MonitorPlay size={18} />
-          Режим показа
+          Presentation view
         </a>
         <NewRun role={v.role} />
         <div className="account">
           <span
             className={"avatar " + (v.role === "client" ? "peach" : "mint")}
           >
-            {v.role === "client" ? "А" : "Ф"}
+            {v.role === "client" ? "A" : "F"}
           </span>
           <div>
-            <strong>{v.role === "client" ? "Анна" : "Студия «Форма»"}</strong>
-            <small>{v.role === "client" ? "Клиент" : "Менеджер"}</small>
+            <strong>{v.role === "client" ? "Anna" : "Forma Studio"}</strong>
+            <small>{v.role === "client" ? "Client" : "Studio manager"}</small>
           </div>
         </div>
       </div>
@@ -204,20 +201,12 @@ function Pane({
       <div className="loading">
         {error ||
           (syncError
-            ? "Не удалось открыть заказ. Проверьте ссылку или начните новый прогон."
-            : "Открываем рабочее пространство…")}
+            ? "Could not open this order. Check the link or start a new order."
+            : "Opening order…")}
         {(error || syncError) && <NewRun role={role} />}
       </div>
     );
   const props = { v, act, busy };
-  const title =
-    tab === "memory"
-      ? role === "client"
-        ? "Личный профиль"
-        : "Опыт студии"
-      : tab === "offer"
-        ? "Предложение"
-        : "Комната заказа";
   return (
     <div className={present ? "pane" : "app"} data-role={role}>
       {!present && <Sidebar v={v} tab={tab} onTab={setTab} />}
@@ -230,61 +219,60 @@ function Pane({
                   "avatar sm " + (role === "client" ? "peach" : "mint")
                 }
               >
-                {role === "client" ? "А" : "Ф"}
+                {role === "client" ? "A" : "F"}
               </span>
-              <b>{role === "client" ? "Клиент · Анна" : "Студия · Форма"}</b>
+              <b>{role === "client" ? "Client · Anna" : "Studio · Forma"}</b>
               <Tag>{stages[v.stage]}</Tag>
               <button
                 onClick={toggle}
-                aria-label={
-                  focus ? "Показать обе роли" : "Развернуть " + names[role]
-                }
+                aria-label={focus ? "Show both roles" : "Expand " + names[role]}
               >
                 {focus ? <Rows2 size={16} /> : <Expand size={16} />}
-                <span>{focus ? "Обе роли" : "Развернуть"}</span>
+                <span>{focus ? "Both roles" : "Expand"}</span>
               </button>
             </header>
             <Nav role={role} active={tab} onTab={setTab} />
           </>
         ) : (
           <header className="top">
-            <div className="breadcrumb">
-              <LayoutDashboard size={16} />
-              <span>Рабочее пространство</span>
-              <ChevronRight size={14} />
-              <b>{title}</b>
+            <div className="order-heading">
+              <span>Order {String(v.number).padStart(3, "0")}</span>
+              <h1>Landing page project</h1>
             </div>
             <Roles run={run} role={role} />
           </header>
         )}
         <div className="main-content">
-          {!present && <Cover v={v} />}
           <div className="mobile-nav">
             {!present && <Nav role={role} active={tab} onTab={setTab} />}
           </div>
           {syncError && (
             <div className="notice" role="status">
-              Связь с сервером прервана. Переподключаемся…
+              Connection lost. Reconnecting…
             </div>
           )}
           {error && (
             <div className="notice" role="alert">
               <CircleAlert size={18} />
               {error}
-              <button onClick={clear} aria-label="Закрыть уведомление">
+              <button onClick={clear} aria-label="Dismiss notice">
                 <X size={15} />
               </button>
             </div>
           )}
-          <div className="section-title">
-            <h2>{title}</h2>
-            <span className="section-line" />
-            <span className="sync">
-              <i className={syncError ? "offline" : ""} />
-              {syncError ? "Нет связи" : "Синхронизировано"}
-            </span>
-          </div>
-          <div className={"room-grid " + (pulse ? "received" : "")}>
+          {!present && (
+            <div className="order-context">
+              <b>{role === "client" ? "Anna · Client" : "Forma · Studio"}</b>
+              <Tag>{stages[v.stage]}</Tag>
+            </div>
+          )}
+          <div
+            className={
+              "room-grid " +
+              (v.stage === "draft" ? "unshared " : "") +
+              (pulse ? "received" : "")
+            }
+          >
             <div className="stack">
               {tab === "memory" ? (
                 role === "client" ? (
@@ -299,37 +287,39 @@ function Pane({
                   {v.offer && <OfferCard {...props} />}
                   {v.stage === "draft" && role === "client" ? (
                     <Share {...props} />
+                  ) : v.accepted ? (
+                    <details className="history">
+                      <summary>Conversation history</summary>
+                      <Discussion {...props} />
+                    </details>
                   ) : (
                     <Discussion {...props} />
                   )}
                   {role === "studio" &&
                     v.stage !== "draft" &&
                     v.stage !== "accepted" && (
-                      <section className="next-card">
-                        <div className="next-icon">
-                          <ClipboardList size={20} />
-                        </div>
-                        <div>
-                          <strong>Условия заказа</strong>
-                          <small>Оценка, цена и дата сдачи</small>
-                        </div>
-                        <button onClick={() => setTab("offer")}>
-                          К предложению
-                        </button>
-                      </section>
+                      <button
+                        className="proposal-link"
+                        onClick={() => setTab("offer")}
+                      >
+                        <FileText size={16} />{" "}
+                        {v.offer ? "Review proposal" : "Prepare proposal"}
+                      </button>
                     )}
                 </>
               )}
             </div>
-            <aside className="stack">
-              <BriefCard v={v} />
-            </aside>
+            {v.stage !== "draft" && (
+              <aside className="stack">
+                <BriefCard v={v} />
+              </aside>
+            )}
           </div>
           {!present && (
             <div className="mobile-tools">
               <a href={href(run, role, true)}>
                 <MonitorPlay size={16} />
-                Режим показа
+                Presentation view
               </a>
               <NewRun role={role} />
             </div>
@@ -352,16 +342,16 @@ function App() {
         .then((d) => location.replace(href(d.run, role, present)))
         .catch((e) => setError(e.message));
   }, []);
-  if (!run) return <div className="loading">{error || "Создаём заказ…"}</div>;
+  if (!run) return <div className="loading">{error || "Creating order…"}</div>;
   if (!present) return <Pane {...{ run, role }} />;
   return (
     <div className={"presentation " + (focus ? "focused" : "")}>
       <header className="present-top">
         <Brand />
-        <h1>Показ заказа</h1>
+        <h1>Order presentation</h1>
         <a href={href(run, focus || role)}>
           <PanelLeftClose size={16} />
-          Рабочий режим
+          Single-role view
         </a>
         <NewRun role={role} present />
       </header>

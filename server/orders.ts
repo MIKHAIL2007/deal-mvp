@@ -35,7 +35,7 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
     return { messageId };
   }
   if (action === "accept") {
-    need(role === "client", 403, "Предложение принимает клиент");
+    need(role === "client", 403, "Only the client can accept a proposal");
     const { version } = z
       .strictObject({ version: revision.positive() })
       .parse(input);
@@ -43,13 +43,13 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
     need(
       current.offer?.version === version,
       409,
-      "Студия отправила новую версию. Проверьте условия.",
+      "The studio sent a new version. Review the latest terms.",
     );
     if (current.accepted === version) {
       event(r, role, "proposal.accept_repeated", { version }, "unchanged");
       return { version };
     }
-    need(r.stage === "sent", 409, "Предложение ещё не отправлено");
+    need(r.stage === "sent", 409, "The proposal has not been sent");
     write("INSERT INTO acceptances VALUES(?,?)", r.run, version);
     write("UPDATE rooms SET stage='accepted' WHERE run=?", r.run);
     event(r, role, "proposal.accepted", {
@@ -63,10 +63,10 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
   need(
     r.stage === "shared" || r.stage === "sent",
     409,
-    r.stage === "accepted" ? "Заказ уже принят" : "Сначала передайте бриф",
+    r.stage === "accepted" ? "The proposal has already been accepted" : "Share the brief first",
   );
   if (action === "question") {
-    need(role === "studio", 403, "Вопрос отправляет студия");
+    need(role === "studio", 403, "Only the studio can send a suggested question");
     const { body, sources } = z
       .strictObject({
         body: z
@@ -90,7 +90,7 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
         prior.length === ids.length &&
           prior.every((q) => ids.includes(q.source) && q.body === body),
         409,
-        "Подсказка уже использована или обновлена. Проверьте обсуждение.",
+        "This question was already sent or updated. Check the conversation.",
       );
       return { messageId: prior[0].messageId };
     }
@@ -119,7 +119,7 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
     need(
       v.mode !== "fixture" || v.body === exampleMessage,
       400,
-      "Репетиция использует отдельную учебную реплику",
+      "Use the sample message for a practice run",
     );
     const messageId = addMessage(r, role, v.body);
     startAnalysis(r, role, messageId, v.mode);
@@ -134,20 +134,20 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
     decide(r, role, id, action === "apply");
     return {};
   }
-  need(action === "draft" || action === "send", 404, "Команда не найдена");
-  need(role === "studio", 403, "Условия готовит студия");
+  need(action === "draft" || action === "send", 404, "Unknown action");
+  need(role === "studio", 403, "Only the studio can prepare a proposal");
   const v = termsSchema.parse(input),
     latest = roleView(r.run, role);
   need(
     v.briefVersion === r.version,
     409,
-    "Бриф изменился. Откройте свежий черновик.",
+    "The brief has changed. Open the latest draft.",
   );
   need(
     v.draftRevision === latest.studio!.draftRevision &&
       v.offerVersion === (latest.offer?.version ?? 0),
     409,
-    "Условия обновлены в другой вкладке. Откройте свежий черновик.",
+    "The terms changed in another tab. Open the latest draft.",
   );
   const terms = { scope: v.scope, cents: v.cents, due: v.due };
   write(

@@ -1,0 +1,36 @@
+{
+  "run_id": "cd9aee7a-6573-4b96-b544-fafb9f89dd4b",
+  "input": "We changed our minds. Keep only the smartphone version.",
+  "message_id": "b6f337de-c280-44fe-8300-1fae4f3a45b9",
+  "request_id": "0250ecd5-60e2-4a6f-be59-8485f79cddc9",
+  "model": "qwen2.5:7b",
+  "mode": "live",
+  "changes": [],
+  "question": "",
+  "before": {
+    "version": 2,
+    "brief": {
+      "formats": "Desktop layout"
+    }
+  },
+  "pending": {
+    "version": 2,
+    "brief": {
+      "formats": "Desktop layout"
+    }
+  },
+  "studioPending": {
+    "version": 2,
+    "brief": {
+      "formats": "Desktop layout"
+    }
+  },
+  "studioQuestion": "Do you need mobile layouts, desktop layouts, or both?",
+  "roleClassifierReplay": {
+    "prompt": "We changed our minds. Keep only the [smartphone] version.",
+    "system": "Determine the role of ONLY the device marked with [brackets] in this customer's website request. For example, when mockups are ordered for a list of devices, every device in that list is a target display. A device used by readers to open the site is also a target display.\nChoose one exact answer:\nrequested layout — a mockup or a version for viewing the page on this device is wanted;\nexcluded layout — the client explicitly drops that device version;\npage content — the device is shown, depicted or named as part of the content;\nundecided — the customer is still choosing the screen;\nunspecified — no role established.\nReturn answer and message_id. Read the action literally. An instruction to KEEP a layout, including \"оставьте только\", REQUESTS the device being KEPT. Only explicit removal of the bracketed device (for instance \"отменяем\", \"убираем\") means excluded layout.",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "content": "{\"answer\": \"excluded layout\", \"message_id\": \"b6f337de-c280-44fe-8300-1fae4f3a45b9\"}"
+  }
+}

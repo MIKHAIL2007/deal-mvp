@@ -4,7 +4,7 @@ import { resolve, basename } from "node:path";
 import { z } from "zod";
 const id = z.uuid().safeParse(process.argv[2]);
 if (!id.success) {
-  console.error("Укажите UUID: npm run trace -- <run_id>");
+  console.error("Supply the order UUID: npm run trace -- <run_id>");
   process.exit(1);
 }
 const path = resolve(process.env.DEAL_DB || "data/deal.sqlite");
@@ -29,6 +29,6 @@ const archive =
   );
 if (archive) process.stdout.write(readFileSync(resolve(directory, archive)));
 else {
-  console.error("Прогон не найден");
+  console.error("Order trace not found");
   process.exitCode = 1;
 }

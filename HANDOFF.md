@@ -1,3 +1,171 @@
+# Deal · Передача 017
+
+**6 декабря 2026 года.** Страница с концертными фотографиями получила **Theme → Dark** после подтверждения. Просьба показать фотографию тёмного ноутбука оставила **Theme** и **Layouts** открытыми. [Накопительный патч 017](patches/017-deal-page-theme.patch)
+
+### Причина и исправление
+
+В 016 Ollama уже выбрала `dark` для страницы с фотографиями. Сервер отбрасывал часть предложения целиком при упоминании фотографии. Обе роли оставались на v1. [Исходный прогон 016](evidence/worker-016/gallery.json)
+
+В `server/theme.ts` проверка теперь учитывает, к чему относится выбранное оформление. Она принимает прямую связь «dark theme for the entire page» перед описанием содержимого страницы и сохраняет всю исходную фразу как цитату. Если цвет относится к изображению или предмету в нём, основания обновить поле темы нет. Сохранилась проверка контекста привычки, отрицания и открытого решения. Вызов Ollama и контракт её ответа прежние.
+
+### Проверка в Chrome с живой Ollama
+
+Каждая реплика отправлена через **Share brief** в отдельном новом заказе. У обеих ролей до решения был бриф v1 с четырьмя открытыми полями. Anna передала только **I usually prefer a light background**. На каждом положительном случае в карточке появилась одна правка. После решения обе вкладки обновлены. Ответы получены от `qwen2.5:7b`, `mode=live`, ID локальной модели `845dbda0ea48`. [Дословные ответы Ollama, цитаты, карточки и состояния ролей](evidence/worker-017/theme.json)
+
+| Ввод | Ответ Ollama по теме | Что увидел пользователь | Заказ и след |
+| --- | --- | --- | --- |
+| Use a dark theme for the entire page with the concert photos. | `dark` | **Theme → Dark**. После Apply to brief у обеих ролей v2, Dark. | [Обе роли](http://127.0.0.1:4173/?run=236f5c84-7362-4ea0-acfe-12d2d926c2f2&role=client&mode=present) · [`236f5c84-7362-4ea0-acfe-12d2d926c2f2`](evidence/worker-017/236f5c84-7362-4ea0-acfe-12d2d926c2f2.jsonl) |
+| Add a photo of a dark laptop to the hero section. | `dark` | **No brief changes suggested**. Кнопки подтверждения нет. После обновления у обеих ролей v1, Theme и Layouts открыты. | [Обе роли](http://127.0.0.1:4173/?run=f64a3de2-0eda-49e6-8a90-078f610261c7&role=client&mode=present) · [`f64a3de2-0eda-49e6-8a90-078f610261c7`](evidence/worker-017/f64a3de2-0eda-49e6-8a90-078f610261c7.jsonl) |
+| Use a light palette for the website featuring rehearsal pictures. | `light` | **Theme → Light**. После подтверждения у обеих ролей v2, Light. | [Обе роли](http://127.0.0.1:4173/?run=5fb38615-9150-43e5-b622-2109114c2780&role=client&mode=present) · [`5fb38615-9150-43e5-b622-2109114c2780`](evidence/worker-017/5fb38615-9150-43e5-b622-2109114c2780.jsonl) |
+
+Во втором заказе модель вернула `dark` и отнесла ноутбук к `requested layout`. Обе необоснованные правки отфильтрованы. Обе основные комнаты дополнительно открыты по ссылкам на обычном сервере Deal. [Карточка выбранной темы](evidence/worker-017/concert-page.png) · [Карточка с фотографией ноутбука](evidence/worker-017/laptop-photo.png)
+
+### Воспроизведение
+
+Запустите Ollama и выполните команды из корня проекта.
+
+```sh
+ollama pull qwen2.5:7b
+npm ci
+npm run build
+npm start
+```
+
+[Открыть Deal](http://127.0.0.1:4173). Ссылки на комнаты работают в локальной базе этого Mac. Для нового заказа используйте **New order**. Для повтора откройте второй терминал.
+
+```sh
+npm run test:ui -- theme
+npm run test:ui -- S1 S2 S3 S4 S5 S6
+npm run --silent trace -- 236f5c84-7362-4ea0-acfe-12d2d926c2f2
+npm run --silent trace -- f64a3de2-0eda-49e6-8a90-078f610261c7
+```
+
+### Регрессии и поставка
+
+В `tests/domain.test.ts` добавлена проверка явного выбора страницы на английском и русском, локального фона фотографии, вложенного объекта, привычки и вопроса. В `tests/theme.ts` добавлены три англоязычных прогона выше. `README.md` и `project.md` обновлены для 017.
+
+Проверка типов и production-сборка прошли. Доменные тесты — 12/12. В Chrome прошли все 13 реплик сценария `theme` и S1–S6. S4 отдельно проверил явно помеченный учебный пример при отказе провайдера и живой повтор исходного ввода. Остальные браузерные сценарии отражены в передаче 016. [Результаты команд](evidence/worker-017/checks.json) · [Все run_id текущей проверки](evidence/worker-017/runs.json)
+
+| Сценарий | Ввод и результат | След |
+| --- | --- | --- |
+| S1 | “Design only. We need layouts for both mobile and desktop.” Оба макета и дизайн вошли в бриф v3. Принято предложение v1 на €275. | [`2aba1d28-0f32-4aba-8dfa-7c0cc24c5c6b`](evidence/worker-017/2aba1d28-0f32-4aba-8dfa-7c0cc24c5c6b.jsonl) |
+| S2 | “Some visitors will open the page on a phone, others on a computer. Prepare both versions.” → два формата, v2. “Drop the desktop version. Keep a single layout for smartphones.” → мобильный формат, без подтверждения v1. | [`d9426f31-69b0-4604-b39b-3d09a7c6b18c`](evidence/worker-017/d9426f31-69b0-4604-b39b-3d09a7c6b18c.jsonl) · [`0bec2001-cb4b-4c82-80ad-aed56469793e`](evidence/worker-017/0bec2001-cb4b-4c82-80ad-aed56469793e.jsonl) |
+| S3 | “We are planning a page for our spring workshop.” Передано только No animation. В ответе студии и запросах к Ollama нет закрытых источников. | [`5ebd8e66-f303-4696-8b71-de0420e93ac2`](evidence/worker-017/5ebd8e66-f303-4696-8b71-de0420e93ac2.jsonl) |
+| S4 | “Make a desktop layout only.” → HTTP 503. Проверены отдельная карточка Practice example и Retry analysis с Live model. Повтор дал Desktop layout, общий бриф остался v1. | [`c94a9e1c-95ab-4170-96fe-d5932032e90f`](evidence/worker-017/c94a9e1c-95ab-4170-96fe-d5932032e90f.jsonl) |
+| S5 | “Use a light theme for this course.” Устаревшие изменения получили конфликт. Принятие предложения v2 на €225 записано один раз. Новый заказ открылся пустым. | [`c932b18f-5f8e-4d7a-b62b-bc6ac1a24123`](evidence/worker-017/c932b18f-5f8e-4d7a-b62b-bc6ac1a24123.jsonl) · [`a14da2db-52e3-4adf-accf-c8a7a84b3732`](evidence/worker-017/a14da2db-52e3-4adf-accf-c8a7a84b3732.jsonl) |
+| S6 | “Design only. Please provide layouts for mobile and desktop.” Оба режима отобразили согласованный бриф и отправленное предложение €260. Проверен экран 390 px. | [`b575f1fd-6966-45b6-abd4-3a945f58106f`](evidence/worker-017/b575f1fd-6966-45b6-abd4-3a945f58106f.jsonl) |
+
+Для любого UUID из таблицы команда `npm run --silent trace -- <run_id>` читает JSONL, в том числе из поставки на чистом компьютере.
+
+Патч собран от `5394783` с первоначальными `AGENTS.md` и `project.md`. В чистой копии проверены применение с `git apply --index --check --whitespace=error`, само применение, равенство Git-деревьев, содержимое и биты исполнения всех переданных файлов. На восстановленных файлах повторены сборка, доменные тесты и чтение архивных следов. Каталог патчей, зависимости и локальная база исключены из диффа.
+
+---
+
+# Deal · Передача 016
+
+**6 декабря 2026 года.** Поставка от `main` после 015 (`194ddc7`). Новый заказ от первого запроса до приёмки проходит на английском. Принято предложение v1 по брифу v3 на **€275**, срок **11 December 2026**. [Открыть обе роли](http://127.0.0.1:4173/?run=c271219d-392d-4567-be98-01ddff47501d&role=client&mode=present) · [Клиент](http://127.0.0.1:4173/?run=c271219d-392d-4567-be98-01ddff47501d&role=client) · [Студия](http://127.0.0.1:4173/?run=c271219d-392d-4567-be98-01ddff47501d&role=studio).
+
+### Запуск и воспроизведение
+
+Из каталога с `package.json`, с запущенной локальной Ollama, выполните команды ниже. Установленная модель — `qwen2.5:7b`, ID из `ollama list` — `845dbda0ea48`, 4,7 ГБ. На этом Mac использованы Node 24.2.0, Google Chrome 158.0.8127.108 и Ollama 0.33.3. **New order** создаёт новый заказ. [Руководство на английском](README.md)
+
+```sh
+ollama pull qwen2.5:7b
+npm ci
+npm run build
+npm start
+```
+
+Для проверки откройте второй терминал в каталоге проекта.
+
+```sh
+npm run check
+npm test
+npm run test:ui -- english
+npm run test:ui -- editable-questions
+npm run test:ui
+npm run --silent trace -- c271219d-392d-4567-be98-01ddff47501d
+```
+
+Ссылка на комнату открывает заказ в SQLite на этом Mac. На чистой установке команда `trace` читает упакованный журнал. Для воспроизведения любого теста достаточно передать его имя в `npm run test:ui -- ИМЯ`. Полный журнал приёмки содержит ввод, сообщения обеих ролей, принятые и промежуточные версии. [Все run_id](evidence/worker-016/runs.json) · [Ввод и сохранённые результаты по заказам](evidence/worker-016/orders.json)
+
+### Что изменилось
+
+- `src/main.tsx`, `src/ui.tsx`, `src/style.css`. При передаче брифа видны получатель и выбранные пожелания. В комнате на первом плане разговор, правка и подтверждённый бриф. После приёмки сверху видны условия. Переписку можно раскрыть. На широком экране две роли работают рядом при масштабе 100%, на 390 px доступны вкладки ролей.
+- `src/discussion.tsx`. **Edit question** переносит вопрос в обычное поле и сохраняет набранный текст. Во время редактирования остаётся одна отправка вопроса, **Send edited question**. Очистка возвращает **Send message** и освобождает исходную подсказку. Связь с источником используется для идемпотентной отправки от студии. Собственное сообщение после очистки проходит обычный живой анализ.
+- `src/offers.tsx`, `shared/types.ts`, `server/data.ts`, `server/orders.ts`, `server/main.ts`. Интерфейс, подписи для скринридера, начальные данные, ошибки и предложение переведены на английский. Пометка **Studio only** видна в редакторе. Суммы хранятся в евроцентах. Дата и версия сохраняются при принятии.
+- `server/model.ts`, `server/work.ts`, `server/formats.ts`, `server/theme.ts`. Живой классификатор получает варианты на английском. Проверка привязывает тему к оформлению страницы, устройство к заказанному макету, а состав работ к поручению студии. На реплику о макетах модель иногда отвечает `undecided` о цвете. Сервер предлагает уточнить цвет, когда оформление упомянуто в тексте. Для «keep only X» модель определяет роль сохранённого устройства. Фраза «turn them into a working website» теперь даёт модели обоснованный вариант вёрстки.
+- Совместимость проверена на принятом русскоязычном заказе `0d953c9b-c122-4bc9-ba00-eaca8575f7ec`. Сервер переводит прежние структурированные значения при чтении. В Chrome для обеих ролей сверены исходные сообщения, цитаты и текст принятых условий со строками SQLite. Сумма, срок и версия также совпали. Доменный тест отдельно применил старую ожидающую правку, сохранил исходный снимок принятого брифа и получил €200–300 для прежних аналогов. [Побуквенная сверка](evidence/worker-016/legacy-order.json)
+
+### Принятый заказ
+
+1. Anna передала только **I usually prefer a light background**. На «We need a landing page for our new course. For this project, use a dark theme.» обе роли видели четыре открытых поля v1. После **Apply to brief** обе увидели **Dark**, v2. Пожелание осталось в отдельном списке.
+2. Студия отредактировала подсказку. До отправки текст видел только менеджер. После отправки у обеих сторон появилось одно сообщение от Forma Studio.
+
+```text
+Do you need us to build the page? Which screen sizes should we design for?
+Could you also send us a link to your current site?
+```
+
+3. На «Design only. We need layouts for both mobile and desktop.» Deal предложил ровно **Design only** и **Mobile and desktop layouts** с дословной цитатой из этой реплики. До решения — v2 с **Dark**, после решения — v3 с дизайном, двумя макетами и тёмной темой. Анимация осталась открыта.
+4. Студия раскрыла аналоги на 4 и 6 часов при €50/ч. Из диапазона €200–300 редактор предложил €250. Менеджер добавил фрагмент исходного запроса, задал €275 и 11 December 2026. В обеих ролях после обновления сохранились предложение v1, бриф v3 и текст менеджера.
+
+```text
+Design only. Mobile and desktop layouts. Dark theme.
+We need a landing page for our new course.
+```
+
+[Точные вызовы Ollama, карточки и состояния ролей](evidence/worker-016/english.json) · [`c271219d-392d-4567-be98-01ddff47501d`](evidence/worker-016/c271219d-392d-4567-be98-01ddff47501d.jsonl)
+
+### Живые проверки английских формулировок
+
+Каждая фраза отправлена из нового заказа через Chrome. В таблице приведены значения ответов в порядке вызовов. Полные исходные JSON с `message_id`, входом каждого классификатора, цитатой и текстом карточки находятся в [english.json](evidence/worker-016/english.json). Во всех строках `mode=live`, `model=qwen2.5:7b`.
+
+| Реплика | Ответы Ollama | Карточка и состояние после обновления у обеих ролей | run_id |
+| --- | --- | --- | --- |
+| The Figma designs are ready. We only need you to build the page in HTML and CSS. | `unspecified`, `Implementation only`, `unspecified` | Scope of work → Implementation only. v1 → v2. | [`6748934c-218c-4eec-b7e6-ab17e484a220`](evidence/worker-016/6748934c-218c-4eec-b7e6-ab17e484a220.jsonl) |
+| Add a photo of a dark laptop to the hero section. | `dark`, `Unspecified`, `unspecified`, `requested layout` | Правок нет. Все четыре поля открыты, v1. | [`08df79b0-dc45-48fb-a558-8c12862b2a00`](evidence/worker-016/08df79b0-dc45-48fb-a558-8c12862b2a00.jsonl) |
+| Our mockups are approved. Please turn them into a working website. | `unspecified`, `Implementation only`, `unspecified` | Scope of work → Implementation only. v1 → v2. | [`de89df37-8fe4-4dcf-8f45-a71e326493c9`](evidence/worker-016/de89df37-8fe4-4dcf-8f45-a71e326493c9.jsonl) |
+
+Первый прогон собственной перефразировки выявил пропущенное основание для вёрстки. [Ответ до исправления](evidence/worker-016/before-fix.json). В A2 «Keep only the smartphone version» сначала оставил прежний Desktop layout. При повторе исходного вызова Ollama отнесла сохраняемый телефон к `excluded layout`. После уточнения вопроса к модели тот же ввод дал `requested layout` и затем Mobile layout у обеих ролей. [Сбой и повтор исходного запроса](evidence/worker-016/keep-before.json) · [Проверка после изменения](evidence/worker-016/A2.json). На фразе о фотографии модель может назвать тёмную тему и запросить макет ноутбука. В итоговой карточке проверка текста исключила обе правки.
+
+### Проверка интерфейса
+
+Кадры редактора сняты на одном этапе двух свежих заказов. У студии бриф v1, предложена светлая тема, исходный вопрос частично изменён и дополнен ссылкой. В 015 рядом с редактором остаётся отправка исходной формулировки. В 016 у менеджера одна кнопка отправки итогового вопроса. [До, 015](evidence/worker-016/before-edit.png) · [После, 016](evidence/worker-016/after-edit.png) · [Идентификаторы и текст](evidence/worker-016/comparison.json)
+
+В принятом заказе обе стороны видны одновременно при 1536 × 960 и масштабе 100%. На 390 × 844 в том же заказе проверены переключение Studio → Client, цена, срок, ширина документа и положение **Accept proposal** в видимой области. [Две роли после принятия](evidence/worker-016/presentation-accepted.png) · [390 px до принятия](evidence/worker-016/mobile-review.png) · [390 px после принятия](evidence/worker-016/mobile-accepted.png)
+
+### Автоматическая приёмка
+
+TypeScript и production-сборка прошли. Доменные тесты — 11/11. Все 14 сценариев Google Chrome прошли. Перехватчик сохранил фактические ответы локальной Ollama. В S4 он отдельно вернул HTTP 503 для проверки ошибки. Только явно запущенный **Practice example** прошёл с fixture. [Отчёт проверок](evidence/worker-016/checks.json)
+
+| Сценарий | Ввод и проверенный итог | run_id |
+| --- | --- | --- |
+| S1 | Два основных сообщения из принятого заказа выше, исходный вопрос одной кнопкой. Принято €275, предложение v1 по брифу v3. | [`5ae74e7f-e965-43bb-95ab-6edfcad24df2`](evidence/worker-016/5ae74e7f-e965-43bb-95ab-6edfcad24df2.jsonl) |
+| S2 | “Some visitors will open the page on a phone, others on a computer. Prepare both versions.” → два формата в v2. “Drop the desktop version. Keep a single layout for smartphones.” → только Mobile layout. Без подтверждения v1. | [`b04757b9-f819-46ca-bdd0-92924b526dbd`](evidence/worker-016/b04757b9-f819-46ca-bdd0-92924b526dbd.jsonl), [`b53f5060-8cac-4f5a-85ff-4516d829023d`](evidence/worker-016/b53f5060-8cac-4f5a-85ff-4516d829023d.jsonl) |
+| S3 | “We are planning a page for our spring workshop.” Передано только No animation. В ответе студии и запросах к модели отсутствуют закрытые данные и тексты отзывов. Предложение €190. [Исходящие запросы](evidence/worker-016/privacy-requests.json) | [`37adc3ee-9ae7-4879-b102-10e27d6a33da`](evidence/worker-016/37adc3ee-9ae7-4879-b102-10e27d6a33da.jsonl) |
+| S4 | “Make a desktop layout only.” → HTTP 503, Model unavailable. Отдельная репетиция помечена Practice example. Retry analysis исходной реплики → Live model, Desktop layout. Бриф v1. | [`7557589b-4492-4f58-b9e6-e875f9010965`](evidence/worker-016/7557589b-4492-4f58-b9e6-e875f9010965.jsonl) |
+| S5 | “Use a light theme for this course.” Устаревшие правка брифа и предложение получили конфликт. При повторном принятии v2 (€225) одна запись. Новый заказ открылся пустым, v0. | [`0f4ef552-3e67-4e41-b291-3c69559c47bd`](evidence/worker-016/0f4ef552-3e67-4e41-b291-3c69559c47bd.jsonl), [`22f82377-e40b-45cb-a2c9-d37c4cfca433`](evidence/worker-016/22f82377-e40b-45cb-a2c9-d37c4cfca433.jsonl) |
+| S6 | “Design only. Please provide layouts for mobile and desktop.” Оконный и презентационный режимы синхронизированы. Предложение €260 видно у обеих ролей. Проверены разворот, возврат к двум ролям и узкий экран. | [`e01d3093-e9d4-462a-b219-9cfb82be5987`](evidence/worker-016/e01d3093-e9d4-462a-b219-9cfb82be5987.jsonl) |
+| A1 | Первый экран, верх страницы и близкая фраза оставляют форматы открытыми. Запрос смартфона и добавление компьютера обновляют нужные версии. [Результаты](evidence/worker-016/A1.json) | [`fbc499c5-8713-4224-8ae5-e305ef56f66d`](evidence/worker-016/fbc499c5-8713-4224-8ae5-e305ef56f66d.jsonl) · всего 4 |
+| A2 | В принятом заказе о керамике сохранены расписание и форма. В заказе выставки подтверждена замена desktop на mobile и сохранена редакция менеджера. [Тексты](evidence/worker-016/A2.json) | [`39400b8c-bb69-444f-b829-da638a0c7a30`](evidence/worker-016/39400b8c-bb69-444f-b829-da638a0c7a30.jsonl) · всего 2 |
+| A3 | Источники принадлежат другим студиям. Второй стороне передана одна выбранная формулировка. [Проверка экрана и API](evidence/worker-016/A3.json) | [`5f2d2496-7884-47a6-926e-963ad3bf83b8`](evidence/worker-016/5f2d2496-7884-47a6-926e-963ad3bf83b8.jsonl) |
+| A1-photo | Фото, целевой экран, добавление и замена устройства. [Ответы и состояния](evidence/worker-016/A1-photo.json) | [`20a237cd-7369-490e-9c02-57983d2df35a`](evidence/worker-016/20a237cd-7369-490e-9c02-57983d2df35a.jsonl) · всего 7 |
+| work-scope | Проверены 13 вводов, включая повторные просьбы только о вёрстке, дизайн, оба этапа и неопределённое поручение. [Дословные ответы](evidence/worker-016/work-scope.json) | [`372b7b45-c7c6-46a3-9a18-7a00180a696e`](evidence/worker-016/372b7b45-c7c6-46a3-9a18-7a00180a696e.jsonl) · всего 13 |
+| theme | Проверены парные заказы с пожеланием и без него, выбор и замена фона страницы, привычка и цвет объекта. [Карточки и бриф](evidence/worker-016/theme.json) | [`75b11dbc-7741-4f22-a4b9-cf0c1705444c`](evidence/worker-016/75b11dbc-7741-4f22-a4b9-cf0c1705444c.jsonl) · всего 7 |
+| editable-questions | Стартовый вопрос, непустой черновик, живое уточнение, быстрая отправка, две роли рядом, самостоятельное сообщение после очистки. [Вопросы](evidence/worker-016/questions.json) · [Очистка](evidence/worker-016/cleared-question.json) | [`23c88017-64c1-45cf-b124-3ab1fc476afe`](evidence/worker-016/23c88017-64c1-45cf-b124-3ab1fc476afe.jsonl) · всего 5 |
+| english | Полный английский показ с редактированием €250 → €275, приёмкой и тремя самостоятельными проверками. [Карточки и ответы](evidence/worker-016/english.json) | [`c271219d-392d-4567-be98-01ddff47501d`](evidence/worker-016/c271219d-392d-4567-be98-01ddff47501d.jsonl) · всего 4 |
+
+В каждой строке ссылка UUID открывает JSONL. Эквивалентная команда — `npm run --silent trace -- <run_id>`. Все идентификаторы дополнительных заказов по группам есть в [runs.json](evidence/worker-016/runs.json).
+
+### Поставка и ограничения
+
+[016-deal-english-ui.patch](patches/016-deal-english-ui.patch) — накопительный двоичный Git-дифф от двух исходных файлов коммита `5394783`. Каталоги патчей, локальная SQLite, зависимости и сборка исключены. На втором чистом дереве проверены `git apply --index --check --whitespace=error`, применение, набор путей, содержимое каждого файла, биты исполнения и равенство Git-деревьев. Из восстановленной копии повторены сборка, 11 доменных тестов и чтение каждого переданного JSONL.
+
+Модель иногда неверно трактует цвет и предмет фотографии. В проверенных примерах сервер сохранил открытые поля. На «Use a dark theme for the entire page with the concert photos.» Ollama ответила `dark`, но проверка отбросила тему из-за слова «photos». Обе роли остались на v1. Отдельная реплика «Use a dark theme for the entire page.» дала **Dark** в v2 после подтверждения. [Проверка ограничения](evidence/worker-016/gallery.json). Переключение ролей предназначено для локального показа. Несохранённая редакция вопроса живёт в открытой вкладке, при перезагрузке она теряется. Данные прежних заказов отображаются на языке автора.
+
+---
+
 # Deal · Передача 012 архитектору
 
 Студия может отправить стартовый вопрос или уточнение из живой карточки сразу либо нажать «Дополнить», изменить текст в обычном поле обсуждения и отправить свою редакцию. Существующий черновик сохраняется перед вопросом с переносом строки. Повторное нажатие, в том числе после правки внутри вопроса, сохраняет одну копию. Клиент получает только отправленное студией сообщение. [Решение 011](project.md#обратная-связь-по-ручному-прогону-009--2-декабря) · [Накопительный патч 012](patches/012-deal-editable-suggestions.patch).

@@ -2,7 +2,7 @@ export const devices = {
   phone:
     /(?<![\p{L}\p{N}])(?:смартфон|телефон|мобильн|мобайл|айфон|андроид|iphone|android|smartphone|mobile|phone)[\p{L}\p{N}]*/iu,
   desktop:
-    /(?<![\p{L}\p{N}])(?:компьютер|ноутбук|десктоп|монитор|макбук|desktop|laptop|notebook|macbook)[\p{L}\p{N}]*|(?<![\p{L}\p{N}])(?:пк|pc)(?![\p{L}\p{N}])/iu,
+    /(?<![\p{L}\p{N}])(?:компьютер|ноутбук|десктоп|монитор|макбук|desktop|laptop|computer|notebook|macbook)[\p{L}\p{N}]*|(?<![\p{L}\p{N}])(?:пк|pc)(?![\p{L}\p{N}])/iu,
 };
 export type Device = keyof typeof devices;
 export const roles = [
@@ -32,11 +32,16 @@ const contentPhrase = new RegExp(
 
 export function formatSource(text: string) {
   const content: string[] = [];
-  const layoutText = text.replace(contentPhrase, (phrase) => {
+  const englishContent =
+    /\b(?:photo(?:graph)?|image|drawing|picture|illustration)\s+of\s+(?:(?:an?|the|dark|light|old|new|open|vintage|black|white)\s+)*(?:laptops?|phones?|smartphones?|desktops?|computers?)\b|\b(?:phone|mobile) number\b/giu;
+  const mask = (phrase: string) => {
     content.push(phrase);
     // Keep source offsets so a cropped quote cannot shed its governing noun.
     return "«…»".padEnd(phrase.length);
-  });
+  };
+  const layoutText = text
+    .replace(contentPhrase, mask)
+    .replace(englishContent, mask);
   return { layoutText, content };
 }
 
@@ -57,8 +62,8 @@ export function hasLayoutBasis(text: string, d: Device) {
   const other = devices[d === "phone" ? "desktop" : "phone"].source;
   const list = `(?:(?:${other})\\s*(?:и|или|,|and|or)\\s+)?${target}`;
   const layout = String.raw`(?:макет|верс|формат|вариант|интерфейс|экран|аудитори|пользовател|layout|mockup|version)[\p{L}]*`;
-  const destination = String.raw`(?<!\p{L})(?:для|под|на|с|через|for|on)\s+(?:(?:экран|диспле)[\p{L}]*\s+)?`;
-  const link = String.raw`\s*[:—–-]?\s*(?:только\s+)?`;
+  const destination = String.raw`(?<!\p{L})(?:для|под|на|с|через|for|on)\s+(?:(?:both|the|a|(?:экран|диспле)[\p{L}]*)\s+)?`;
+  const link = String.raw`\s*[:—–-]?\s*(?:(?:только|for|both)\s+)*`;
   const relation = new RegExp(
     [
       `${destination}(?:${modifier})*${list}`,
@@ -92,8 +97,8 @@ export function groundedFormat(
   const source = formatSource(text).layoutText;
   const evidence = source.slice(start, start + quote.length);
   const has = (v: string | undefined, d: Device) =>
-    v === "Телефон и компьютер" ||
-    v === (d === "phone" ? "Телефон" : "Компьютер");
+    v === "Mobile and desktop layouts" ||
+    v === (d === "phone" ? "Mobile layout" : "Desktop layout");
   let requested = false,
     excluded = false;
   for (const d of ["phone", "desktop"] as const) {

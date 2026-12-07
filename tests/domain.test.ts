@@ -18,14 +18,14 @@ test("Диапазон в центах и отсутствие аналогов"
     examples = v.studio!.examples;
   assert.deepEqual(
     estimate(
-      { work: "Только дизайн", formats: "Телефон и компьютер" },
+      { work: "Design only", formats: "Mobile and desktop layouts" },
       examples,
       5000,
     ).range,
     [20000, 30000],
   );
   assert.equal(
-    estimate({ work: "Только вёрстка" }, examples, 5000).range,
+    estimate({ work: "Implementation only" }, examples, 5000).range,
     null,
   );
 });
@@ -40,11 +40,11 @@ test("Снимок разрешений и контекст модели", () =>
   for (const payload of [studio, ctx]) {
     const raw = JSON.stringify(payload);
     for (const m of client.client!.memories) assert.ok(!raw.includes(m.quote));
-    assert.ok(!raw.includes("Без анимации"));
+    assert.ok(!raw.includes("No animation"));
   }
   assert.deepEqual(
     ctx.preferences.map((p) => ({ ...p })),
-    [{ id: "light", label: "Обычно выбираю светлый фон" }],
+    [{ id: "light", label: "I usually prefer a light background" }],
   );
   assert.equal(client.studio, undefined);
   const valid = {
@@ -56,7 +56,7 @@ test("Снимок разрешений и контекст модели", () =>
   for (const c of [
     { field: "cents", value: "200", quote: "сайт" },
     { field: "formats", value: "4K", quote: "сайт" },
-    { field: "formats", value: "Телефон", quote: "смартфон" },
+    { field: "formats", value: "Mobile layout", quote: "смартфон" },
   ])
     assert.throws(() => validate({ ...valid, changes: [c] }, ctx));
   assert.throws(() =>
@@ -127,13 +127,13 @@ test("После изменения брифа согласование сохр
     patch,
     run,
     id,
-    JSON.stringify([{ field: "theme", value: "Тёмная", quote: "тёмная тема" }]),
+    JSON.stringify([{ field: "theme", value: "Dark", quote: "тёмная тема" }]),
   );
   atomic(() => command(room(run), "client", "apply", { id: patch }));
   atomic(() => command(room(run), "client", "accept", { version: 1 }));
   for (const role of ["studio", "client"] as const) {
     const v = roleView(run, role);
-    assert.deepEqual(v.brief, { theme: "Тёмная" });
+    assert.deepEqual(v.brief, { theme: "Dark" });
     assert.deepEqual(v.acceptedBrief, {});
     assert.equal(v.offer!.briefVersion, 1);
     assert.equal(v.version, 2);
@@ -156,23 +156,29 @@ test("Проверка формата требует выбранного цел
       { phone: "unspecified", desktop: "requested layout" },
     );
   }
-  assert.throws(() => check("В шапке страницы нужно расписание.", "Компьютер"));
   assert.throws(() =>
-    check("Нужна версия для ноутбука.", "Телефон и компьютер"),
+    check("В шапке страницы нужно расписание.", "Desktop layout"),
+  );
+  assert.throws(() =>
+    check("Нужна версия для ноутбука.", "Mobile and desktop layouts"),
   );
   assert.doesNotThrow(() =>
-    check("Добавьте вариант для ноутбука.", "Телефон и компьютер", "Телефон"),
+    check(
+      "Добавьте вариант для ноутбука.",
+      "Mobile and desktop layouts",
+      "Mobile layout",
+    ),
   );
   assert.throws(() =>
-    check("На обложке будет нарисован ноутбук.", "Компьютер"),
+    check("На обложке будет нарисован ноутбук.", "Desktop layout"),
   );
   assert.throws(() =>
-    check("На макете для телефона нарисуйте ноутбук.", "Компьютер"),
+    check("На макете для телефона нарисуйте ноутбук.", "Desktop layout"),
   );
   assert.throws(() =>
     check(
       "На обложке будет нарисован ноутбук.",
-      "Компьютер",
+      "Desktop layout",
       undefined,
       "ноутбук",
     ),
@@ -180,21 +186,25 @@ test("Проверка формата требует выбранного цел
   assert.throws(() =>
     check(
       "На макете для ноутбука покажите фото старого ноутбука.",
-      "Компьютер",
+      "Desktop layout",
       undefined,
       "старого ноутбука",
     ),
   );
   assert.doesNotThrow(() =>
-    check("Добавьте фото телефона и компьютерную версию.", "Компьютер"),
+    check("Добавьте фото телефона и компьютерную версию.", "Desktop layout"),
   );
   const catalog = "Разместите снимок нового телефона и ноутбука.";
-  for (const before of [undefined, "Телефон", "Телефон и компьютер"]) {
-    assert.throws(() => check(catalog, "Компьютер", before));
-    assert.throws(() => check(catalog, "Компьютер", before, "ноутбука"));
+  for (const before of [
+    undefined,
+    "Mobile layout",
+    "Mobile and desktop layouts",
+  ]) {
+    assert.throws(() => check(catalog, "Desktop layout", before));
+    assert.throws(() => check(catalog, "Desktop layout", before, "ноутбука"));
   }
   assert.doesNotThrow(() =>
-    check("На макете для ноутбука покажите фото ноутбука.", "Компьютер"),
+    check("На макете для ноутбука покажите фото ноутбука.", "Desktop layout"),
   );
 });
 test("Изображённое или исключённое устройство не может стать форматом через наследование", async () => {
@@ -202,20 +212,20 @@ test("Изображённое или исключённое устройств�
   const text =
     "В каталоге представлены телефоны. Подготовьте версию для ноутбука.";
   const roles = { phone: "page content", desktop: "requested layout" } as const;
-  assert.ok(groundedFormat("Компьютер", text, text, undefined, roles));
+  assert.ok(groundedFormat("Desktop layout", text, text, undefined, roles));
   assert.equal(
-    groundedFormat("Телефон и компьютер", text, text, undefined, roles),
+    groundedFormat("Mobile and desktop layouts", text, text, undefined, roles),
     false,
   );
   assert.equal(
-    groundedFormat("Компьютер", text, text, "Телефон и компьютер", {
+    groundedFormat("Desktop layout", text, text, "Mobile and desktop layouts", {
       phone: "page content",
       desktop: "unspecified",
     }),
     false,
   );
   assert.equal(
-    groundedFormat("Телефон и компьютер", text, text, "Телефон", {
+    groundedFormat("Mobile and desktop layouts", text, text, "Mobile layout", {
       phone: "excluded layout",
       desktop: "requested layout",
     }),
@@ -234,12 +244,12 @@ test("Черновик использует подтверждённую зам�
     base: 1,
     mode: "live",
     status: "applied",
-    changes: [{ field: "formats", value: "Компьютер", quote: request }],
+    changes: [{ field: "formats", value: "Desktop layout", quote: request }],
     question: "",
     error: "",
     model: "unit",
   });
-  v.brief = { formats: "Компьютер" };
+  v.brief = { formats: "Desktop layout" };
   assert.ok(defaultTerms(v).scope.includes(request));
   v.analyses.push({
     ...v.analyses[0],
@@ -247,13 +257,13 @@ test("Черновик использует подтверждённую зам�
     messageId: "update",
     base: 2,
     changes: [
-      { field: "formats", value: "Телефон", quote: "Только смартфон." },
+      { field: "formats", value: "Mobile layout", quote: "Только смартфон." },
     ],
   });
-  v.brief = { formats: "Телефон" };
+  v.brief = { formats: "Mobile layout" };
   const draft = defaultTerms(v);
-  assert.match(draft.scope, /телефон/i);
-  assert.doesNotMatch(draft.scope, /компьютер|анимаци/i);
+  assert.match(draft.scope, /mobile/i);
+  assert.doesNotMatch(draft.scope, /desktop|animation/i);
   v.studio!.draft = { ...draft, scope: "Редакция менеджера" };
   assert.equal(defaultTerms(v).scope, "Редакция менеджера");
 });
@@ -262,14 +272,14 @@ test("Поручение студии сохраняет заказанные э
   const { workContext, supportsWork } = await import("../server/work");
   const input = "Вёрстку сделает наша команда. Спроектируйте внешний вид.";
   assert.equal(workContext(input).request, "Спроектируйте внешний вид.");
-  assert.equal(supportsWork("Только дизайн", workContext(input).request), true);
+  assert.equal(supportsWork("Design only", workContext(input).request), true);
   assert.equal(
-    supportsWork("Дизайн и вёрстка", workContext(input).request),
+    supportsWork("Design and implementation", workContext(input).request),
     false,
   );
   assert.equal(workContext("Дизайн готов.").request, "");
   assert.equal(
-    supportsWork("Только дизайн", "На обложке будет нарисован ноутбук."),
+    supportsWork("Design only", "На обложке будет нарисован ноутбук."),
     false,
   );
   const material = workContext(
@@ -279,13 +289,13 @@ test("Поручение студии сохраняет заказанные э
   assert.equal(material.request, "Превратите их в работающую страницу.");
   const commission = "Сверстайте страницу по макетам нашей команды.";
   assert.equal(workContext(commission).request, commission);
-  assert.equal(supportsWork("Только вёрстка", commission), true);
+  assert.equal(supportsWork("Implementation only", commission), true);
+  assert.equal(supportsWork("Design only", "Нужен макет для ноутбука."), false);
   assert.equal(
-    supportsWork("Только дизайн", "Нужен макет для ноутбука."),
-    false,
-  );
-  assert.equal(
-    supportsWork("Дизайн и вёрстка", "Нарисуйте макеты. Затем соберите сайт."),
+    supportsWork(
+      "Design and implementation",
+      "Нарисуйте макеты. Затем соберите сайт.",
+    ),
     true,
   );
 });
@@ -297,7 +307,7 @@ test("Тема требует текущего выбора для страни�
     previous_question: null,
     brief: {},
     preferences: [
-      { id: "light" as const, label: "Обычно выбираю светлый фон" },
+      { id: "light" as const, label: "I usually prefer a light background" },
     ],
   };
   const proposal = (themeText: string, value: string) => {
@@ -310,7 +320,7 @@ test("Тема требует текущего выбора для страни�
           { field: "theme", value, quote: text },
           {
             field: "work",
-            value: "Только вёрстка",
+            value: "Implementation only",
             quote: "Сверстайте страницу.",
           },
         ],
@@ -318,8 +328,12 @@ test("Тема требует текущего выбора для страни�
       { ...ctx, message: { id: "m", text } },
     ).changes;
   };
-  assert.deepEqual(proposal("", "Светлая"), [
-    { field: "work", value: "Только вёрстка", quote: "Сверстайте страницу." },
+  assert.deepEqual(proposal("", "Light"), [
+    {
+      field: "work",
+      value: "Implementation only",
+      quote: "Сверстайте страницу.",
+    },
   ]);
   for (const text of [
     "",
@@ -327,39 +341,65 @@ test("Тема требует текущего выбора для страни�
     "Обычно выбираю тёмную тему, но пока не решил.",
   ]) {
     assert.deepEqual(
-      proposal(text, "Тёмная").map((c) => c.field),
+      proposal(text, "Dark").map((c) => c.field),
       ["work"],
     );
   }
   assert.equal(
     proposal(
       "Обычно выбираю светлый фон, но сайту нужна тёмная тема.",
-      "Тёмная",
+      "Dark",
     )[0].field,
     "theme",
   );
   assert.deepEqual(
-    proposal("В архиве лежит макет со светлым фоном.", "Светлая").map(
+    proposal("В архиве лежит макет со светлым фоном.", "Light").map(
       (c) => c.field,
     ),
     ["work"],
   );
   assert.deepEqual(
-    proposal("Для сайта нужна не светлая тема.", "Светлая").map((c) => c.field),
+    proposal("Для сайта нужна не светлая тема.", "Light").map((c) => c.field),
     ["work"],
   );
   assert.equal(
-    proposal("Сделайте тёмную тему и добавьте фотографию.", "Тёмная")[0].field,
+    proposal("Сделайте тёмную тему и добавьте фотографию.", "Dark")[0].field,
     "theme",
   );
   assert.equal(
-    proposal("Поменяйте фон всей страницы на тёмный", "Тёмная")[0].field,
+    proposal("Поменяйте фон всей страницы на тёмный", "Dark")[0].field,
     "theme",
   );
   assert.deepEqual(
-    proposal("Нужна только светлая тема.", "Тёмная").map((c) => c.field),
+    proposal("Нужна только светлая тема.", "Dark").map((c) => c.field),
     ["work"],
   );
+});
+
+test("Theme evidence distinguishes page styling from the contents of a photograph", async () => {
+  const { themeBasis } = await import("../server/theme");
+  for (const [text, colour] of [
+    ["Use a dark theme for the entire page with the concert photos.", "Dark"],
+    [
+      "Use a light palette for the website featuring rehearsal pictures.",
+      "Light",
+    ],
+    ["Сделайте тёмную тему для всей страницы с фотографиями концерта.", "Dark"],
+  ])
+    assert.equal(themeBasis(text, colour), text);
+
+  for (const text of [
+    "Add a photo of a dark laptop to the hero section.",
+    "Use a dark background for the concert photo on the entire page.",
+    "Give the header of the page with concert photos a dark background.",
+    "Use a dark theme for a poster on the entire page with concert photos.",
+    "Give the photo a dark background for the entire page with the timetable.",
+    "Use the page with a photograph of a dark theme as the reference.",
+    "Use a light theme for the page with a dark concert photo.",
+    "I usually use a dark theme for the page with concert photos.",
+    "Should we use a dark theme for the page with concert photos?",
+  ])
+    assert.equal(themeBasis(text, "Dark"), undefined, text);
 });
 
 test("Отправленный вопрос привязан к источнику и выдерживает повтор из другой вкладки", () => {
@@ -419,4 +459,78 @@ test("Отправленный вопрос привязан к источник
     "INSERT INTO analyses(id,run,messageId,base,mode,status,model,question) VALUES(?,?,?,1,'live','suggested','unit',?)",
   ).run(crypto.randomUUID(), run, incoming, "Какой экран нужен?");
   assert.deepEqual(roleView(run, "studio").studio!.questions, []);
+});
+
+test("Legacy orders preserve authored text and can apply a pending pre-English change", () => {
+  const run = createRoom();
+  const request = "Для курса нужен дизайн. Без  изменений в этой цитате.";
+  const messageId = atomic(() => share(room(run), "client", request, []));
+  const fields = JSON.stringify({
+    work: "Только дизайн",
+    formats: "Телефон и компьютер",
+  });
+  db.prepare("UPDATE briefs SET fields=? WHERE run=? AND version=1").run(
+    fields,
+    run,
+  );
+  const oldExamples = [4, 6].map((hours) => ({
+    title: "Старый проект " + hours,
+    note: "Текст исполнителя",
+    hours,
+    work: "Только дизайн",
+    formats: "Телефон и компьютер",
+  }));
+  db.prepare("UPDATE studio_memory SET payload=? WHERE run=?").run(
+    JSON.stringify(oldExamples),
+    run,
+  );
+  const id = crypto.randomUUID();
+  db.prepare(
+    "INSERT INTO analyses(id,run,messageId,base,mode,status,model,changes) VALUES(?,?,?,1,'live','suggested','legacy',?)",
+  ).run(
+    id,
+    run,
+    messageId,
+    JSON.stringify([
+      { field: "theme", value: "Светлая", quote: "Без  изменений" },
+    ]),
+  );
+  const cmd = (role: "studio" | "client", action: string, input: unknown) =>
+    atomic(() => command(room(run), role, action, input));
+  const studio = roleView(run, "studio").studio!;
+  assert.deepEqual(studio.range, [20000, 30000]);
+  assert.equal(studio.matches[0].title, oldExamples[0].title);
+  const scope = "Согласовано — два макета.\nФормулировка  клиента.";
+  cmd("studio", "send", {
+    scope,
+    due: "2026-12-11",
+    cents: 27500,
+    briefVersion: 1,
+    draftRevision: 0,
+    offerVersion: 0,
+  });
+  cmd("client", "apply", { id });
+  cmd("client", "accept", { version: 1 });
+  for (const role of ["studio", "client"] as const) {
+    const view = roleView(run, role);
+    assert.deepEqual(view.acceptedBrief, {
+      work: "Design only",
+      formats: "Mobile and desktop layouts",
+    });
+    assert.deepEqual(view.brief, { ...view.acceptedBrief, theme: "Light" });
+    assert.deepEqual(view.analyses[0].changes, [
+      { field: "theme", value: "Light", quote: "Без  изменений" },
+    ]);
+    assert.equal(view.messages[0].body, request);
+    assert.equal(view.offer!.scope, scope);
+    assert.equal(view.version, 2);
+    assert.equal(view.offer!.briefVersion, 1);
+  }
+  assert.equal(
+    one<{ fields: string }>(
+      "SELECT fields FROM briefs WHERE run=? AND version=1",
+      run,
+    )!.fields,
+    fields,
+  );
 });

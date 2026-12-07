@@ -1,0 +1,1039 @@
+[
+  {
+    "run_id": "35b265f4-a3a3-4d09-a69c-fc1a00261d6e",
+    "input": "We’re planning a page for a school play. Start with design only. Include the performance schedule",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "f33f870c-6322-4f73-81f0-957620504ae0",
+    "request_id": "7303b2da-b68a-4b82-9dfa-672e03937a78",
+    "themeReply": "{ \"answer\": \"unspecified\", \"message_id\": \"f33f870c-6322-4f73-81f0-957620504ae0\" }",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"f33f870c-6322-4f73-81f0-957620504ae0\" }",
+        "loadMs": 5169.535125
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"Design only\",\n  \"message_id\": \"f33f870c-6322-4f73-81f0-957620504ae0\"\n}",
+        "loadMs": 1.988542
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"f33f870c-6322-4f73-81f0-957620504ae0\" }",
+        "loadMs": 1.246292
+      }
+    ],
+    "elapsedMs": 21036,
+    "fields": [
+      {
+        "field": "work",
+        "value": "Design only",
+        "quote": "We’re planning a page for a school play. Start with design only. Include the performance schedule"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nDesign only\nWe’re planning a page for a school play. Start with design only. Include the performance schedule\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Design only",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Design only",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "35b265f4-a3a3-4d09-a69c-fc1a00261d6e",
+    "input": "Our artist has prepared the designs. Build the page with the performance schedule from those files",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "8bfaae76-18bf-4d56-aa09-115df8029ed0",
+    "request_id": "1aafa768-d8c2-4016-ad41-6e9c20b3826a",
+    "themeReply": "{ \"answer\": \"unspecified\", \"message_id\": \"8bfaae76-18bf-4d56-aa09-115df8029ed0\" }",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"8bfaae76-18bf-4d56-aa09-115df8029ed0\" }",
+        "loadMs": 0.847125
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Implementation only\", \"message_id\": \"8bfaae76-18bf-4d56-aa09-115df8029ed0\" }",
+        "loadMs": 0.83825
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"8bfaae76-18bf-4d56-aa09-115df8029ed0\" }",
+        "loadMs": 1.251916
+      }
+    ],
+    "elapsedMs": 13961,
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "Build the page with the performance schedule from those files"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nBuild the page with the performance schedule from those files\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Design only",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Design only",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Implementation only",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Implementation only",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "7837b309-3e43-4b49-9b2c-63de36ae040a",
+    "input": "We’re planning a page for a school play. Start with design only. Include the performance schedule",
+    "shared": false,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "a77838ef-4abc-4e6a-84a2-e8436d7b067f",
+    "request_id": "8a2b753f-2358-4483-b31b-b338e6c16103",
+    "themeReply": "{ \"answer\": \"unspecified\", \"message_id\": \"a77838ef-4abc-4e6a-84a2-e8436d7b067f\" }",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"a77838ef-4abc-4e6a-84a2-e8436d7b067f\" }",
+        "loadMs": 0.883666
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"Design only\",\n  \"message_id\": \"a77838ef-4abc-4e6a-84a2-e8436d7b067f\"\n}",
+        "loadMs": 2.132167
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"a77838ef-4abc-4e6a-84a2-e8436d7b067f\" }",
+        "loadMs": 0.991834
+      }
+    ],
+    "elapsedMs": 11428,
+    "fields": [
+      {
+        "field": "work",
+        "value": "Design only",
+        "quote": "We’re planning a page for a school play. Start with design only. Include the performance schedule"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nDesign only\nWe’re planning a page for a school play. Start with design only. Include the performance schedule\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": []
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": []
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Design only",
+        "preferences": []
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Design only",
+        "preferences": []
+      }
+    }
+  },
+  {
+    "run_id": "7837b309-3e43-4b49-9b2c-63de36ae040a",
+    "input": "Our artist has prepared the designs. Build the page with the performance schedule from those files",
+    "shared": false,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "964fc713-7f2d-4052-b268-321f1d495acf",
+    "request_id": "cad268b4-f76f-4a79-878f-eca3210aec22",
+    "themeReply": "{ \"answer\": \"unspecified\", \"message_id\": \"964fc713-7f2d-4052-b268-321f1d495acf\" }",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"964fc713-7f2d-4052-b268-321f1d495acf\" }",
+        "loadMs": 0.939
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Implementation only\", \"message_id\": \"964fc713-7f2d-4052-b268-321f1d495acf\" }",
+        "loadMs": 0.637459
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"964fc713-7f2d-4052-b268-321f1d495acf\" }",
+        "loadMs": 0.715667
+      }
+    ],
+    "elapsedMs": 14430,
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "Build the page with the performance schedule from those files"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nBuild the page with the performance schedule from those files\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Design only",
+        "preferences": []
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Design only",
+        "preferences": []
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Implementation only",
+        "preferences": []
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Open",
+        "displayedWork": "Implementation only",
+        "preferences": []
+      }
+    }
+  },
+  {
+    "run_id": "236f5c84-7362-4ea0-acfe-12d2d926c2f2",
+    "input": "Use a dark theme for the entire page with the concert photos.",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "12dc0d33-2edd-47ac-9fba-512795bc2434",
+    "request_id": "30697c57-32be-4e79-981c-2963eac3842d",
+    "themeReply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"12dc0d33-2edd-47ac-9fba-512795bc2434\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"12dc0d33-2edd-47ac-9fba-512795bc2434\"\n}",
+        "loadMs": 0.842208
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"12dc0d33-2edd-47ac-9fba-512795bc2434\" }",
+        "loadMs": 0.601917
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"12dc0d33-2edd-47ac-9fba-512795bc2434\" }",
+        "loadMs": 0.577583
+      }
+    ],
+    "elapsedMs": 13432,
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Dark",
+        "quote": "Use a dark theme for the entire page with the concert photos."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nTheme\nDark\nUse a dark theme for the entire page with the concert photos.\n\nShared preference: “I usually prefer a light background”.\n\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark"
+        },
+        "displayed": "Dark",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark"
+        },
+        "displayed": "Dark",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "f64a3de2-0eda-49e6-8a90-078f610261c7",
+    "input": "Add a photo of a dark laptop to the hero section.",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "172aaa33-48f5-4c1b-be5c-b3930010a02c",
+    "request_id": "bd6e0a0a-e1e0-4de7-bce2-fa2bed1414f0",
+    "themeReply": "{ \"answer\": \"dark\", \"message_id\": \"172aaa33-48f5-4c1b-be5c-b3930010a02c\" }",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"dark\", \"message_id\": \"172aaa33-48f5-4c1b-be5c-b3930010a02c\" }",
+        "loadMs": 0.935292
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"172aaa33-48f5-4c1b-be5c-b3930010a02c\" }",
+        "loadMs": 1.073667
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"172aaa33-48f5-4c1b-be5c-b3930010a02c\" }",
+        "loadMs": 1.255667
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"172aaa33-48f5-4c1b-be5c-b3930010a02c\"}",
+        "loadMs": 1.017041
+      }
+    ],
+    "elapsedMs": 18988,
+    "fields": [],
+    "question": "",
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "5fb38615-9150-43e5-b622-2109114c2780",
+    "input": "Use a light palette for the website featuring rehearsal pictures.",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "5e790bcc-23b8-4106-9f4e-0921b385594b",
+    "request_id": "4837eb83-90cf-41d1-8d00-578792abdfdd",
+    "themeReply": "{\n  \"answer\": \"light\",\n  \"message_id\": \"5e790bcc-23b8-4106-9f4e-0921b385594b\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"light\",\n  \"message_id\": \"5e790bcc-23b8-4106-9f4e-0921b385594b\"\n}",
+        "loadMs": 1.283167
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"5e790bcc-23b8-4106-9f4e-0921b385594b\" }",
+        "loadMs": 1.048959
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"5e790bcc-23b8-4106-9f4e-0921b385594b\" }",
+        "loadMs": 1.1115
+      }
+    ],
+    "elapsedMs": 14452,
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Light",
+        "quote": "Use a light palette for the website featuring rehearsal pictures."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nTheme\nLight\nUse a light palette for the website featuring rehearsal pictures.\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Light"
+        },
+        "displayed": "Light",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Light"
+        },
+        "displayed": "Light",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "b4641968-0e95-4927-b847-d0616ba78578",
+    "input": "This time I want a dark theme for the page",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "6a370af4-c384-4a9f-b260-814b6e50e265",
+    "request_id": "eb99608d-13da-4fcf-85cd-20ec05cbbebc",
+    "themeReply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"6a370af4-c384-4a9f-b260-814b6e50e265\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"6a370af4-c384-4a9f-b260-814b6e50e265\"\n}",
+        "loadMs": 1.001625
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"6a370af4-c384-4a9f-b260-814b6e50e265\" }",
+        "loadMs": 0.640958
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"6a370af4-c384-4a9f-b260-814b6e50e265\"}",
+        "loadMs": 0.726291
+      }
+    ],
+    "elapsedMs": 13438,
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Dark",
+        "quote": "This time I want a dark theme for the page"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nTheme\nDark\nThis time I want a dark theme for the page\n\nShared preference: “I usually prefer a light background”.\n\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark"
+        },
+        "displayed": "Dark",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark"
+        },
+        "displayed": "Dark",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "74cbecc4-1673-4022-bca4-5e950566ec3e",
+    "input": "Use a light background for this page",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "4d90e0f5-ee27-46b5-a689-2b4ad2d4cd18",
+    "request_id": "c4b14359-6f81-4a6f-960a-143905eff767",
+    "themeReply": "{\n  \"answer\": \"light\",\n  \"message_id\": \"4d90e0f5-ee27-46b5-a689-2b4ad2d4cd18\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"light\",\n  \"message_id\": \"4d90e0f5-ee27-46b5-a689-2b4ad2d4cd18\"\n}",
+        "loadMs": 1.51275
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"Unspecified\", \"message_id\": \"4d90e0f5-ee27-46b5-a689-2b4ad2d4cd18\"}",
+        "loadMs": 1.347084
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"4d90e0f5-ee27-46b5-a689-2b4ad2d4cd18\"}",
+        "loadMs": 1.283708
+      }
+    ],
+    "elapsedMs": 14432,
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Light",
+        "quote": "Use a light background for this page"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nTheme\nLight\nUse a light background for this page\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Light"
+        },
+        "displayed": "Light",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Light"
+        },
+        "displayed": "Light",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "74cbecc4-1673-4022-bca4-5e950566ec3e",
+    "input": "Change the background of the entire page to dark",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "5e5a303a-a1ed-4200-a77c-5f4095474157",
+    "request_id": "e30a7582-5b0d-4166-b409-65d90132a801",
+    "themeReply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"5e5a303a-a1ed-4200-a77c-5f4095474157\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"5e5a303a-a1ed-4200-a77c-5f4095474157\"\n}",
+        "loadMs": 1.832958
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"5e5a303a-a1ed-4200-a77c-5f4095474157\" }",
+        "loadMs": 1.078791
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"5e5a303a-a1ed-4200-a77c-5f4095474157\" }",
+        "loadMs": 1.068958
+      }
+    ],
+    "elapsedMs": 14442,
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Dark",
+        "quote": "Change the background of the entire page to dark"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nTheme\nDark\nChange the background of the entire page to dark\n\nShared preference: “I usually prefer a light background”.\n\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Light"
+        },
+        "displayed": "Light",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Light"
+        },
+        "displayed": "Light",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark"
+        },
+        "displayed": "Dark",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark"
+        },
+        "displayed": "Dark",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "18901699-ca5b-4ef1-903e-f7686aa09990",
+    "input": "Place a dark photo of the stage in the header",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "4d183a7b-980c-4020-b315-e7503564f853",
+    "request_id": "fb2af040-ff93-4d0a-ab4e-2640cd0ab3d1",
+    "themeReply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"4d183a7b-980c-4020-b315-e7503564f853\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"4d183a7b-980c-4020-b315-e7503564f853\"\n}",
+        "loadMs": 1.72475
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"4d183a7b-980c-4020-b315-e7503564f853\" }",
+        "loadMs": 0.995666
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"4d183a7b-980c-4020-b315-e7503564f853\" }",
+        "loadMs": 1.324875
+      }
+    ],
+    "elapsedMs": 14456,
+    "fields": [],
+    "question": "",
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "5c887380-4980-4139-930f-5d7dbc7f3b17",
+    "input": "I usually choose a light background, but we haven’t decided for this project",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "68b50c14-dc3a-48bc-a0c5-c1d9169b91ce",
+    "request_id": "9313fc03-5b50-407e-8624-ad0b8dd97b5d",
+    "themeReply": "{ \"answer\": \"undecided\", \"message_id\": \"68b50c14-dc3a-48bc-a0c5-c1d9169b91ce\" }",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"undecided\", \"message_id\": \"68b50c14-dc3a-48bc-a0c5-c1d9169b91ce\" }",
+        "loadMs": 9.581166
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"68b50c14-dc3a-48bc-a0c5-c1d9169b91ce\" }",
+        "loadMs": 0.846542
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"68b50c14-dc3a-48bc-a0c5-c1d9169b91ce\" }",
+        "loadMs": 0.923792
+      }
+    ],
+    "elapsedMs": 13447,
+    "fields": [],
+    "question": "",
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  },
+  {
+    "run_id": "6992b599-2bee-484c-8c86-d28a0ff29e92",
+    "input": "Please give the entire website a dark palette",
+    "shared": true,
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "message_id": "2049aef4-297a-4fa0-bee9-ed2bd5316c65",
+    "request_id": "46b8e93c-f0dc-4fc6-867c-0605069d90d2",
+    "themeReply": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"2049aef4-297a-4fa0-bee9-ed2bd5316c65\"\n}",
+    "providerCalls": [
+      {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"2049aef4-297a-4fa0-bee9-ed2bd5316c65\"\n}",
+        "loadMs": 2.228708
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"2049aef4-297a-4fa0-bee9-ed2bd5316c65\" }",
+        "loadMs": 1.082333
+      },
+      {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"2049aef4-297a-4fa0-bee9-ed2bd5316c65\" }",
+        "loadMs": 0.570375
+      }
+    ],
+    "elapsedMs": 14467,
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Dark",
+        "quote": "Please give the entire website a dark palette"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nTheme\nDark\nPlease give the entire website a dark palette\n\nShared preference: “I usually prefer a light background”.\n\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark"
+        },
+        "displayed": "Dark",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark"
+        },
+        "displayed": "Dark",
+        "displayedWork": "Open",
+        "preferences": [
+          "I usually prefer a light background"
+        ]
+      }
+    }
+  }
+]

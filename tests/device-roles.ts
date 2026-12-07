@@ -107,7 +107,7 @@ export async function deviceRolesScenario() {
       }
       if (expected) {
         assert.ok(input.includes(analysis.changes[0].quote));
-        await button(card, "Внести в бриф").click();
+        await button(card, "Apply to brief").click();
         entry.confirmed = true;
         await c
           .getByTestId("brief")
@@ -118,9 +118,10 @@ export async function deviceRolesScenario() {
           .getByText("v" + (version + 1), { exact: true })
           .waitFor();
       } else {
-        assert.equal(await button(card, "Внести в бриф").count(), 0);
+        assert.equal(await button(card, "Apply to brief").count(), 0);
         assert.ok(
-          !analysis.question || /экран|формат/i.test(analysis.question),
+          !analysis.question ||
+            /screen|layout|desktop|mobile/i.test(analysis.question),
         );
       }
       await Promise.all([c.reload(), s.reload()]);
@@ -139,21 +140,23 @@ export async function deviceRolesScenario() {
       );
     }
     const photo =
-      "Нужна страница фотовыставки. На первом экране разместите фотографию старого телефона и часы работы галереи.";
-    const mixed = "На макете для ноутбука покажите фотографию телефона";
+      "We need a photography exhibition page. Put a photo of an old phone and the gallery hours above the fold.";
+    const mixed = "Show a photo of a phone in the laptop layout";
     for (const [input, expected] of [
       [photo],
       [
-        "Нужна страница ремонтной мастерской. В каталоге покажите фото ноутбука и укажите стоимость замены батареи.",
+        "We need a page for a repair shop. Show a photo of a laptop and the battery replacement price in the catalogue.",
       ],
-      [mixed, "Компьютер"],
-      [mixed + ".", "Компьютер"],
-      ["В каталоге покажите фото ноутбука и укажите стоимость замены батареи"],
+      [mixed, "Desktop layout"],
+      [mixed + ".", "Desktop layout"],
       [
-        "В версии для смартфона разместите снимок раскрытого ноутбука.",
-        "Телефон",
+        "Show a photo of a laptop and the battery replacement price in the catalogue",
       ],
-      ["На обложке будет нарисован ноутбук."],
+      [
+        "In the smartphone version, show a photo of an open laptop.",
+        "Mobile layout",
+      ],
+      ["A laptop will be depicted on the cover."],
     ]) {
       const c = await begin(),
         s = await open(url(runOf(c), "studio"));
@@ -162,20 +165,20 @@ export async function deviceRolesScenario() {
         await exercise(
           c,
           s,
-          "Добавьте ещё макет для смартфона.",
+          "Also add a layout for smartphones.",
           false,
           2,
-          "Компьютер",
-          "Телефон и компьютер",
+          "Desktop layout",
+          "Mobile and desktop layouts",
         );
         await exercise(
           c,
           s,
-          "Версию для смартфона отменяем. Оставьте только макет для ноутбука.",
+          "Drop the smartphone version. Keep only the laptop layout.",
           false,
           3,
-          "Телефон и компьютер",
-          "Компьютер",
+          "Mobile and desktop layouts",
+          "Desktop layout",
         );
       }
     }

@@ -12,7 +12,7 @@ export async function api<T>(url: string, body?: unknown): Promise<T> {
   );
   const data = await response.json();
   if (!response.ok)
-    throw new Error(data.error || "Не удалось выполнить действие");
+    throw new Error(data.error || "Could not complete the action");
   return data as T;
 }
 export const endpoint = (run: string, role: Role) =>

@@ -1,0 +1,10 @@
+{
+  "before": {
+    "commit": "194ddc7",
+    "run_id": "023a88f4-396f-459d-bc91-0f6bb6acedab",
+    "source": "Нужна ли вёрстка? Для каких экранов подготовить макеты?",
+    "edited": "Поручите ли нам вёрстку? Для каких экранов подготовить макеты?\nПришлите, пожалуйста, ссылку на ваш текущий сайт"
+  },
+  "after": "23c88017-64c1-45cf-b124-3ab1fc476afe",
+  "stage": "Studio editing its initial question before sending; shared brief v1, pending light theme."
+}

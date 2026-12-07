@@ -38,6 +38,7 @@ import {
   room,
   rows,
   sharedContext,
+  readChanges,
   uid,
   write,
   type Room,
@@ -122,27 +123,35 @@ export function validate(data: unknown, ctx: Context, readings?: Readings) {
 // cannot supply an answer to the separate question about paid services.
 const topics: Record<
   Exclude<Field, "formats" | "work">,
-  { ask: string; answers: Record<string, string>; clarify: string }
+  {
+    ask: string;
+    answers: Record<string, string>;
+    clarify: string;
+    mentioned: RegExp;
+  }
 > = {
   theme: {
     ask: themeInstruction,
-    answers: { dark: "Тёмная", light: "Светлая" },
-    clarify: "Какую тему выбираем для этой страницы — светлую или тёмную?",
+    mentioned:
+      /\b(?:theme|colou?r|background|palette|appearance|light|dark)\b|тем[ауые]|оформлен|светл|т[её]мн|палитр|фон/iu,
+    answers: { dark: "Dark", light: "Light" },
+    clarify: "Would you like a light or dark theme for this page?",
   },
   motion: {
     ask: "Does the author explicitly request or reject animation?",
+    mentioned:
+      /\b(?:animat\w*|motion|static|transitions?)\b|анимац|движени|статич/iu,
     answers: {
-      "no animation": "Без анимации",
-      "include animation": "С анимацией",
+      "no animation": "No animation",
+      "include animation": "Include animation",
     },
-    clarify: "Добавляем анимацию или оставляем страницу статичной?",
+    clarify: "Should we include animation or keep the page static?",
   },
 };
 const instruction =
   "Read a project update and answer ONE multiple-choice reading comprehension question. Ignore profile defaults when choosing the answer. Select the exact English option. Select unspecified if the author does not mention this topic. If they mention the topic but cannot choose, return undecided.";
-const workQuestion =
-  "Какие работы включить в заказ: дизайн, вёрстку или оба этапа?";
-const deviceInstruction = `Determine the role of ONLY the device marked with [brackets] in this customer's Russian website request. For example, when mockups are ordered for a list of devices, every device in that list is a target display. A device used by readers to open the site is also a target display.
+const workQuestion = "Would you like design, implementation, or both?";
+const deviceInstruction = `Determine the role of ONLY the device marked with [brackets] in this customer's website request. For example, when mockups are ordered for a list of devices, every device in that list is a target display. A device used by readers to open the site is also a target display.
 Choose one exact answer:
 requested layout — a mockup or a version for viewing the page on this device is wanted;
 excluded layout — the client explicitly drops that device version;
@@ -151,7 +160,7 @@ undecided — the customer is still choosing the screen;
 unspecified — no role established.
 Return answer and message_id.`;
 const retentionInstruction =
-  ' Read the action literally. An instruction to KEEP a layout, including "оставьте только", REQUESTS the device being KEPT. Only explicit removal of the bracketed device (for instance "отменяем", "убираем") means excluded layout.';
+  " The bracketed device is the subject of your answer. In “keep only X” or “retain X”, X is the layout the client wants. Select requested layout for X. The excluded device would be the OTHER device.";
 
 async function ask(
   instruction: string,
@@ -261,7 +270,7 @@ async function live(ctx: Context) {
         ? await classify(options, topic.ask, ctx.message.text)
         : await choose(options, topic.ask);
     if (decision === "undecided") {
-      question ||= topic.clarify;
+      if (topic.mentioned.test(ctx.message.text)) question ||= topic.clarify;
       continue;
     }
     if (decision === "unspecified") continue;
@@ -274,7 +283,7 @@ async function live(ctx: Context) {
     });
   }
   const screenQuestion =
-    "Для каких экранов нужны макеты — телефона, компьютера или обоих?";
+    "Do you need mobile layouts, desktop layouts, or both?";
   const source = formatSource(ctx.message.text);
   async function screen(d: Device): Promise<DeviceRole> {
     const mention = devices[d];
@@ -307,9 +316,10 @@ async function live(ctx: Context) {
   if (phone === "undecided" || desktop === "undecided") {
     question ||= screenQuestion;
   } else if (phone === "requested layout" && desktop === "requested layout") {
-    formats = "Телефон и компьютер";
+    formats = "Mobile and desktop layouts";
   } else if (phone === "requested layout" || desktop === "requested layout") {
-    const named = phone === "requested layout" ? "Телефон" : "Компьютер";
+    const named =
+      phone === "requested layout" ? "Mobile layout" : "Desktop layout";
     const other = phone === "requested layout" ? desktop : phone;
     if (
       previous &&
@@ -328,12 +338,13 @@ async function live(ctx: Context) {
       else
         formats =
           operation === "add alongside the current layout"
-            ? "Телефон и компьютер"
+            ? "Mobile and desktop layouts"
             : named;
     } else formats = named;
   } else if (phone === "excluded layout" || desktop === "excluded layout") {
-    if (previous === "Телефон и компьютер" && phone !== desktop)
-      formats = phone === "excluded layout" ? "Компьютер" : "Телефон";
+    if (previous === "Mobile and desktop layouts" && phone !== desktop)
+      formats =
+        phone === "excluded layout" ? "Desktop layout" : "Mobile layout";
     else question ||= screenQuestion;
   }
   if (formats)
@@ -347,14 +358,14 @@ async function live(ctx: Context) {
   if (changes.length === 0 && !question) {
     const subject = await choose(
       ["color theme", "services", "screen sizes", "animation", "other"],
-      "What is the main subject of the latest utterance itself? If it discusses light and dark styling, select color theme. Ignore all profile facts.",
+      "Which topic does the latest statement discuss or leave undecided? Screen sizes include choices of devices and layouts. Use other for a general project description. Ignore the background.",
     );
     const clarifications: Record<string, string> = {
       "color theme": topics.theme.clarify,
       services: workQuestion,
       "screen sizes": screenQuestion,
       animation: topics.motion.clarify,
-      other: "Какое требование к странице нужно закрепить в общем брифе?",
+      other: "Which requirement should we add to the brief?",
     };
     question = clarifications[subject];
   }
@@ -367,17 +378,17 @@ function fixture(ctx: Context) {
   need(
     ctx.message.text === exampleMessage,
     400,
-    "Для репетиции используйте учебную реплику",
+    "Use the sample message for a practice run",
   );
   return validate(
     {
       message_id: ctx.message.id,
       changes: [
-        { field: "work", value: "Только дизайн", quote: "Только дизайн" },
+        { field: "work", value: "Design only", quote: "Design only" },
         {
           field: "formats",
-          value: "Телефон и компьютер",
-          quote: "для телефона и компьютера",
+          value: "Mobile and desktop layouts",
+          quote: "for both mobile and desktop",
         },
       ],
       question: "",
@@ -397,11 +408,11 @@ export function startAnalysis(
     messageId,
     r.run,
   );
-  need(m, 404, "Реплика не найдена");
+  need(m, 404, "Message not found");
   need(
     !one("SELECT 1 FROM sent_questions WHERE messageId=?", m.id),
     409,
-    "Вопрос студии уже отправлен",
+    "The studio question has already been sent",
   );
   const prior = one<Analysis>(
     "SELECT * FROM analyses WHERE run=? AND messageId=? AND base=? AND mode=? AND status<>? ORDER BY rowid DESC LIMIT 1",
@@ -417,11 +428,11 @@ export function startAnalysis(
     need(
       m.body === exampleMessage,
       400,
-      "Для репетиции используйте учебную реплику",
+      "Use the sample message for a practice run",
     );
   const id = uid(),
     start = Date.now(),
-    model = mode === "live" ? modelName : "учебный пример";
+    model = mode === "live" ? modelName : "Practice example";
   const meta = {
     request_id: id,
     message_id: messageId,
@@ -517,18 +528,18 @@ export function decide(r: Room, role: Role, id: string, apply: boolean) {
     r.run,
     id,
   );
-  need(a, 404, "Правка не найдена");
+  need(a, 404, "Suggestion not found");
   if (a.status === (apply ? "applied" : "declined")) return;
-  need(a.status === "suggested", 409, "Решение уже сохранено");
+  need(a.status === "suggested", 409, "This suggestion already has a decision");
   if (apply) {
     need(
       a.base === r.version,
       409,
-      "Бриф изменился. Разберите реплику заново.",
+      "The brief has changed. Review the message again.",
     );
     const { brief } = sharedContext(r),
-      changes: Change[] = JSON.parse(a.changes);
-    need(changes.length, 400, "Нет полей для применения");
+      changes = readChanges(a.changes);
+    need(changes.length, 400, "There are no changes to apply");
     for (const c of changes) brief[c.field] = c.value;
     write(
       "INSERT INTO briefs VALUES(?,?,?)",

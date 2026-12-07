@@ -1,0 +1,677 @@
+[
+  {
+    "run_id": "372b7b45-c7c6-46a3-9a18-7a00180a696e",
+    "input": "Our designs are ready in Figma. We only need implementation",
+    "expected": "Implementation only",
+    "message_id": "4f0025c7-c663-4d7d-b77f-e5da2cc67527",
+    "request_id": "7ccf0984-95aa-446b-aaac-823386cf8fc7",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Client message: Our designs are ready in Figma. We only need implementation\nClassify the studio assignment: We only need implementation",
+    "workOptions": [
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Implementation only\", \"message_id\": \"4f0025c7-c663-4d7d-b77f-e5da2cc67527\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "We only need implementation"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nWe only need implementation\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      }
+    }
+  },
+  {
+    "run_id": "d65f5af3-9782-43af-bcb6-bf5a91d43133",
+    "input": "We only need implementation from the studio",
+    "expected": "Implementation only",
+    "message_id": "2c404235-2e21-4319-8f33-b2704b3073ac",
+    "request_id": "35e37f09-2cb7-4718-b2da-ac02e00838f5",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "We only need implementation from the studio",
+    "workOptions": [
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Implementation only\",\"message_id\": \"2c404235-2e21-4319-8f33-b2704b3073ac\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "We only need implementation from the studio"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nWe only need implementation from the studio\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      }
+    }
+  },
+  {
+    "run_id": "ea1abd2a-ef3c-4c8b-94a9-edb96f67f3e1",
+    "input": "The designs are approved. Build the page from them in HTML and CSS",
+    "expected": "Implementation only",
+    "message_id": "3fb9e890-d763-4f94-bf20-9c79e6bc8feb",
+    "request_id": "b2caee03-9fcf-4418-a1a9-53b70dd453d8",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Client message: The designs are approved. Build the page from them in HTML and CSS\nClassify the studio assignment: Build the page from them in HTML and CSS",
+    "workOptions": [
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Implementation only\",\"message_id\": \"3fb9e890-d763-4f94-bf20-9c79e6bc8feb\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "Build the page from them in HTML and CSS"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nBuild the page from them in HTML and CSS\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      }
+    }
+  },
+  {
+    "run_id": "3412a807-a319-4dba-9040-8ee575b28405",
+    "input": "Our team will code the page. We only need design from you",
+    "expected": "Design only",
+    "message_id": "386382ae-4191-4367-ab0f-e31d7912b1b7",
+    "request_id": "bcbaca9a-17f2-4810-806f-86a4673b5d24",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "We only need design from you",
+    "workOptions": [
+      "Design only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Design only\",\"message_id\": \"386382ae-4191-4367-ab0f-e31d7912b1b7\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Design only",
+        "quote": "We only need design from you"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nDesign only\nWe only need design from you\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Design only"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Design only"
+      }
+    }
+  },
+  {
+    "run_id": "2c849810-d086-4521-952e-95bf4204fa00",
+    "input": "Please design the layouts and build the page from them",
+    "expected": "Design and implementation",
+    "message_id": "8bca89d2-3688-41ba-a0c5-981b2e5a5327",
+    "request_id": "ee8da0b2-418c-4df0-af2d-79bb8c1870c3",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Please design the layouts and build the page from them",
+    "workOptions": [
+      "Design only",
+      "Design and implementation",
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Design and implementation\", \"message_id\": \"8bca89d2-3688-41ba-a0c5-981b2e5a5327\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Design and implementation",
+        "quote": "Please design the layouts and build the page from them"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nDesign and implementation\nPlease design the layouts and build the page from them\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Design and implementation"
+        },
+        "displayed": "Design and implementation"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Design and implementation"
+        },
+        "displayed": "Design and implementation"
+      }
+    }
+  },
+  {
+    "run_id": "637041de-36f6-4ba9-a612-62b8c6f8186b",
+    "input": "The designs are ready in Figma. We will decide tomorrow what to commission",
+    "expected": null,
+    "message_id": "50149def-b42b-4d14-b5f8-cb2bf9074302",
+    "request_id": "99c1c1bf-4b76-4de2-a45f-933cff9d2e4e",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Client message: The designs are ready in Figma. We will decide tomorrow what to commission\nClassify the studio assignment: We will decide tomorrow what to commission",
+    "workOptions": [
+      "Design only",
+      "Design and implementation",
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Unspecified\", \"message_id\": \"50149def-b42b-4d14-b5f8-cb2bf9074302\" }",
+    "fields": [],
+    "question": "",
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    }
+  },
+  {
+    "run_id": "9ae9ae14-0af3-45bf-839b-4dbed190c63e",
+    "input": "Our designs are ready in Figma. We only need implementation",
+    "expected": "Implementation only",
+    "message_id": "c61b0834-eae5-49d2-bdf1-43531da6a1c3",
+    "request_id": "866911e9-3126-42bb-b4b3-509f5c897806",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Client message: Our designs are ready in Figma. We only need implementation\nClassify the studio assignment: We only need implementation",
+    "workOptions": [
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Implementation only\", \"message_id\": \"c61b0834-eae5-49d2-bdf1-43531da6a1c3\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "We only need implementation"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nWe only need implementation\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      }
+    }
+  },
+  {
+    "run_id": "58285c26-aee2-445a-b465-06eeacbffb9a",
+    "input": "We only need implementation from the studio",
+    "expected": "Implementation only",
+    "message_id": "1c96dcc3-fd8a-4c97-b83b-58498d8387a0",
+    "request_id": "2c578bb9-f6bf-4f59-b7e1-639a55c1b7ee",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "We only need implementation from the studio",
+    "workOptions": [
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Implementation only\",\"message_id\": \"1c96dcc3-fd8a-4c97-b83b-58498d8387a0\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "We only need implementation from the studio"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nWe only need implementation from the studio\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      }
+    }
+  },
+  {
+    "run_id": "a439403a-4919-4545-83dd-52917875d8ff",
+    "input": "Our designs are ready in Figma. We only need implementation.",
+    "expected": "Implementation only",
+    "message_id": "babf2f9b-25fb-474e-936b-c168cf1b0746",
+    "request_id": "10c490ac-1522-41b3-b4ff-374c2c983b35",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Client message: Our designs are ready in Figma. We only need implementation.\nClassify the studio assignment: We only need implementation.",
+    "workOptions": [
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Implementation only\", \"message_id\": \"babf2f9b-25fb-474e-936b-c168cf1b0746\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "We only need implementation."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nWe only need implementation.\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      }
+    }
+  },
+  {
+    "run_id": "cf4e3997-199e-4966-9c30-76a5118ce615",
+    "input": "We only need implementation from the studio.",
+    "expected": "Implementation only",
+    "message_id": "27069cb9-3f8a-483b-8d58-8103587a6ad3",
+    "request_id": "0d6f0b5d-cc50-4f6b-bece-d7d4bc1acf5a",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "We only need implementation from the studio.",
+    "workOptions": [
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Implementation only\",\"message_id\": \"27069cb9-3f8a-483b-8d58-8103587a6ad3\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "We only need implementation from the studio."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nWe only need implementation from the studio.\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      }
+    }
+  },
+  {
+    "run_id": "942da527-1c89-43b9-8324-a8575a49c770",
+    "input": "The sketches are approved. Turn them into a working web page.",
+    "expected": "Implementation only",
+    "message_id": "99687ec3-d0da-40f9-bc79-7b8a1c2b9a88",
+    "request_id": "eef248c9-0216-4083-a506-0b819d506e6d",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Client message: The sketches are approved. Turn them into a working web page.\nClassify the studio assignment: Turn them into a working web page.",
+    "workOptions": [
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Implementation only\",\"message_id\": \"99687ec3-d0da-40f9-bc79-7b8a1c2b9a88\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "Turn them into a working web page."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nTurn them into a working web page.\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        },
+        "displayed": "Implementation only"
+      }
+    }
+  },
+  {
+    "run_id": "24d9c6fa-7f3d-43e0-a1f6-280971d43bbc",
+    "input": "Our team will write the HTML and CSS. Please create the visual concept.",
+    "expected": "Design only",
+    "message_id": "fad9d719-0145-4559-8667-a55cce6c1a25",
+    "request_id": "054a51ef-19b8-4819-96fc-8e61eaa1bc21",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "Please create the visual concept.",
+    "workOptions": [
+      "Design only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Design only\",\"message_id\": \"fad9d719-0145-4559-8667-a55cce6c1a25\" }",
+    "fields": [
+      {
+        "field": "work",
+        "value": "Design only",
+        "quote": "Please create the visual concept."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nDesign only\nPlease create the visual concept.\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Design only"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Design only"
+        },
+        "displayed": "Design only"
+      }
+    }
+  },
+  {
+    "run_id": "211f8bd2-1880-47af-a166-d7eb59754cab",
+    "input": "We are planning a page for a new course.",
+    "expected": null,
+    "message_id": "13fd030f-1e6d-4d90-bd83-cf91e7234055",
+    "request_id": "ebb2021b-512c-4332-9598-3126756f1563",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "workInput": "We are planning a page for a new course.",
+    "workOptions": [
+      "Design only",
+      "Design and implementation",
+      "Implementation only",
+      "Unspecified"
+    ],
+    "workReply": "{ \"answer\": \"Unspecified\", \"message_id\": \"13fd030f-1e6d-4d90-bd83-cf91e7234055\" }",
+    "fields": [],
+    "question": "",
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayed": "Open"
+      }
+    }
+  }
+]

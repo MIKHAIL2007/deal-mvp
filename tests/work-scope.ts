@@ -19,37 +19,40 @@ import {
 
 export async function workScopeScenario() {
   await check("work-scope", async () => {
-    const figma = "Дизайн у нас уже есть в Figma. От вас нужна только вёрстка";
-    const markup = "От студии нужна только вёрстка";
+    const figma = "Our designs are ready in Figma. We only need implementation";
+    const markup = "We only need implementation from the studio";
     const cases = [
-      [figma, "Только вёрстка"],
-      [markup, "Только вёрстка"],
+      [figma, "Implementation only"],
+      [markup, "Implementation only"],
       [
-        "Макеты согласованы. Нужно собрать по ним страницу в HTML и CSS",
-        "Только вёрстка",
+        "The designs are approved. Build the page from them in HTML and CSS",
+        "Implementation only",
       ],
       [
-        "Вёрстку сделает наша команда. У вас заказываем только дизайн",
-        "Только дизайн",
+        "Our team will code the page. We only need design from you",
+        "Design only",
       ],
       [
-        "Нужно и нарисовать макеты, и сверстать по ним страницу",
-        "Дизайн и вёрстка",
-      ],
-      ["Макеты уже лежат в Figma. Что поручим студии, решим завтра", null],
-      [figma, "Только вёрстка"],
-      [markup, "Только вёрстка"],
-      [figma + ".", "Только вёрстка"],
-      [markup + ".", "Только вёрстка"],
-      [
-        "Эскизы утверждены. Превратите их в работающую веб-страницу.",
-        "Только вёрстка",
+        "Please design the layouts and build the page from them",
+        "Design and implementation",
       ],
       [
-        "HTML и CSS напишем сами. От вас ждём визуальную концепцию страницы.",
-        "Только дизайн",
+        "The designs are ready in Figma. We will decide tomorrow what to commission",
+        null,
       ],
-      ["Готовим страницу нового курса.", null],
+      [figma, "Implementation only"],
+      [markup, "Implementation only"],
+      [figma + ".", "Implementation only"],
+      [markup + ".", "Implementation only"],
+      [
+        "The sketches are approved. Turn them into a working web page.",
+        "Implementation only",
+      ],
+      [
+        "Our team will write the HTML and CSS. Please create the visual concept.",
+        "Design only",
+      ],
+      ["We are planning a page for a new course.", null],
     ] as const;
     const records: object[] = [];
     const persist = () =>
@@ -70,7 +73,7 @@ export async function workScopeScenario() {
         (call) =>
           call.messageId === message.id &&
           JSON.parse(call.wire).format.properties.answer.enum.includes(
-            "Не определено",
+            "Unspecified",
           ),
       );
       assert.equal(calls.length, 1);
@@ -106,7 +109,7 @@ export async function workScopeScenario() {
       persist();
       assert.equal(analysis.mode, "live");
       assert.equal(analysis.model, call.reply!.model);
-      const empty = { version: 1, brief: {}, displayed: "Не указано" };
+      const empty = { version: 1, brief: {}, displayed: "Open" };
       assert.deepEqual(before, { client: empty, studio: empty });
       assert.deepEqual(
         analysis.changes.map((p) => [p.field, p.value]),
@@ -114,8 +117,8 @@ export async function workScopeScenario() {
       );
       // The service examples must be understood by Ollama itself. For the
       // project-title control, also exercise the server's evidence check.
-      if (input !== "Готовим страницу нового курса.")
-        assert.equal(answer.answer, expected ?? "Не определено");
+      if (input !== "We are planning a page for a new course.")
+        assert.equal(answer.answer, expected ?? "Unspecified");
       if (records.length === 1 || records.length === 6) {
         await card.scrollIntoViewIfNeeded();
         await c.screenshot({
@@ -125,11 +128,11 @@ export async function workScopeScenario() {
       if (expected) {
         assert.ok(input.includes(analysis.changes[0].quote));
         assert.ok(entry.card.includes(expected));
-        await button(card, "Внести в бриф").click();
+        await button(card, "Apply to brief").click();
         await c.getByTestId("brief").getByText("v2", { exact: true }).waitFor();
         entry.confirmed = true;
       } else {
-        assert.equal(await button(card, "Внести в бриф").count(), 0);
+        assert.equal(await button(card, "Apply to brief").count(), 0);
       }
       await Promise.all([c.reload(), s.reload()]);
       entry.afterReload = await states();

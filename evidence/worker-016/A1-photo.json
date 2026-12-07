@@ -1,0 +1,607 @@
+[
+  {
+    "run_id": "20a237cd-7369-490e-9c02-57983d2df35a",
+    "input": "We need a photography exhibition page. Put a photo of an old phone and the gallery hours above the fold.",
+    "message_id": "cf39e914-ecda-4765-afa4-808cf6997bfd",
+    "request_id": "1eb02e81-6ad6-4e5f-a8aa-915a71f10210",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "question": "We need a photography exhibition page. Put a photo of an old phone and the gallery hours above the fold.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"cf39e914-ecda-4765-afa4-808cf6997bfd\" }"
+      },
+      {
+        "question": "We need a photography exhibition page. Put a photo of an old phone and the gallery hours above the fold.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Design and implementation\", \"message_id\": \"cf39e914-ecda-4765-afa4-808cf6997bfd\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"cf39e914-ecda-4765-afa4-808cf6997bfd\" }"
+      },
+      {
+        "question": "photo of an old [phone]",
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"cf39e914-ecda-4765-afa4-808cf6997bfd\"\n}"
+      }
+    ],
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "fields": [],
+    "question": "Do you need mobile layouts, desktop layouts, or both?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    }
+  },
+  {
+    "run_id": "fde1272b-75fb-4d69-b0fd-79f26f151d7b",
+    "input": "We need a page for a repair shop. Show a photo of a laptop and the battery replacement price in the catalogue.",
+    "message_id": "0d9df51d-f67c-4f3f-831e-c012b65f4c83",
+    "request_id": "9f87e9df-8b7d-4a4e-b1ca-10e4f75da065",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "question": "We need a page for a repair shop. Show a photo of a laptop and the battery replacement price in the catalogue.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"0d9df51d-f67c-4f3f-831e-c012b65f4c83\" }"
+      },
+      {
+        "question": "We need a page for a repair shop. Show a photo of a laptop and the battery replacement price in the catalogue.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"0d9df51d-f67c-4f3f-831e-c012b65f4c83\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"0d9df51d-f67c-4f3f-831e-c012b65f4c83\" }"
+      },
+      {
+        "question": "photo of a [laptop]",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"0d9df51d-f67c-4f3f-831e-c012b65f4c83\"}"
+      }
+    ],
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "fields": [],
+    "question": "Do you need mobile layouts, desktop layouts, or both?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    }
+  },
+  {
+    "run_id": "59de2d7a-9276-4e62-882e-f346744c73f2",
+    "input": "Show a photo of a phone in the laptop layout",
+    "message_id": "2ded5e87-bb75-492e-b4d5-6bb4df9114df",
+    "request_id": "83ef8601-0843-4323-abde-7a3b97a0a1b1",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "question": "Show a photo of a phone in the laptop layout",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"2ded5e87-bb75-492e-b4d5-6bb4df9114df\" }"
+      },
+      {
+        "question": "Show a photo of a phone in the laptop layout",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"2ded5e87-bb75-492e-b4d5-6bb4df9114df\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"2ded5e87-bb75-492e-b4d5-6bb4df9114df\"}"
+      },
+      {
+        "question": "photo of a [phone]",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"2ded5e87-bb75-492e-b4d5-6bb4df9114df\"}"
+      },
+      {
+        "question": "Show a «…» in the [laptop] layout",
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"2ded5e87-bb75-492e-b4d5-6bb4df9114df\"\n}"
+      }
+    ],
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nDesktop layout\nShow a photo of a phone in the laptop layout\nApply to brief\nDismiss",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Desktop layout",
+        "quote": "Show a photo of a phone in the laptop layout"
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "formats": "Desktop layout"
+        },
+        "displayedFormats": "Desktop layout"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "formats": "Desktop layout"
+        },
+        "displayedFormats": "Desktop layout"
+      }
+    }
+  },
+  {
+    "run_id": "59de2d7a-9276-4e62-882e-f346744c73f2",
+    "input": "Also add a layout for smartphones.",
+    "message_id": "057b62ee-781c-4623-b72c-42d973fdd4ab",
+    "request_id": "bd189c12-61b7-4dd8-8e85-f490cfe792cc",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "question": "Also add a layout for smartphones.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"undecided\", \"message_id\": \"057b62ee-781c-4623-b72c-42d973fdd4ab\" }"
+      },
+      {
+        "question": "Also add a layout for smartphones.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Design and implementation\", \"message_id\": \"057b62ee-781c-4623-b72c-42d973fdd4ab\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"057b62ee-781c-4623-b72c-42d973fdd4ab\" }"
+      },
+      {
+        "question": "Also add a layout for [smartphones].",
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"057b62ee-781c-4623-b72c-42d973fdd4ab\"\n}"
+      },
+      {
+        "question": "How should this NEW request change the confirmed layouts? Expressing addition keeps the current layout. An exclusive choice replaces it.",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"add alongside the current layout\",\"message_id\":\"057b62ee-781c-4623-b72c-42d973fdd4ab\"}"
+      }
+    ],
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nMobile and desktop layouts\nAlso add a layout for smartphones.\nApply to brief\nDismiss",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Mobile and desktop layouts",
+        "quote": "Also add a layout for smartphones."
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "formats": "Desktop layout"
+        },
+        "displayedFormats": "Desktop layout"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "formats": "Desktop layout"
+        },
+        "displayedFormats": "Desktop layout"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayedFormats": "Mobile and desktop layouts"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayedFormats": "Mobile and desktop layouts"
+      }
+    }
+  },
+  {
+    "run_id": "59de2d7a-9276-4e62-882e-f346744c73f2",
+    "input": "Drop the smartphone version. Keep only the laptop layout.",
+    "message_id": "0689ba08-9b9d-4f66-8d3d-bf97b5bc94b0",
+    "request_id": "0ad50f7c-24c0-4476-90ab-76c821cfdfe0",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "question": "Drop the smartphone version. Keep only the laptop layout.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"0689ba08-9b9d-4f66-8d3d-bf97b5bc94b0\" }"
+      },
+      {
+        "question": "Drop the smartphone version. Keep only the laptop layout.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"0689ba08-9b9d-4f66-8d3d-bf97b5bc94b0\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"0689ba08-9b9d-4f66-8d3d-bf97b5bc94b0\" }"
+      },
+      {
+        "question": "Drop the [smartphone] version.",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"excluded layout\", \"message_id\": \"0689ba08-9b9d-4f66-8d3d-bf97b5bc94b0\"}"
+      },
+      {
+        "question": "Keep only the [laptop] layout.",
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"0689ba08-9b9d-4f66-8d3d-bf97b5bc94b0\"\n}"
+      }
+    ],
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nDesktop layout\nDrop the smartphone version. Keep only the laptop layout.\nApply to brief\nDismiss",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Desktop layout",
+        "quote": "Drop the smartphone version. Keep only the laptop layout."
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayedFormats": "Mobile and desktop layouts"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayedFormats": "Mobile and desktop layouts"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 4,
+        "brief": {
+          "formats": "Desktop layout"
+        },
+        "displayedFormats": "Desktop layout"
+      },
+      "studio": {
+        "version": 4,
+        "brief": {
+          "formats": "Desktop layout"
+        },
+        "displayedFormats": "Desktop layout"
+      }
+    }
+  },
+  {
+    "run_id": "380200cf-9ecf-4140-9f3a-5d46e8a48958",
+    "input": "Show a photo of a phone in the laptop layout.",
+    "message_id": "6f37272c-f8f0-4c01-8b34-1fa684df107a",
+    "request_id": "1d2169ba-bd8b-408a-8ec7-54f026fa1648",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "question": "Show a photo of a phone in the laptop layout.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"6f37272c-f8f0-4c01-8b34-1fa684df107a\" }"
+      },
+      {
+        "question": "Show a photo of a phone in the laptop layout.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"6f37272c-f8f0-4c01-8b34-1fa684df107a\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"6f37272c-f8f0-4c01-8b34-1fa684df107a\" }"
+      },
+      {
+        "question": "photo of a [phone]",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"6f37272c-f8f0-4c01-8b34-1fa684df107a\"}"
+      },
+      {
+        "question": "Show a «…» in the [laptop] layout.",
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"6f37272c-f8f0-4c01-8b34-1fa684df107a\"\n}"
+      }
+    ],
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nDesktop layout\nShow a photo of a phone in the laptop layout.\nApply to brief\nDismiss",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Desktop layout",
+        "quote": "Show a photo of a phone in the laptop layout."
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "formats": "Desktop layout"
+        },
+        "displayedFormats": "Desktop layout"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "formats": "Desktop layout"
+        },
+        "displayedFormats": "Desktop layout"
+      }
+    }
+  },
+  {
+    "run_id": "297f6d1c-aa4c-4062-919b-4c917bcfc3fc",
+    "input": "Show a photo of a laptop and the battery replacement price in the catalogue",
+    "message_id": "99de2398-e13b-4d75-a6a0-54c4d3f3ffc1",
+    "request_id": "f42a464b-07bb-4b70-8f91-2bad626c02f2",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "question": "Show a photo of a laptop and the battery replacement price in the catalogue",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"99de2398-e13b-4d75-a6a0-54c4d3f3ffc1\" }"
+      },
+      {
+        "question": "Show a photo of a laptop and the battery replacement price in the catalogue",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"99de2398-e13b-4d75-a6a0-54c4d3f3ffc1\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"99de2398-e13b-4d75-a6a0-54c4d3f3ffc1\" }"
+      },
+      {
+        "question": "photo of a [laptop]",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"99de2398-e13b-4d75-a6a0-54c4d3f3ffc1\"}"
+      }
+    ],
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "fields": [],
+    "question": "Do you need mobile layouts, desktop layouts, or both?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    }
+  },
+  {
+    "run_id": "3131b1e8-5974-45c6-9784-fff3ba87dcd3",
+    "input": "In the smartphone version, show a photo of an open laptop.",
+    "message_id": "391e4cef-b10e-48d5-8821-975bcbbca4d5",
+    "request_id": "5aff651b-8833-48e0-a3ad-6ece1e45a735",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "question": "In the smartphone version, show a photo of an open laptop.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"391e4cef-b10e-48d5-8821-975bcbbca4d5\" }"
+      },
+      {
+        "question": "In the smartphone version, show a photo of an open laptop.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"391e4cef-b10e-48d5-8821-975bcbbca4d5\" }"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"391e4cef-b10e-48d5-8821-975bcbbca4d5\"}"
+      },
+      {
+        "question": "In the [smartphone] version, show a «…» .",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"391e4cef-b10e-48d5-8821-975bcbbca4d5\"}"
+      },
+      {
+        "question": "photo of an open [laptop]",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"391e4cef-b10e-48d5-8821-975bcbbca4d5\"}"
+      }
+    ],
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nMobile layout\nIn the smartphone version, show a photo of an open laptop.\nApply to brief\nDismiss",
+    "fields": [
+      {
+        "field": "formats",
+        "value": "Mobile layout",
+        "quote": "In the smartphone version, show a photo of an open laptop."
+      }
+    ],
+    "question": "",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    },
+    "confirmed": true,
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "formats": "Mobile layout"
+        },
+        "displayedFormats": "Mobile layout"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "formats": "Mobile layout"
+        },
+        "displayedFormats": "Mobile layout"
+      }
+    }
+  },
+  {
+    "run_id": "3210cfe9-dfd9-455c-8721-aa4f8c01b989",
+    "input": "A laptop will be depicted on the cover.",
+    "message_id": "d9aa01dd-a76d-4b2e-a17e-87f97d5f50ee",
+    "request_id": "04fdbfe3-4772-4275-9980-b96f1b67bf39",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "question": "A laptop will be depicted on the cover.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"d9aa01dd-a76d-4b2e-a17e-87f97d5f50ee\" }"
+      },
+      {
+        "question": "A laptop will be depicted on the cover.",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"Unspecified\", \"message_id\": \"d9aa01dd-a76d-4b2e-a17e-87f97d5f50ee\"}"
+      },
+      {
+        "question": "Does the author explicitly request or reject animation?",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"d9aa01dd-a76d-4b2e-a17e-87f97d5f50ee\"}"
+      },
+      {
+        "question": "A [laptop] will be depicted on the cover.",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"page content\", \"message_id\": \"d9aa01dd-a76d-4b2e-a17e-87f97d5f50ee\"}"
+      }
+    ],
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "fields": [],
+    "question": "Do you need mobile layouts, desktop layouts, or both?",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    },
+    "confirmed": false,
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "displayedFormats": "Open"
+      }
+    }
+  }
+]
