@@ -1210,3 +1210,17 @@ button.destructive { color:#98382f; border-color:#d6b5b1; }
 .app[data-role="studio"] .order-context { border-inline-start:3px solid #91b5a7; padding-inline-start:10px; }
 .sidebar .new-run, .present-top .new-run { font-size:.8rem; font-weight:400; }
 .pref-edit .preference-line > button { padding:5px 8px; }
+
+.client-entry {
+  display: grid;
+  gap: 20px;
+  max-width: 720px;
+  margin: clamp(24px, 8vh, 80px) auto;
+  padding: 0 20px;
+}
+.client-entry > .card { padding: 24px; }
+.client-entry .brand, .client-entry .new-run { justify-self: start; }
+.client-entry .brand { color: var(--ink); }
+.client-entry .top { padding: 0; }
+.client-choices { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.client-choices button { display: flex; gap: 8px; align-items: center; }

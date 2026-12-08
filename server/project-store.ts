@@ -7,7 +7,7 @@ const profiles = {
     budget: "€200–450",
     history: ["Lectures on Light", "Atlas of Sound"],
   },
-  mira: { budget: "€180–350", history: [] },
+  mira: { history: [] },
   leo: {
     budget: "€300–650",
     history: ["Market interviews", "Spring catalogue"],
@@ -54,9 +54,18 @@ export function privateProfile(run: string) {
     run,
   );
   history.push(...completed.map((r) => r.request));
+  const earlierProject = one(
+    `SELECT 1 FROM projects p JOIN rooms r ON r.run=p.run
+     WHERE p.workspace=? AND p.clientId=? AND p.setting=? AND p.category=?
+       AND r.number < (SELECT number FROM rooms WHERE run=?) LIMIT 1`,
+    ...passportKey(p),
+    run,
+  );
+  const profile = profiles[clientId];
   return {
     project: { clientId, studioId, category, setting, description },
-    budget: profiles[clientId].budget,
+    ...("budget" in profile ? { budget: profile.budget } : {}),
+    returningPassport: Boolean(earlierProject),
     history,
     input,
   };

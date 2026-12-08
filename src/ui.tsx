@@ -64,6 +64,23 @@ export function BriefCard({ v }: { v: View }) {
         <p className={"brief-request " + (!v.request ? "muted" : "")}>
           {v.request || "Shared details will appear here."}
         </p>
+        {v.stage !== "draft" && (
+          <div className="permission-list">
+            <p className="small-title">
+              {v.role === "studio"
+                ? "Shared by " + clients[v.participants?.clientId ?? "anna"]
+                : "Shared with " +
+                  studios[v.participants?.studioId ?? "forma"].name}
+            </p>
+            {!v.shared.length && <p className="help">No preferences shared</p>}
+            {v.shared.map((p) => (
+              <div key={p.id}>
+                <Check size={14} />
+                {p.label}
+              </div>
+            ))}
+          </div>
+        )}
         <div className="field-list">
           {(
             (v.participants?.category === "video"
@@ -84,25 +101,6 @@ export function BriefCard({ v }: { v: View }) {
             );
           })}
         </div>
-        {v.participants && !v.shared.length && (
-          <p className="help">No preference history shared for this service.</p>
-        )}
-        {!!v.shared.length && (
-          <div className="permission-list">
-            <p className="small-title">
-              {v.role === "studio"
-                ? "Shared by " + clients[v.participants?.clientId ?? "anna"]
-                : "Shared with " +
-                  studios[v.participants?.studioId ?? "forma"].name}
-            </p>
-            {v.shared.map((p) => (
-              <div key={p.id}>
-                <Check size={14} />
-                {p.label}
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );

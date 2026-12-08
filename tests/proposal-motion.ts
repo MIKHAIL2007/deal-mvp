@@ -114,7 +114,7 @@ export async function proposalMotionScenario() {
       );
       if (scenario === "hidden")
         await studio
-          .getByText("No preference history shared for this service.", {
+          .getByText("No preferences shared", {
             exact: true,
           })
           .waitFor();

@@ -10,6 +10,7 @@ import { modelName } from "./model-config";
 import {
   atomic,
   createRoom,
+  homeOwner,
   event,
   need,
   one,
@@ -65,6 +66,9 @@ export function newProject(parent: Room, body: unknown) {
       description,
     })
     .parse(body);
+  const owner = project(parent.run)?.clientId ?? homeOwner(parent.run) ??
+    (parent.stage !== "draft" ? "anna" : undefined);
+  need(!owner || owner === config.clientId, 403, "This project belongs to another client");
   need(
     (studios[config.studioId].services as readonly Category[]).includes(
       config.category,

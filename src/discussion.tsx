@@ -32,9 +32,14 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
     [ids, setIds] = useState<string[]>(
       v.participants ? [] : ["light", "still"],
     );
+  const returning = v.client?.returningPassport && v.client.memories.length > 0;
+  const studio = studios[v.participants?.studioId ?? "forma"].name;
   return (
     <section className="card passport-card">
-      <SectionHead title="Start your brief" icon={Send}>
+      <SectionHead
+        title={returning ? "Choose what to share with " + studio : "Start your brief"}
+        icon={Send}
+      >
         <Private />
       </SectionHead>
       <form
@@ -126,13 +131,13 @@ export function Profile({
 }) {
   return (
     <section className="card passport-card">
-      <SectionHead title="Your preferences" icon={History}>
+      <SectionHead title="My preference passport" icon={History}>
         <Private />
       </SectionHead>
       <div className="body">
         {v.client?.project && (
           <>
-            <p>Usual budget: {v.client.budget}</p>
+            {v.client.budget && <p>Usual budget: {v.client.budget}</p>}
             <p>
               Previous projects:{" "}
               {v.client.history?.join(", ") || "No previous projects"}
@@ -223,7 +228,7 @@ function Assistant({
       {a.status === "running" ? (
         <p className="inline">
           <LoaderCircle className="spin" size={16} />
-          Reading your message…
+          Reading {names[author]}’s message…
         </p>
       ) : a.status === "error" ? (
         <>

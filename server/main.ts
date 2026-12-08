@@ -14,8 +14,9 @@ app.use("/api", (_req, res, next) => {
   res.set("Cache-Control", "no-store");
   next();
 });
-app.post("/api/runs", (_req, res) => {
-  res.status(201).json({ run: createRoom() });
+app.post("/api/runs", (req, res) => {
+  const { clientId } = z.strictObject({ clientId: z.enum(["anna", "mira", "leo"]).optional() }).parse(req.body ?? {});
+  res.status(201).json({ run: createRoom(undefined, undefined, clientId) });
 });
 const path = "/api/runs/:run/:role";
 app.get(path, (req, res) =>

@@ -284,6 +284,7 @@ export function OfferCard({
   busy: boolean;
 }) {
   const o = v.offer!;
+  const briefChanged = !v.accepted && o.briefVersion !== v.version;
   return (
     <section
       className={"card offer-card " + (v.accepted ? "accepted" : "")}
@@ -293,9 +294,17 @@ export function OfferCard({
         title={v.accepted ? "Accepted proposal" : "Studio proposal"}
         icon={v.accepted ? FileCheck2 : FileText}
       >
+        {briefChanged && <Tag>Brief changed</Tag>}
         <Tag tone="teal">Version {o.version}</Tag>
       </SectionHead>
       <div className="body">
+        {briefChanged && (
+          <p className="notice">
+            This proposal uses brief v{o.briefVersion}. {v.role === "studio"
+              ? `Review brief v${v.version} and send a revised proposal.`
+              : "The studio needs to send revised terms before you can accept."}
+          </p>
+        )}
         <p className="small-title">Scope of work</p>
         <p className="scope">{o.scope}</p>
         <div className="terms">
@@ -317,13 +326,13 @@ export function OfferCard({
         ) : v.role === "client" ? (
           <button
             className="primary"
-            disabled={busy}
+            disabled={busy || briefChanged}
             onClick={() => act("accept", { version: o.version })}
           >
             <Check size={16} />
             Accept proposal
           </button>
-        ) : (
+        ) : briefChanged ? null : (
           <p className="help">
             Waiting for {clients[v.participants?.clientId ?? "anna"]} to review
           </p>

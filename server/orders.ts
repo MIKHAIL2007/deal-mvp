@@ -51,6 +51,11 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
       return { version };
     }
     need(r.stage === "sent", 409, "The proposal has not been sent");
+    need(
+      current.offer.briefVersion === r.version,
+      409,
+      "Brief changed. The studio must review and resend the proposal.",
+    );
     write("INSERT INTO acceptances VALUES(?,?)", r.run, version);
     write("UPDATE rooms SET stage='accepted' WHERE run=?", r.run);
     event(r, role, "proposal.accepted", {

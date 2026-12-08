@@ -16,7 +16,7 @@ npm run build
 npm start
 ```
 
-Open [the local order room](http://127.0.0.1:4173). Leave Ollama and Deal running. After the first build, `npm start` starts the same version again. Ctrl+C stops the server. Orders stay in `data/deal.sqlite`. A saved order link works on the machine that holds that database. **New order** creates a separate room.
+Open [the local order room](http://127.0.0.1:4173). Leave Ollama and Deal running. After the first build, `npm start` starts the same version again. Ctrl+C stops the server. Orders stay in `data/deal.sqlite`. A saved order link works on the machine that holds that database. **New order** opens client selection for a new independent demo. Direct order links reopen the saved room and role.
 
 To get a development checkout, run these commands.
 
@@ -27,20 +27,20 @@ cd deal-mvp
 
 ## Start with a new client
 
-1. Choose **Set up project** on the Preference Passport card. Mira starts with an empty history. Select the client and **Personal** or **Corporate**, describe the project and choose **Suggest service**. Review the suggested category, choose a studio and open the project passport.
-2. Upload a UTF-8 **.txt** file (up to 8,000 characters), or select a service example and explain what you like or dislike. Choose **Analyse preferences** for a private live reading. You can edit or delete the resulting summaries. Select the ones to share under **Start your brief**, then choose **Share brief**. **Skip and start order** immediately opens the discussion with an empty selection.
+1. Choose **Anna**, **Mira** or **Leo**. In the client’s workspace choose **Set up project**, select **Personal** or **Corporate**, describe the project and choose **Suggest service**. Mira starts with an empty passport. Review the suggested category, choose a studio and open the project passport.
+2. Upload a UTF-8 **.txt** file (up to 8,000 characters), or select a service example and explain what you like or dislike. Choose **Analyse preferences** for a private live reading. You can edit or delete the resulting summaries. Select the summaries for this studio, then choose **Share brief**. **Skip and start order** immediately opens the discussion with an empty selection.
 3. For a video, try “Deliver a thirty-second cut with a gentle editing pace.” In the studio view, review the changed fields and estimate, then choose **Approve change**. With Splice the 30-second cut starts at €180–240. “Please add subtitles to the finished film.” changes the estimate to €240–300 after confirmation. The studio can send a different price from **Proposal**.
-4. Use **Start another project → Set up project** in the room or in **My preferences** to keep the same client's passport. Select another studio, context or service. Each new order starts with an empty permission selection. **New order** starts an independent demo.
+4. Use **Start another project → Set up project** in the room or in **My preference passport** to keep the same client. A project with saved preferences for the same service and context opens directly at **Choose what to share**. All boxes start unchecked. Expand **Add materials** to add more. **New order** starts an independent demo.
 
 ## Walk through Anna’s web order
 
-1. Choose **Presentation view** to see Client and Studio side by side, or open Studio in another tab of the same order. Both URLs must contain the same `run` ID. On a phone, use **Client** and **Studio** to switch roles.
-2. As Anna, leave **I usually prefer a light background** checked, uncheck **No animation** and share the prefilled request “We need a landing page for our new course. For this project, use a dark theme.” **View source** opens the private project and review behind each preference. Choose **Share brief**.
+1. Choose **Anna** and set up a personal website project with Forma. Use “We need a landing page for our new course. For this project, use a dark theme.” as the project description. Choose **Presentation view** to see Client and Studio side by side, or open Studio in another tab of the same order. Both URLs must contain the same `run` ID. On a phone, use **Client** and **Studio** to switch roles.
+2. As Anna, check only **I usually prefer a light background** and share the prefilled request “We need a landing page for our new course. For this project, use a dark theme.” **View source** opens the private project and review behind each preference. Choose **Share brief**.
 3. Wait for **Live model** and inspect the quote. The shared Theme field stays **Open** until Forma chooses **Approve change**. Both roles then see **Dark**, with the shared light preference listed separately.
 4. As Studio, select **Edit question** on the suggested question about the build and screen sizes. Add “Could you also send us a link to your current site?” Choose **Send edited question**. Edits are private until sent. To use the original wording, choose **Send question** before editing. Clearing the editor removes its link to the suggestion and restores ordinary messaging.
 5. As Client, send “Design only. We need layouts for both mobile and desktop.” As Forma, open **View source**, review both changes and choose **Approve change**. The confirmed brief now includes **Design only** and **Mobile and desktop layouts**.
 6. As Studio, open **Proposal**. **Estimate details** shows matching projects at 4 and 6 hours at €50 per hour. The range is €200–300 and the draft starts at €250. Review the scope and include any relevant original requirements. Enter €275 and 11 December 2026. **Save draft** keeps the terms private. **Send proposal** shares a version with Anna.
-7. As Client, review the scope, price and date, then choose **Accept proposal**. Refresh the room. Both roles show the same accepted version. Presentation view supports the entire walkthrough at normal browser zoom.
+7. As Client, review the scope, price and date, then choose **Accept proposal**. Refresh the room. Both roles show the same accepted version. If either party approves a brief change before acceptance, the sent terms remain readable with **Brief changed**. The studio reviews the current brief and sends a revised proposal. It may keep the same price.
 
 ## Checks and traces
 
@@ -56,6 +56,7 @@ npm run test:ui -- editable-questions
 npm run test:ui -- coordinated-layouts
 npm run test:ui -- photo-and-layout
 npm run test:ui -- approvals open-clarification
+npm run test:ui -- presentation-025
 npm run test:ui
 ```
 
@@ -71,12 +72,12 @@ Archived traces under `evidence/` are also readable on a clean installation. [Ha
 
 ## Apply the handoff
 
-The 023 patch is cumulative. In a separate clone, check out the original two-file base, then apply the downloaded patch using its absolute path.
+The 025 patch is cumulative. In a separate clone, check out the original two-file base, then apply the downloaded patch using its absolute path.
 
 ```sh
 git switch --detach 5394783
-git apply --check /path/to/023-deal-approvals-and-ui.patch
-git apply /path/to/023-deal-approvals-and-ui.patch
+git apply --check /path/to/025-deal-client-passport-and-proposal-review.patch
+git apply /path/to/025-deal-client-passport-and-proposal-review.patch
 ```
 
 Then run the installation and build commands above. Keep an existing database if you want to reopen earlier orders. The server recognises older structured field values. Stored messages, quoted text and proposal terms retain their original wording.

@@ -144,9 +144,12 @@ async function isText(loc: Locator, s: string) {
 const catalog: Record<string, string[]> = {};
 let current = "";
 async function begin(present = false) {
-  const c = await open(origin + (present ? "/?mode=present" : "/"));
+  // These scenarios exercise existing order links with the original Anna demo data.
+  const response = await context.request.post(origin + "/api/runs", { data: {} });
+  assert.equal(response.status(), 201);
+  const { run } = await response.json() as { run: string };
+  const c = await open(url(run, "client", present));
   await button(c, "Share brief").waitFor();
-  const run = runOf(c);
   (catalog[current] ??= []).push(run);
   console.log(current, run);
   return c;

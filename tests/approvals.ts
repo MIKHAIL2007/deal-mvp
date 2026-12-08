@@ -290,9 +290,9 @@ export async function approvalsScenario() {
             .waitFor();
           const screen = await page.locator("main").innerText(),
             response = JSON.stringify(v);
+          assert.ok(!("budget" in owner));
           for (const privateText of [
             hidden.label,
-            owner.budget!,
             filename,
             material,
             "1 of 2",

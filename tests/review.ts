@@ -274,7 +274,7 @@ export async function reviewScenarios() {
       assert.ok(!api.includes(secret));
       for (const wire of wires) assert.ok(!wire.includes(secret));
     }
-    await button(c, "My preferences").click();
+    await button(c, "My preference passport").click();
     for (const d of await c.locator(".source summary").all()) await d.click();
     for (const m of history) {
       assert.ok((await c.locator(".body").innerText()).includes(m.quote));

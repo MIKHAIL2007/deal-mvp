@@ -35,16 +35,21 @@ const offered = (id: StudioId, category: Category) =>
   (studios[id].services as readonly string[]).includes(category);
 export function ProjectEntry({ v }: { v: View }) {
   const key = "deal-project-" + v.run;
+  const owner = v.client?.project?.clientId ?? v.client?.homeOwner ??
+    (v.stage !== "draft" ? "anna" : undefined);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Project>(() => {
     const saved = sessionStorage.getItem(key);
-    if (saved) return JSON.parse(saved);
+    if (saved) {
+      const restored = JSON.parse(saved) as Project;
+      if (!owner || restored.clientId === owner) return restored;
+    }
     const p = v.client?.project;
     return {
-      clientId: p?.clientId ?? "mira",
+      clientId: owner ?? "mira",
       category: p?.category ?? "web",
       studioId: p?.studioId ?? "forma",
-      description: ideas[p?.clientId ?? "mira"][p?.category ?? "web"],
+      description: ideas[owner ?? "mira"][p?.category ?? "web"],
       setting: p?.setting ?? "personal",
     };
   });
@@ -101,7 +106,7 @@ export function ProjectEntry({ v }: { v: View }) {
       <section className="card passport-entry">
         <div>
           <h2>
-            {v.client?.project || v.stage !== "draft"
+            {owner || v.stage !== "draft"
               ? "Start another project"
               : "Create a Preference Passport"}
           </h2>
@@ -122,7 +127,7 @@ export function ProjectEntry({ v }: { v: View }) {
       </SectionHead>
       <fieldset className="body passport-form" disabled={busy}>
         <div className="form-pair">
-          <label>
+          {!owner && <label>
             Client profile
             <select
               aria-label="Client profile"
@@ -142,7 +147,7 @@ export function ProjectEntry({ v }: { v: View }) {
                 </option>
               ))}
             </select>
-          </label>
+          </label>}
           <label>
             Project context
             <select
@@ -358,7 +363,8 @@ export function Passport({
 }) {
   const owner = v.client!,
     p = owner.project!,
-    saved = owner.input;
+    saved = owner.input,
+    returning = owner.returningPassport && owner.memories.length > 0;
   const [kind, setKind] = useState<"file" | "examples">(saved?.kind ?? "file");
   const [source, setSource] = useState(saved?.source ?? ""),
     [body, setBody] = useState(saved?.body ?? ""),
@@ -370,9 +376,9 @@ export function Passport({
     setBody("");
     setError("");
   }
-  return (
+  const materials = (
     <section className="card passport-card">
-      <SectionHead title="Preference Passport" icon={BookOpen}>
+      <SectionHead title="My preference passport" icon={BookOpen}>
         <Private />
       </SectionHead>
       <div className="body passport-form">
@@ -380,12 +386,12 @@ export function Passport({
           {categories[p.category]} ·{" "}
           {p.setting === "personal" ? "Personal" : "Corporate"}
         </h3>
-        <small>Usual budget · {owner.budget}</small>
+        {owner.budget && <small>Usual budget · {owner.budget}</small>}
         <p>
           {owner.memories.length
             ? "Review your saved preferences or add more."
             : "This passport has no preferences yet."}{" "}
-          Only summaries you select below will be shared.
+          Setting up your passport is optional. Only selected summaries will be shared.
         </p>
         <fieldset disabled={busy} className="passport-form">
           <div className="button-row">
@@ -487,12 +493,14 @@ export function Passport({
                 ? "Retry passport analysis"
                 : "Analyse preferences"}
             </button>
-            <button
-              disabled={busy}
-              onClick={() => act("share", { request: p.description, ids: [] })}
-            >
-              Skip and start order
-            </button>
+            {!returning && (
+              <button
+                disabled={busy}
+                onClick={() => act("share", { request: p.description, ids: [] })}
+              >
+                Skip and start order
+              </button>
+            )}
           </div>
         </fieldset>
         {saved?.model &&
@@ -502,4 +510,13 @@ export function Passport({
       </div>
     </section>
   );
+  if (returning) {
+    return (
+      <details className="history">
+        <summary>Add materials</summary>
+        {materials}
+      </details>
+    );
+  }
+  return materials;
 }

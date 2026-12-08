@@ -1,5 +1,5 @@
 import { Passport, ProjectEntry } from "./passport";
-import { clients, studios, categories } from "../shared/projects";
+import { clients, studios, categories, type ClientId } from "../shared/projects";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -81,7 +81,7 @@ function Nav({
     { key: "offer", name: "Proposal", icon: FileText },
     {
       key: "memory",
-      name: role === "client" ? "My preferences" : "Studio portfolio",
+      name: role === "client" ? "My preference passport" : "Studio portfolio",
       icon: role === "client" ? History : FolderClosed,
     },
   ] as const;
@@ -101,34 +101,41 @@ function Nav({
     </nav>
   );
 }
-async function fresh(role: Role, present = false) {
-  const { run } = await api<{ run: string }>("/api/runs", {});
-  location.assign(href(run, role, present));
-}
-function NewRun({ role, present = false }: { role: Role; present?: boolean }) {
-  const [busy, setBusy] = useState(false),
-    [error, setError] = useState("");
+function NewRun({ present = false }: { role: Role; present?: boolean }) {
   return (
-    <>
-      <button
-        disabled={busy}
-        title="Start an independent demo with a fresh history"
-        className="new-run"
-        onClick={async () => {
-          setBusy(true);
-          try {
-            await fresh(role, present);
-          } catch (e) {
-            setError((e as Error).message);
-            setBusy(false);
-          }
-        }}
-      >
-        <Plus size={16} />
-        New order
-      </button>
-      {error && <span role="alert">{error}</span>}
-    </>
+    <button className="new-run" onClick={() => location.assign(present ? "?mode=present" : location.pathname)}>
+      <Plus size={16} /> New order
+    </button>
+  );
+}
+function ClientSelection({ present }: { present: boolean }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function enter(clientId: ClientId) {
+    setBusy(true);
+    try {
+      const { run } = await api<{ run: string }>("/api/runs", { clientId });
+      location.assign(href(run, "client", present));
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(false);
+    }
+  }
+  return (
+    <main className="client-entry">
+      <Brand />
+      <section className="card">
+        <h1>Choose a client</h1>
+        <div className="client-choices">
+          {(Object.keys(clients) as ClientId[]).map((id) =>
+            <button key={id} disabled={busy} onClick={() => enter(id)}>
+              <UserRound size={18} /> {clients[id]}
+            </button>
+          )}
+        </div>
+        {error && <p role="alert">{error}</p>}
+      </section>
+    </main>
   );
 }
 function Sidebar({
@@ -216,6 +223,16 @@ function Pane({
       </div>
     );
   const props = { v, act, busy };
+  if (v.client?.homeOwner)
+    return (
+      <main className="client-entry" data-role="client">
+        <Brand />
+        <header className="top"><div className="order-heading"><span>Client workspace</span><h1>{clients[v.client.homeOwner]}</h1></div></header>
+        <section className="card"><h2>My preference passport</h2><p>Choose a project to view and share your preferences.</p></section>
+        <ProjectEntry v={v} />
+        <NewRun role="client" present={present} />
+      </main>
+    );
   const name =
     role === "client"
       ? clients[v.participants?.clientId ?? "anna"]
@@ -307,12 +324,17 @@ function Pane({
                   {v.offer && <OfferCard {...props} />}
                   {v.stage === "draft" && role === "client" ? (
                     <>
-                      {v.client?.project ? (
-                        <Passport {...props} />
+                      {v.client?.project && v.client.returningPassport && v.client.memories.length > 0 ? (
+                        <>
+                          <Share {...props} />
+                          <Passport {...props} />
+                        </>
                       ) : (
-                        <ProjectEntry v={v} />
+                        <>
+                          {v.client?.project ? <Passport {...props} /> : <ProjectEntry v={v} />}
+                          <Share {...props} />
+                        </>
                       )}
-                      <Share {...props} />
                     </>
                   ) : v.accepted ? (
                     <details className="history">
@@ -364,15 +386,8 @@ function App() {
     run = p.get("run"),
     role: Role = p.get("role") === "studio" ? "studio" : "client",
     present = p.get("mode") === "present";
-  const [focus, setFocus] = useState<Role | null>(null),
-    [error, setError] = useState("");
-  useEffect(() => {
-    if (!run)
-      api<{ run: string }>("/api/runs", {})
-        .then((d) => location.replace(href(d.run, role, present)))
-        .catch((e) => setError(e.message));
-  }, []);
-  if (!run) return <div className="loading">{error || "Creating order…"}</div>;
+  const [focus, setFocus] = useState<Role | null>(null);
+  if (!run) return <ClientSelection present={present} />;
   if (!present) return <Pane {...{ run, role }} />;
   return (
     <div className={"presentation " + (focus ? "focused" : "")}>

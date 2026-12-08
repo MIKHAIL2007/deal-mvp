@@ -1,3 +1,4 @@
+import { presentation025 } from "./presentation-025";
 import { approvalsScenario, openClarificationScenario } from "./approvals";
 import { reviewCard } from "./browser";
 import assert from "node:assert/strict";
@@ -45,6 +46,7 @@ import {
 import { reviewScenarios } from "./review";
 try {
   await ready();
+  await presentation025();
   await approvalsScenario();
   await openClarificationScenario();
   await photoAndLayoutScenario();
@@ -319,7 +321,8 @@ try {
     );
     db.close();
     await button(c, "New order").click();
-    await button(c, "Share brief").waitFor();
+    await button(c, "Mira").click();
+    await c.getByRole("heading", { name: "Mira", exact: true }).waitFor();
     catalog.S5.push(runOf(c));
     assert.notEqual(runOf(c), run);
     const fresh = await get(c);

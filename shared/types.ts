@@ -121,9 +121,11 @@ export interface View {
   acceptedBrief?: Brief;
   participants?: Participants;
   client?: {
+    homeOwner?: Project["clientId"];
     memories: Memory[];
     project?: Project;
     budget?: string;
+    returningPassport?: boolean;
     history?: string[];
     input?: PassportInput;
   };

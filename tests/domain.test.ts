@@ -106,7 +106,7 @@ test("Роли, конфликт черновика, неизменяемые п
   );
   assert.equal(roleView(run, "client").offer?.cents, 27500);
 });
-test("После изменения брифа согласование сохраняет отправленные условия и исходный бриф", () => {
+test("A revised brief requires a new proposal even when the price stays the same", () => {
   const run = createRoom();
   const id = atomic(() =>
     share(room(run), "client", "Для запуска нужна тёмная тема.", []),
@@ -130,12 +130,26 @@ test("После изменения брифа согласование сохр
     JSON.stringify([{ field: "theme", value: "Dark", quote: "тёмная тема" }]),
   );
   atomic(() => command(room(run), "studio", "apply", { id: patch }));
-  atomic(() => command(room(run), "client", "accept", { version: 1 }));
+  assert.throws(
+    () => atomic(() => command(room(run), "client", "accept", { version: 1 })),
+    { status: 409 },
+  );
+  for (const role of ["studio", "client"] as const) {
+    const v = roleView(run, role);
+    assert.equal(v.offer!.scope, terms.scope);
+    assert.equal(v.offer!.briefVersion, 1);
+    assert.equal(v.accepted, null);
+  }
+  atomic(() => command(room(run), "studio", "send", {
+    ...terms, scope: "Тёмный первый экран", briefVersion: 2, draftRevision: 1, offerVersion: 1,
+  }));
+  atomic(() => command(room(run), "client", "accept", { version: 2 }));
   for (const role of ["studio", "client"] as const) {
     const v = roleView(run, role);
     assert.deepEqual(v.brief, { theme: "Dark" });
-    assert.deepEqual(v.acceptedBrief, {});
-    assert.equal(v.offer!.briefVersion, 1);
+    assert.deepEqual(v.acceptedBrief, v.brief);
+    assert.equal(v.offer!.briefVersion, 2);
+    assert.equal(v.offer!.cents, terms.cents);
     assert.equal(v.version, 2);
   }
 });
@@ -641,6 +655,9 @@ test("Legacy orders preserve authored text and can apply a pending pre-English c
     offerVersion: 0,
   });
   cmd("studio", "apply", { id });
+  // Releases through 024 allowed acceptance after the brief changed.
+  db.prepare("INSERT INTO acceptances VALUES(?,1)").run(run);
+  db.prepare("UPDATE rooms SET stage='accepted' WHERE run=?").run(run);
   cmd("client", "accept", { version: 1 });
   for (const role of ["studio", "client"] as const) {
     const view = roleView(run, role);
@@ -664,6 +681,31 @@ test("Legacy orders preserve authored text and can apply a pending pre-English c
     )!.fields,
     fields,
   );
+});
+
+test("Mira's accepted proposal records a price without inventing a passport budget", () => {
+  const parent = createRoom(undefined, undefined, "mira");
+  const config = {
+    clientId: "mira", studioId: "forma", setting: "personal", category: "web",
+    description: "Exhibition site",
+  } as const;
+  const first = createRoom(parent, config);
+  assert.ok(!("budget" in roleView(first, "client").client!));
+  atomic(() => share(room(first), "client", config.description, []));
+  atomic(() => command(room(first), "studio", "send", {
+    scope: "Exhibition site", due: "2027-01-20", cents: 27500,
+    briefVersion: 1, draftRevision: 0, offerVersion: 0,
+  }));
+  atomic(() => command(room(first), "client", "accept", { version: 1 }));
+  assert.equal(roleView(first, "client").offer!.cents, 27500);
+  assert.ok(!("budget" in roleView(first, "client").client!));
+  for (const setting of ["personal", "corporate"] as const) {
+    const next = createRoom(first, { ...config, studioId: "meridian", setting });
+    const passport = roleView(next, "client").client!;
+    assert.ok(!("budget" in passport));
+    assert.deepEqual(passport.history, setting === "personal" ? [config.description] : []);
+    assert.equal(passport.returningPassport, setting === "personal");
+  }
 });
 
 test("Passport consent is a per-studio snapshot, isolated by category, context and demo", async () => {
@@ -803,4 +845,27 @@ test("Approval belongs to the counterpart, current analysis and original message
   // A pre-023 applied analysis has no attributed counterpart decision.
   write("DELETE FROM review_decisions WHERE analysisId=?", current);
   assert.equal(roleView(run, "studio").analyses[1].decidedBy, null);
+});
+
+test("A client workspace owns its child projects and starts an independent demo", async () => {
+  const { newProject } = await import("../server/passport");
+  const { addPreference } = await import("../server/project-store");
+  const home = createRoom(undefined, undefined, "mira");
+  const config = {
+    clientId: "mira", studioId: "forma", category: "web",
+    description: "Design a gallery website", setting: "personal",
+  } as const;
+  assert.equal(roleView(home, "client").client!.homeOwner, "mira");
+  assert.deepEqual(roleView(home, "client").client!.memories, []);
+  assert.throws(() => share(room(home), "client", config.description, []));
+  const first = newProject(room(home), config).run;
+  addPreference(first, "Spacious layout", "My notebook", "Leave room around each work.", "Passport");
+  for (const parent of [home, first]) {
+    assert.throws(() => newProject(room(parent), { ...config, clientId: "leo" }), { status: 403 });
+  }
+  const next = newProject(room(first), { ...config, studioId: "meridian" }).run;
+  assert.equal(roleView(next, "client").client!.memories[0].label, "Spacious layout");
+  assert.equal(roleView(next, "studio").participants!.studioId, "meridian");
+  const separate = newProject(room(createRoom(undefined, undefined, "mira")), config).run;
+  assert.deepEqual(roleView(separate, "client").client!.memories, []);
 });

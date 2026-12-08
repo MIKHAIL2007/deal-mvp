@@ -6,7 +6,7 @@ import {
   passport,
   configureProject,
 } from "./project-store";
-import type { Project } from "../shared/projects";
+import type { ClientId, Project } from "../shared/projects";
 import { DatabaseSync } from "node:sqlite";
 import { dirname, resolve } from "node:path";
 import { mkdirSync } from "node:fs";
@@ -35,6 +35,7 @@ PRAGMA journal_mode=WAL;
 PRAGMA foreign_keys=ON;
 PRAGMA busy_timeout=5000;
 CREATE TABLE IF NOT EXISTS rooms(number INTEGER PRIMARY KEY AUTOINCREMENT, run TEXT UNIQUE NOT NULL, order_id TEXT UNIQUE NOT NULL, stage TEXT NOT NULL DEFAULT 'draft', request TEXT NOT NULL DEFAULT '', version INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS client_homes(run TEXT PRIMARY KEY REFERENCES rooms(run), owner TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS client_memory(run TEXT PRIMARY KEY REFERENCES rooms(run), payload TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS studio_memory(run TEXT PRIMARY KEY REFERENCES rooms(run), payload TEXT NOT NULL, rate INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS permissions(run TEXT REFERENCES rooms(run), id TEXT, label TEXT NOT NULL, PRIMARY KEY(run,id));
@@ -182,14 +183,17 @@ const examples: Example[] = [
     note: "One mobile layout.",
   },
 ];
-export function createRoom(parent?: string, config?: Project) {
+export function homeOwner(run: string) {
+  return one<{ owner: ClientId }>("SELECT owner FROM client_homes WHERE run=?", run)?.owner;
+}
+export function createRoom(parent?: string, config?: Project, owner?: ClientId) {
   return atomic(() => {
     const run = uid();
     write("INSERT INTO rooms(run,order_id) VALUES(?,?)", run, uid());
     write(
       "INSERT INTO client_memory VALUES(?,?)",
       run,
-      JSON.stringify(config ? [] : memories),
+      JSON.stringify(config || owner ? [] : memories),
     );
     write(
       "INSERT INTO studio_memory VALUES(?,?,?)",
@@ -198,6 +202,7 @@ export function createRoom(parent?: string, config?: Project) {
       5000,
     );
     write("INSERT INTO briefs VALUES(?,0,?)", run, "{}");
+    if (owner) write("INSERT INTO client_homes VALUES(?,?)", run, owner);
     if (parent && config) configureProject(run, parent, config, memories);
     event(
       room(run),
@@ -347,6 +352,7 @@ export function roleView(run: string, role: Role): View {
     };
   if (role === "client")
     view.client = {
+      homeOwner: homeOwner(run),
       memories: clientMemory(run),
       ...(p ? privateProfile(run) : {}),
     };
@@ -402,6 +408,7 @@ export function addMessage(r: Room, role: Role, body: string) {
 }
 export function share(r: Room, role: Role, request: string, ids: string[]) {
   need(role === "client", 403, "Only the client can share the brief");
+  need(!homeOwner(r.run), 409, "Choose a project and a studio first");
   need(r.stage === "draft", 409, "The brief has already been shared");
   const history = clientMemory(r.run);
   for (const id of new Set(ids)) {

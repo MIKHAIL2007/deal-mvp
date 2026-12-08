@@ -44,7 +44,7 @@ export async function setup(
   await p.waitForURL((u) => u.searchParams.get("run") !== prior);
   catalog[group].push(runOf(p));
   await c
-    .getByRole("heading", { name: "Preference Passport", exact: true })
+    .getByRole("heading", { name: /^(My preference passport|Choose what to share with .+)$/ })
     .waitFor();
 }
 export async function passportScenario() {
@@ -105,7 +105,7 @@ export async function passportScenario() {
       "I generally prefer minimalist website designs across my projects.";
     await send(c, feedback);
     await result(c, feedback);
-    await button(c, "My preferences").click();
+    await button(c, "My preference passport").click();
     await c.locator(".pref-edit").nth(1).waitFor();
     assert.equal((await get(p)).shared.length, 0);
     const secondRequest = "Design a website for the winter collection.";
@@ -125,13 +125,13 @@ export async function passportScenario() {
       owner.messages.some((m) => m.id === call.messageId),
     );
     assert.ok(sharedCalls.length >= 3);
+    assert.ok(!("budget" in owner.client!));
     const forbidden = [
       "Juniper Lantern",
       "exhibition-guide.txt",
       material.trim(),
       feedback,
       request,
-      owner.client!.budget!,
       owner.client!.memories.find((m) => m.label !== approved)!.label,
     ];
     for (const text of [
@@ -167,7 +167,7 @@ export async function passportScenario() {
     await button(c, "Skip and start order").click();
     await result(c, "Design a corporate website.");
     await open(url(corporate, "studio")).then((s) =>
-      s.getByText("No preference history shared for this service.").waitFor(),
+      s.getByText("No preferences shared").waitFor(),
     );
     await setup(
       p,
@@ -265,7 +265,7 @@ export async function categoryCorrectionScenario() {
     await c
       .getByRole("checkbox", { name: "Keep interviews conversational" })
       .waitFor();
-    await button(c, "My preferences").click();
+    await button(c, "My preference passport").click();
     await c.getByText(/€300–650/).waitFor();
     const owner = await get(page),
       studio = await get(page, "studio");
@@ -286,7 +286,7 @@ export async function categoryCorrectionScenario() {
     await page.setViewportSize({ width: 390, height: 844 });
     await button(c, "Order room").click();
     await c
-      .getByRole("heading", { name: "Preference Passport", exact: true })
+      .getByRole("heading", { name: "My preference passport", exact: true })
       .waitFor();
     assert.ok(
       await page.evaluate(
