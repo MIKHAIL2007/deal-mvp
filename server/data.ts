@@ -1,3 +1,12 @@
+import { estimate, costChange } from "./pricing";
+import type { CostChange } from "../shared/types";
+import {
+  project,
+  privateProfile,
+  passport,
+  configureProject,
+} from "./project-store";
+import type { Project } from "../shared/projects";
 import { DatabaseSync } from "node:sqlite";
 import { dirname, resolve } from "node:path";
 import { mkdirSync } from "node:fs";
@@ -36,6 +45,13 @@ CREATE TABLE IF NOT EXISTS drafts(run TEXT PRIMARY KEY REFERENCES rooms(run), ba
 CREATE TABLE IF NOT EXISTS offers(run TEXT REFERENCES rooms(run), version INTEGER, briefVersion INTEGER NOT NULL, scope TEXT NOT NULL, cents INTEGER NOT NULL, due TEXT NOT NULL, PRIMARY KEY(run,version));
 CREATE TABLE IF NOT EXISTS acceptances(run TEXT PRIMARY KEY, version INTEGER NOT NULL, FOREIGN KEY(run,version) REFERENCES offers(run,version));
 CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY, time TEXT NOT NULL, run_id TEXT NOT NULL REFERENCES rooms(run), order_id TEXT NOT NULL, role TEXT NOT NULL, action TEXT NOT NULL, result TEXT NOT NULL, detail TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS cost_entries(run TEXT REFERENCES rooms(run),version INTEGER NOT NULL,afterMessage TEXT NOT NULL REFERENCES messages(id),summary TEXT NOT NULL,PRIMARY KEY(run,version));
+CREATE TABLE IF NOT EXISTS projects(run TEXT PRIMARY KEY REFERENCES rooms(run), workspace TEXT NOT NULL,clientId TEXT NOT NULL,setting TEXT NOT NULL,category TEXT NOT NULL,studioId TEXT NOT NULL,description TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS passport_scopes(workspace TEXT,owner TEXT,setting TEXT,category TEXT,PRIMARY KEY(workspace,owner,setting,category));
+CREATE TABLE IF NOT EXISTS passport(workspace TEXT,owner TEXT,setting TEXT,category TEXT,id TEXT,label TEXT NOT NULL,project TEXT NOT NULL,studio TEXT NOT NULL,quote TEXT NOT NULL,PRIMARY KEY(workspace,owner,setting,category,id));
+CREATE TABLE IF NOT EXISTS intake(run TEXT PRIMARY KEY REFERENCES rooms(run),token TEXT NOT NULL,kind TEXT NOT NULL,source TEXT NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS passport_material(run TEXT REFERENCES rooms(run),token TEXT PRIMARY KEY,kind TEXT NOT NULL,source TEXT NOT NULL,body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS feedback_capture(messageId TEXT PRIMARY KEY REFERENCES messages(id));
 CREATE INDEX IF NOT EXISTS events_run ON events(run_id,seq);
 `);
 // 009 recorded the starter only as a studio message with its original text.
@@ -162,14 +178,14 @@ const examples: Example[] = [
     note: "One mobile layout.",
   },
 ];
-export function createRoom() {
+export function createRoom(parent?: string, config?: Project) {
   return atomic(() => {
     const run = uid();
     write("INSERT INTO rooms(run,order_id) VALUES(?,?)", run, uid());
     write(
       "INSERT INTO client_memory VALUES(?,?)",
       run,
-      JSON.stringify(memories),
+      JSON.stringify(config ? [] : memories),
     );
     write(
       "INSERT INTO studio_memory VALUES(?,?,?)",
@@ -178,7 +194,13 @@ export function createRoom() {
       5000,
     );
     write("INSERT INTO briefs VALUES(?,0,?)", run, "{}");
-    event(room(run), "system", "session.created");
+    if (parent && config) configureProject(run, parent, config, memories);
+    event(
+      room(run),
+      "system",
+      "session.created",
+      config ? { category: config.category, studio: config.studioId } : {},
+    );
     return run;
   });
 }
@@ -224,6 +246,7 @@ export function sharedContext(r: Room) {
   return { brief, shared };
 }
 export function clientMemory(run: string): Memory[] {
+  if (project(run)) return passport(run);
   return JSON.parse(
     one<{ payload: string }>(
       "SELECT payload FROM client_memory WHERE run=?",
@@ -231,15 +254,21 @@ export function clientMemory(run: string): Memory[] {
     )!.payload,
   );
 }
-export function estimate(brief: Brief, catalog: Example[], rate: number) {
-  const matches = catalog.filter(
-    (e) => e.work === brief.work && e.formats === brief.formats,
-  );
-  const costs = matches.map((e) => e.hours * rate);
-  const range: [number, number] | null = costs.length
-    ? [Math.min(...costs), Math.max(...costs)]
-    : null;
-  return { matches, range };
+export { estimate } from "./pricing";
+export function studioCatalog(run: string) {
+  const store = one<{ payload: string; rate: number }>(
+    "SELECT payload,rate FROM studio_memory WHERE run=?",
+    run,
+  )!;
+  const stored: Example[] = JSON.parse(store.payload);
+  return {
+    rate: store.rate,
+    examples: stored.map((e) => ({
+      ...e,
+      work: fieldValue(e.work),
+      formats: fieldValue(e.formats),
+    })),
+  };
 }
 export function roleView(run: string, role: Role): View {
   const r = room(run),
@@ -285,18 +314,32 @@ export function roleView(run: string, role: Role): View {
         view.offer.briefVersion,
       )!.fields,
     );
-  if (role === "client") view.client = { memories: clientMemory(run) };
+  const p = project(run);
+  const category = p?.category ?? "web";
+  const { rate, examples } = studioCatalog(run);
+  for (const a of view.analyses) {
+    if (a.status === "suggested" && a.base === r.version && a.changes.length)
+      a.preview = costChange(brief, a.changes, examples, rate, category);
+  }
+  view.costs = rows<{ version: number; afterMessage: string; summary: string }>(
+    "SELECT version,afterMessage,summary FROM cost_entries WHERE run=? ORDER BY version",
+    run,
+  ).map(({ summary, ...row }) => ({
+    ...row,
+    ...(JSON.parse(summary) as CostChange),
+  }));
+  if (p)
+    view.participants = {
+      clientId: p.clientId,
+      studioId: p.studioId,
+      category: p.category,
+    };
+  if (role === "client")
+    view.client = {
+      memories: clientMemory(run),
+      ...(p ? privateProfile(run) : {}),
+    };
   else {
-    const store = one<{ payload: string; rate: number }>(
-      "SELECT * FROM studio_memory WHERE run=?",
-      run,
-    )!;
-    const stored: Example[] = JSON.parse(store.payload);
-    const examples = stored.map((e) => ({
-      ...e,
-      work: fieldValue(e.work),
-      formats: fieldValue(e.formats),
-    }));
     const draft = one<{ base: number; revision: number; terms: string }>(
       "SELECT * FROM drafts WHERE run=?",
       run,
@@ -309,8 +352,15 @@ export function roleView(run: string, role: Role): View {
     );
     const questions: QuestionSuggestion[] = [];
     if (r.stage === "shared" || r.stage === "sent") {
-      if ((!brief.work || !brief.formats) && !sent.has("initial"))
-        questions.push({ source: "initial", text: clarification });
+      if (!sent.has("initial")) {
+        if (category === "video" && (!brief.duration || !brief.captions))
+          questions.push({
+            source: "initial",
+            text: "How long should the final edit be, and do you need captions?",
+          });
+        if (category === "web" && (!brief.work || !brief.formats))
+          questions.push({ source: "initial", text: clarification });
+      }
       const latest = new Map(view.analyses.map((a) => [a.messageId, a]));
       for (const a of latest.values()) {
         if (a.question && a.mode === "live" && !sent.has(a.messageId))
@@ -324,8 +374,8 @@ export function roleView(run: string, role: Role): View {
     view.studio = {
       questions,
       examples,
-      rate: store.rate,
-      ...estimate(brief, examples, store.rate),
+      rate,
+      ...estimate(brief, examples, rate, category),
       draft:
         draft?.base === r.version ? (JSON.parse(draft.terms) as Terms) : null,
       draftRevision: draft?.revision ?? 0,

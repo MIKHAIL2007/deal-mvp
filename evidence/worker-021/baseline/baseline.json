@@ -1,0 +1,320 @@
+{
+  "run_id": "711c8ebe-1caa-4611-83ee-fa3a696b79b4",
+  "input": "Please include both mobile and desktop layouts.",
+  "message_id": "aed8b8a8-8836-48a6-966e-3bba30a96d7e",
+  "analysis": {
+    "id": "af583696-1734-4acf-ac30-6f47c5a46d23",
+    "messageId": "aed8b8a8-8836-48a6-966e-3bba30a96d7e",
+    "base": 2,
+    "mode": "live",
+    "status": "suggested",
+    "changes": [],
+    "question": "Do you need mobile layouts, desktop layouts, or both?",
+    "error": "",
+    "model": "qwen2.5:7b"
+  },
+  "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+  "shared": [
+    {
+      "id": "still",
+      "label": "No animation"
+    }
+  ],
+  "replies": [
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "undecided",
+                "dark",
+                "light"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "aed8b8a8-8836-48a6-966e-3bba30a96d7e"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify only the customer's choice for THIS page's overall colour theme in the given message.\ndark = the customer chooses a dark page theme or background;\nlight = the customer chooses a light page theme or background;\nundecided = the customer explicitly leaves the current page theme open;\nunspecified = no current choice, including a habitual preference or the colour of an image, a logo, or a single block.\nReturn the exact label in answer and the supplied message_id."
+          },
+          {
+            "role": "user",
+            "content": "Please include both mobile and desktop layouts."
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"aed8b8a8-8836-48a6-966e-3bba30a96d7e\" }"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "Design only",
+                "Design and implementation",
+                "Implementation only",
+                "Unspecified"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "aed8b8a8-8836-48a6-966e-3bba30a96d7e"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "What work is the customer commissioning from the studio?\nDesign only = visual design, not development.\nImplementation only = code, HTML/CSS, or building a page from supplied designs.\nDesign and implementation = the customer explicitly asks the studio for both.\nUnspecified = the decision is open or the message only describes materials, page contents, colours or devices.\nSelect an allowed answer and return the supplied message_id."
+          },
+          {
+            "role": "user",
+            "content": "Please include both mobile and desktop layouts."
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"aed8b8a8-8836-48a6-966e-3bba30a96d7e\" }"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "undecided",
+                "no animation",
+                "include animation"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "aed8b8a8-8836-48a6-966e-3bba30a96d7e"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read a project update and answer ONE multiple-choice reading comprehension question. Ignore profile defaults when choosing the answer. Select the exact English option. Select unspecified if the author does not mention this topic. If they mention the topic but cannot choose, return undecided."
+          },
+          {
+            "role": "user",
+            "content": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Please include both mobile and desktop layouts.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"aed8b8a8-8836-48a6-966e-3bba30a96d7e\" }"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "requested layout",
+                "excluded layout",
+                "page content",
+                "unspecified",
+                "undecided"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "aed8b8a8-8836-48a6-966e-3bba30a96d7e"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Determine the role of ONLY the device marked with [brackets] in this customer's website request. For example, when mockups are ordered for a list of devices, every device in that list is a target display. A device used by readers to open the site is also a target display.\nChoose one exact answer:\nrequested layout — a mockup or a version for viewing the page on this device is wanted;\nexcluded layout — the client explicitly drops that device version;\npage content — the device is shown, depicted or named as part of the content;\nundecided — the customer is still choosing the screen;\nunspecified — no role established.\nReturn answer and message_id."
+          },
+          {
+            "role": "user",
+            "content": "Please include both [mobile] and desktop layouts."
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"aed8b8a8-8836-48a6-966e-3bba30a96d7e\"\n}"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "requested layout",
+                "excluded layout",
+                "page content",
+                "unspecified",
+                "undecided"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "aed8b8a8-8836-48a6-966e-3bba30a96d7e"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Determine the role of ONLY the device marked with [brackets] in this customer's website request. For example, when mockups are ordered for a list of devices, every device in that list is a target display. A device used by readers to open the site is also a target display.\nChoose one exact answer:\nrequested layout — a mockup or a version for viewing the page on this device is wanted;\nexcluded layout — the client explicitly drops that device version;\npage content — the device is shown, depicted or named as part of the content;\nundecided — the customer is still choosing the screen;\nunspecified — no role established.\nReturn answer and message_id."
+          },
+          {
+            "role": "user",
+            "content": "Please include both mobile and [desktop] layouts."
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"aed8b8a8-8836-48a6-966e-3bba30a96d7e\"}"
+      }
+    }
+  ],
+  "basis": {
+    "phone": false,
+    "desktop": true
+  },
+  "client": {
+    "version": 2,
+    "brief": {
+      "theme": "Dark",
+      "work": "Design only"
+    },
+    "displayed": "Open"
+  },
+  "studio": {
+    "version": 2,
+    "brief": {
+      "theme": "Dark",
+      "work": "Design only"
+    },
+    "displayed": "Open"
+  },
+  "afterReload": {
+    "client": {
+      "version": 2,
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only"
+      },
+      "displayed": "Open"
+    },
+    "studio": {
+      "version": 2,
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only"
+      },
+      "displayed": "Open"
+    }
+  }
+}

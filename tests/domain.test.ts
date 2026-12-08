@@ -232,6 +232,121 @@ test("Изображённое или исключённое устройств�
     false,
   );
 });
+test("A shared layout noun grounds both device roles in the actual quoted span", async () => {
+  const { formatSource, groundedFormat, hasLayoutBasis } = await import(
+    "../server/formats"
+  );
+  const both = "Mobile and desktop layouts";
+  const requested = {
+    phone: "requested layout",
+    desktop: "requested layout",
+  } as const;
+  for (const phrase of [
+    "mobile and desktop layouts",
+    "desktop and mobile versions",
+    "smartphone and laptop mockups",
+    "layouts for both mobile and desktop",
+  ]) {
+    assert.ok(hasLayoutBasis(phrase, "phone"));
+    assert.ok(hasLayoutBasis(phrase, "desktop"));
+    const text = "Please include " + phrase + ".";
+    assert.ok(groundedFormat(both, phrase, text, undefined, requested));
+    assert.equal(
+      groundedFormat(both, "and", text, undefined, requested),
+      false,
+    );
+  }
+  for (const phrase of [
+    "mobile and desktop",
+    "mobile or desktop layouts",
+    "mobile, but only desktop layouts",
+  ]) {
+    assert.equal(
+      groundedFormat(both, phrase, phrase, undefined, requested),
+      false,
+    );
+  }
+  const coordinated = "Please include mobile and desktop layouts.";
+  assert.equal(
+    groundedFormat(
+      both,
+      "mobile and desktop",
+      coordinated,
+      undefined,
+      requested,
+    ),
+    false,
+  );
+  for (const role of ["excluded layout", "undecided"] as const) {
+    assert.equal(
+      groundedFormat(both, coordinated, coordinated, undefined, {
+        ...requested,
+        phone: role,
+      }),
+      false,
+    );
+  }
+  const picture = "a photo of a phone and a desktop computer";
+  const text = "For the mobile layout, include " + picture + ".";
+  const source = formatSource(text);
+  assert.deepEqual(source.content, [picture.slice(2)]);
+  assert.equal(source.layoutText.length, text.length);
+  assert.ok(hasLayoutBasis(source.layoutText, "phone"));
+  assert.equal(hasLayoutBasis(source.layoutText, "desktop"), false);
+  assert.equal(
+    groundedFormat(both, picture, text, undefined, requested),
+    false,
+  );
+  const photographedLayouts = "Show a picture of mobile and desktop layouts.";
+  assert.equal(
+    groundedFormat(
+      both,
+      photographedLayouts,
+      photographedLayouts,
+      undefined,
+      requested,
+    ),
+    false,
+  );
+});
+test("A photo stops before a separately ordered layout and keeps source offsets", async () => {
+  const { formatSource, groundedFormat } = await import("../server/formats");
+  for (const [photo, separator, layout, target] of [
+    ["photo of a phone", " and a ", "desktop layout", "desktop"],
+    ["photo of a laptop", " and a ", "mobile layout", "phone"],
+    ["picture of a mobile phone", " and ", "desktop mockups", "desktop"],
+    [
+      "image of a phone and a desktop computer",
+      " and a ",
+      "mobile version",
+      "phone",
+    ],
+  ] as const) {
+    const text = "📁 Please include a " + photo + separator + layout + ".";
+    const { layoutText, content } = formatSource(text);
+    assert.deepEqual(content, [photo]);
+    assert.equal(layoutText.length, text.length);
+    assert.equal(layoutText.indexOf(layout), text.indexOf(layout));
+    const roles = {
+      phone: "page content",
+      desktop: "page content",
+      [target]: "requested layout",
+    } as const;
+    const value = target === "desktop" ? "Desktop layout" : "Mobile layout";
+    assert.ok(groundedFormat(value, layout, text, undefined, roles));
+    assert.equal(groundedFormat(value, photo, text, undefined, roles), false);
+  }
+  for (const photo of [
+    "photo of a phone and a desktop computer",
+    "photo of mobile and desktop",
+  ]) {
+    const text =
+      "Include a " +
+      photo +
+      (photo.endsWith("desktop") ? " layouts." : " in the header.");
+    assert.deepEqual(formatSource(text).content, [photo]);
+  }
+});
 test("Черновик использует подтверждённую замену и сохраняет редакцию менеджера", async () => {
   const { defaultTerms } = await import("../src/offers");
   const run = createRoom(),
@@ -266,6 +381,22 @@ test("Черновик использует подтверждённую зам�
   assert.doesNotMatch(draft.scope, /desktop|animation/i);
   v.studio!.draft = { ...draft, scope: "Редакция менеджера" };
   assert.equal(defaultTerms(v).scope, "Редакция менеджера");
+});
+
+test("Proposal scope uses the shared animation wording and confirmed motion", async () => {
+  const { defaultTerms } = await import("../src/offers");
+  const v = roleView(createRoom(), "studio");
+  v.brief = { theme: "Dark" };
+  v.shared = [{ id: "still", label: "Gentle animation is welcome" }];
+  assert.equal(defaultTerms(v).scope, "Dark theme.");
+  v.shared = [];
+  assert.equal(defaultTerms(v).scope, "Dark theme.");
+  for (const label of ["No animation", "Без анимации", "NO ANIMATION."]) {
+    v.shared = [{ id: "other-record", label }];
+    assert.equal(defaultTerms(v).scope, "Dark theme. No animation.");
+  }
+  v.brief.motion = "Include animation";
+  assert.equal(defaultTerms(v).scope, "Dark theme. Include animation.");
 });
 
 test("Поручение студии сохраняет заказанные этапы и отделяет работу клиента", async () => {
@@ -533,4 +664,98 @@ test("Legacy orders preserve authored text and can apply a pending pre-English c
     )!.fields,
     fields,
   );
+});
+
+test("Passport consent is a per-studio snapshot, isolated by category, context and demo", async () => {
+  const { addPreference, editPreference } = await import(
+    "../server/project-store"
+  );
+  const parent = createRoom(),
+    config = {
+      clientId: "mira",
+      studioId: "forma",
+      setting: "personal",
+      category: "web",
+      description: "Exhibition site",
+    } as const;
+  const first = createRoom(parent, config);
+  addPreference(
+    first,
+    "Prefer wide margins",
+    "Museum stylebook",
+    "Give the text room to breathe.",
+    "Passport",
+    "spacing",
+  );
+  atomic(() => share(room(first), "client", config.description, ["spacing"]));
+  const second = createRoom(first, { ...config, studioId: "meridian" });
+  editPreference(second, "spacing", "Prefer generous margins");
+  assert.equal(
+    roleView(first, "studio").shared[0].label,
+    "Prefer wide margins",
+  );
+  assert.equal(
+    roleView(second, "client").client!.memories[0].label,
+    "Prefer generous margins",
+  );
+  for (const other of [
+    createRoom(first, { ...config, setting: "corporate" }),
+    createRoom(first, { ...config, clientId: "leo" }),
+    createRoom(first, { ...config, category: "video", studioId: "splice" }),
+    createRoom(createRoom(), config),
+  ]) {
+    assert.deepEqual(roleView(other, "client").client!.memories, []);
+    assert.throws(() =>
+      atomic(() => share(room(other), "client", "Project", ["spacing"])),
+    );
+    assert.equal(room(other).version, 0);
+  }
+  editPreference(second, "spacing");
+  assert.equal(
+    roleView(first, "studio").shared[0].label,
+    "Prefer wide margins",
+  );
+});
+test("A single decision prices its brief version once at the studio's rate", async () => {
+  const { decide } = await import("../server/model");
+  const { write } = await import("../server/data");
+  const parent = createRoom();
+  for (const [studioId, rate] of [
+    ["splice", 6000],
+    ["meridian", 8000],
+  ] as const) {
+    const run = createRoom(parent, {
+      clientId: "mira",
+      studioId,
+      setting: "personal",
+      category: "video",
+      description: "Film",
+    });
+    const msg = atomic(() =>
+      share(room(run), "client", "A 30-second cut with captions.", []),
+    );
+    const changes = [
+      { field: "duration", value: "30 seconds", quote: "30-second" },
+      { field: "captions", value: "Include captions", quote: "with captions" },
+    ];
+    const id = crypto.randomUUID();
+    write(
+      "INSERT INTO analyses(id,run,messageId,base,mode,status,model,changes) VALUES(?,?,?,1,'live','suggested','unit',?)",
+      id,
+      run,
+      msg,
+      JSON.stringify(changes),
+    );
+    const view = roleView(run, "client");
+    assert.deepEqual(view.analyses[0].preview!.after, [4 * rate, 5 * rate]);
+    assert.deepEqual(view.costs, []);
+    for (let i = 0; i < 2; i++)
+      atomic(() => decide(room(run), "studio", id, true));
+    const v = roleView(run, "client");
+    assert.equal(v.version, 2);
+    assert.equal(v.costs!.length, 1);
+    assert.deepEqual(v.costs![0].after, [4 * rate, 5 * rate]);
+    assert.equal(v.costs![0].afterMessage, msg);
+    assert.deepEqual(v.costs, roleView(run, "studio").costs);
+  }
 });

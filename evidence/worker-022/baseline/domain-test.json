@@ -1,0 +1,13 @@
+{
+  "tree": "59db874f1152b1f5767f1efc4d56b7ef0088fc05",
+  "test": "A photo stops before a separately ordered layout and keeps source offsets",
+  "expected_content": [
+    "photo of a phone"
+  ],
+  "actual_content": [
+    "photo of a phone and a desktop"
+  ],
+  "exit_code": 1,
+  "passed": 16,
+  "failed": 1
+}

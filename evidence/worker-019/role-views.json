@@ -1,0 +1,261 @@
+{
+  "secondStudio": {
+    "run": "2f7031f7-87b6-4cd6-8e8b-f37b8bbb75bf",
+    "order": "3b0beaa8-7785-4668-9602-f4e127dc8d4b",
+    "number": 419,
+    "role": "studio",
+    "stage": "shared",
+    "request": "Design a website for the winter collection.",
+    "version": 1,
+    "brief": {},
+    "shared": [
+      {
+        "id": "0a16871b-e85f-4bfd-b64f-a9f0b014216a-0",
+        "label": "Leave generous space between sections."
+      }
+    ],
+    "messages": [
+      {
+        "id": "4e89f613-4547-436d-a525-e0abbaeae361",
+        "role": "client",
+        "body": "Design a website for the winter collection.",
+        "time": "2026-12-07T14:51:20.895Z"
+      }
+    ],
+    "analyses": [
+      {
+        "id": "761262be-514e-4f67-a1f7-282063d63d42",
+        "messageId": "4e89f613-4547-436d-a525-e0abbaeae361",
+        "base": 1,
+        "mode": "live",
+        "status": "suggested",
+        "changes": [],
+        "question": "Which requirement should we add to the brief?",
+        "error": "",
+        "model": "qwen2.5:7b"
+      }
+    ],
+    "offer": null,
+    "accepted": null,
+    "costs": [],
+    "participants": {
+      "clientId": "mira",
+      "studioId": "meridian",
+      "category": "web"
+    },
+    "studio": {
+      "questions": [
+        {
+          "source": "initial",
+          "text": "Do you need us to build the page? Which screen sizes should we design for?"
+        },
+        {
+          "source": "4e89f613-4547-436d-a525-e0abbaeae361",
+          "analysisId": "761262be-514e-4f67-a1f7-282063d63d42",
+          "text": "Which requirement should we add to the brief?"
+        }
+      ],
+      "examples": [
+        {
+          "title": "Harbour catalogue",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts",
+          "hours": 4,
+          "note": "Responsive layout and typography."
+        },
+        {
+          "title": "Field notes",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts",
+          "hours": 6,
+          "note": "Responsive layout and typography."
+        }
+      ],
+      "rate": 8000,
+      "matches": [],
+      "range": null,
+      "missing": "Confirm scope of work and layouts to estimate the page.",
+      "extraHours": 0,
+      "draft": null,
+      "draftRevision": 0
+    }
+  },
+  "accepted": {
+    "client": {
+      "run": "7c2879c3-31f1-40f2-a81b-740edf912a2e",
+      "role": "client",
+      "stage": "accepted",
+      "version": 6,
+      "brief": {
+        "captions": "No captions",
+        "duration": "30 seconds",
+        "pace": "Fast pace"
+      },
+      "shared": [],
+      "costs": [
+        {
+          "version": 2,
+          "afterMessage": "97f4cb32-2ac6-4c2b-ab54-8d9de7507f45",
+          "before": null,
+          "after": null,
+          "missing": "Choose a video duration to estimate the edit.",
+          "reason": "Captions excluded"
+        },
+        {
+          "version": 3,
+          "afterMessage": "344802d6-20d1-474b-9e6c-a2b4d019fa92",
+          "before": null,
+          "after": [
+            18000,
+            24000
+          ],
+          "missing": "",
+          "reason": "Final duration · 30 seconds. Editing pace · Gentle pace"
+        },
+        {
+          "version": 4,
+          "afterMessage": "70e710bf-4b31-44c7-b3b3-59bb0a576788",
+          "before": [
+            18000,
+            24000
+          ],
+          "after": [
+            24000,
+            30000
+          ],
+          "missing": "",
+          "reason": "Captions added"
+        },
+        {
+          "version": 5,
+          "afterMessage": "0f4a9888-c122-46a5-945d-2c7f2e761005",
+          "before": [
+            24000,
+            30000
+          ],
+          "after": [
+            18000,
+            24000
+          ],
+          "missing": "",
+          "reason": "Captions excluded"
+        },
+        {
+          "version": 6,
+          "afterMessage": "aeab9f61-9755-4fd8-8fc5-4cbf08ac4994",
+          "before": [
+            18000,
+            24000
+          ],
+          "after": [
+            18000,
+            24000
+          ],
+          "missing": "",
+          "reason": "Editing pace · Fast pace"
+        }
+      ],
+      "offer": {
+        "version": 1,
+        "briefVersion": 6,
+        "scope": "30-second exhibition edit. Fast cuts, without captions.",
+        "cents": 27500,
+        "due": "2026-12-11"
+      },
+      "accepted": 1,
+      "acceptedBrief": {
+        "captions": "No captions",
+        "duration": "30 seconds",
+        "pace": "Fast pace"
+      }
+    },
+    "studio": {
+      "run": "7c2879c3-31f1-40f2-a81b-740edf912a2e",
+      "role": "studio",
+      "stage": "accepted",
+      "version": 6,
+      "brief": {
+        "captions": "No captions",
+        "duration": "30 seconds",
+        "pace": "Fast pace"
+      },
+      "shared": [],
+      "costs": [
+        {
+          "version": 2,
+          "afterMessage": "97f4cb32-2ac6-4c2b-ab54-8d9de7507f45",
+          "before": null,
+          "after": null,
+          "missing": "Choose a video duration to estimate the edit.",
+          "reason": "Captions excluded"
+        },
+        {
+          "version": 3,
+          "afterMessage": "344802d6-20d1-474b-9e6c-a2b4d019fa92",
+          "before": null,
+          "after": [
+            18000,
+            24000
+          ],
+          "missing": "",
+          "reason": "Final duration · 30 seconds. Editing pace · Gentle pace"
+        },
+        {
+          "version": 4,
+          "afterMessage": "70e710bf-4b31-44c7-b3b3-59bb0a576788",
+          "before": [
+            18000,
+            24000
+          ],
+          "after": [
+            24000,
+            30000
+          ],
+          "missing": "",
+          "reason": "Captions added"
+        },
+        {
+          "version": 5,
+          "afterMessage": "0f4a9888-c122-46a5-945d-2c7f2e761005",
+          "before": [
+            24000,
+            30000
+          ],
+          "after": [
+            18000,
+            24000
+          ],
+          "missing": "",
+          "reason": "Captions excluded"
+        },
+        {
+          "version": 6,
+          "afterMessage": "aeab9f61-9755-4fd8-8fc5-4cbf08ac4994",
+          "before": [
+            18000,
+            24000
+          ],
+          "after": [
+            18000,
+            24000
+          ],
+          "missing": "",
+          "reason": "Editing pace · Fast pace"
+        }
+      ],
+      "offer": {
+        "version": 1,
+        "briefVersion": 6,
+        "scope": "30-second exhibition edit. Fast cuts, without captions.",
+        "cents": 27500,
+        "due": "2026-12-11"
+      },
+      "accepted": 1,
+      "acceptedBrief": {
+        "captions": "No captions",
+        "duration": "30 seconds",
+        "pace": "Fast pace"
+      }
+    }
+  }
+}

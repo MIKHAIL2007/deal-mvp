@@ -1,0 +1,32 @@
+{
+  "build": "pass",
+  "typecheck": "pass",
+  "domain": {
+    "passed": 15,
+    "failed": 0
+  },
+  "chrome": "158.0.8127.108",
+  "model": "qwen2.5:7b",
+  "groups": [
+    "proposal-motion",
+    "passport",
+    "video-pricing",
+    "participants",
+    "english",
+    "editable-questions",
+    "theme",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "A1",
+    "A2",
+    "A3",
+    "A1-photo",
+    "work-scope"
+  ],
+  "rooms": 74,
+  "fixture": "S4: explicitly selected practice example after simulated 503; retry used live Ollama"
+}

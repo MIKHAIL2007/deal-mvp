@@ -1,0 +1,189 @@
+{
+  "scenario": "edited",
+  "run_id": "a32b7c4d-2e2a-4596-817a-2542e9e6292d",
+  "opening": "Please design our website with a dark theme.",
+  "followUp": null,
+  "passport": {
+    "id": "still",
+    "label": "Gentle animation is welcome"
+  },
+  "shared": [
+    {
+      "id": "still",
+      "label": "Gentle animation is welcome"
+    }
+  ],
+  "before": {
+    "client": {
+      "version": 2,
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only"
+      },
+      "displayed": "Open"
+    },
+    "studio": {
+      "version": 2,
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only"
+      },
+      "displayed": "Open"
+    }
+  },
+  "requests": [
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "undecided",
+                "dark",
+                "light"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "2b642d97-144c-43b0-b23f-8c19d21ecada"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify only the customer's choice for THIS page's overall colour theme in the given message.\ndark = the customer chooses a dark page theme or background;\nlight = the customer chooses a light page theme or background;\nundecided = the customer explicitly leaves the current page theme open;\nunspecified = no current choice, including a habitual preference or the colour of an image, a logo, or a single block.\nReturn the exact label in answer and the supplied message_id."
+          },
+          {
+            "role": "user",
+            "content": "Please design our website with a dark theme."
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"2b642d97-144c-43b0-b23f-8c19d21ecada\"\n}"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "Design only",
+                "Unspecified"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "2b642d97-144c-43b0-b23f-8c19d21ecada"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "What work is the customer commissioning from the studio?\nDesign only = visual design, not development.\nImplementation only = code, HTML/CSS, or building a page from supplied designs.\nDesign and implementation = the customer explicitly asks the studio for both.\nUnspecified = the decision is open or the message only describes materials, page contents, colours or devices.\nSelect an allowed answer and return the supplied message_id."
+          },
+          {
+            "role": "user",
+            "content": "Please design our website with a dark theme."
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"Design only\", \"message_id\": \"2b642d97-144c-43b0-b23f-8c19d21ecada\"}"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "undecided",
+                "no animation",
+                "include animation"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "2b642d97-144c-43b0-b23f-8c19d21ecada"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read a project update and answer ONE multiple-choice reading comprehension question. Ignore profile defaults when choosing the answer. Select the exact English option. Select unspecified if the author does not mention this topic. If they mention the topic but cannot choose, return undecided."
+          },
+          {
+            "role": "user",
+            "content": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"still\",\"label\":\"Gentle animation is welcome\"}],\"previous_question\":null}\nLATEST statement: «Please design our website with a dark theme.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"unspecified\",\"message_id\":\"2b642d97-144c-43b0-b23f-8c19d21ecada\"}"
+      }
+    }
+  ],
+  "mode": "live",
+  "draft": "Please design our website with a dark theme.\nDesign only. Dark theme. No animation."
+}

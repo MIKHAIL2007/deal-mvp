@@ -29,11 +29,39 @@ const contentPhrase = new RegExp(
     ")*",
   "giu",
 );
+const picturedDevice =
+  String.raw`(?:(?:an?|the|dark|light|old|new|open|vintage|black|white)\s+)*` +
+  String.raw`(?:mobile\s+phones?|desktop\s+computers?|laptops?|phones?|smartphones?|mobiles?|desktops?|computers?)\b`;
+const englishContent = new RegExp(
+  String.raw`\b(?:photo(?:graph)?|image|drawing|picture|illustration)\s+of\s+` +
+    picturedDevice +
+    String.raw`(?:\s+(?:and|or)\s+` +
+    picturedDevice +
+    ")*" +
+    String.raw`|\b(?:phone|mobile) number\b`,
+  "giu",
+);
+
+// If the last device modifies a deliverable noun, find where that noun
+// phrase starts. Bare modifiers can share a head ("mobile and desktop layouts").
+function photoEnd(phrase: string, following: string) {
+  if (!/^\s+(?:layout|mockup|version)s?\b/i.test(following))
+    return phrase.length;
+  let end = phrase.length;
+  for (const join of phrase.matchAll(/\s+(?:and|or)\s+/gi)) {
+    const left = phrase.slice(0, join.index);
+    const right = phrase.slice(join.index + join[0].length);
+    if (
+      /^(?:an?|the)\s+/i.test(right) ||
+      /\b(?:phones?|smartphones?|laptops?|computers?)$/i.test(left)
+    )
+      end = join.index;
+  }
+  return end;
+}
 
 export function formatSource(text: string) {
   const content: string[] = [];
-  const englishContent =
-    /\b(?:photo(?:graph)?|image|drawing|picture|illustration)\s+of\s+(?:(?:an?|the|dark|light|old|new|open|vintage|black|white)\s+)*(?:laptops?|phones?|smartphones?|desktops?|computers?)\b|\b(?:phone|mobile) number\b/giu;
   const mask = (phrase: string) => {
     content.push(phrase);
     // Keep source offsets so a cropped quote cannot shed its governing noun.
@@ -41,7 +69,10 @@ export function formatSource(text: string) {
   };
   const layoutText = text
     .replace(contentPhrase, mask)
-    .replace(englishContent, mask);
+    .replace(englishContent, (phrase, offset: number, source: string) => {
+      const end = photoEnd(phrase, source.slice(offset + phrase.length));
+      return mask(phrase.slice(0, end)) + phrase.slice(end);
+    });
   return { layoutText, content };
 }
 
@@ -61,6 +92,8 @@ export function hasLayoutBasis(text: string, d: Device) {
   const target = `(?:${devices[d].source})`;
   const other = devices[d === "phone" ? "desktop" : "phone"].source;
   const list = `(?:(?:${other})\\s*(?:и|или|,|and|or)\\s+)?${target}`;
+  // In "mobile and desktop layouts" the trailing noun governs both conjuncts.
+  const beforeLayout = `${target}(?:\\s+(?:and|и)\\s+(?:${other}))?`;
   const layout = String.raw`(?:макет|верс|формат|вариант|интерфейс|экран|аудитори|пользовател|layout|mockup|version)[\p{L}]*`;
   const destination = String.raw`(?<!\p{L})(?:для|под|на|с|через|for|on)\s+(?:(?:both|the|a|(?:экран|диспле)[\p{L}]*)\s+)?`;
   const link = String.raw`\s*[:—–-]?\s*(?:(?:только|for|both)\s+)*`;
@@ -68,7 +101,7 @@ export function hasLayoutBasis(text: string, d: Device) {
     [
       `${destination}(?:${modifier})*${list}`,
       `${layout}${link}${list}`,
-      String.raw`${target}\s+${layout}`,
+      String.raw`${beforeLayout}\s+${layout}`,
       String.raw`(?<!\p{L})(?:пользуются|используют|предпочитают)\s+${list}`,
     ].join("|"),
     "iu",

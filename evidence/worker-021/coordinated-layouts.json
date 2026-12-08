@@ -1,0 +1,1947 @@
+[
+  {
+    "run_id": "022013f7-c8b0-4879-83a9-2c9df206ab96",
+    "input": "Please include both mobile and desktop layouts.",
+    "message_id": "be1a26f3-50cf-4f54-bac8-920906d3526b",
+    "request_id": "f50d311d-f9a0-4580-a63b-7cc78d332612",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "Please include both [mobile] and desktop layouts.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"be1a26f3-50cf-4f54-bac8-920906d3526b\"\n}"
+      },
+      "desktop": {
+        "prompt": "Please include both mobile and [desktop] layouts.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"be1a26f3-50cf-4f54-bac8-920906d3526b\"}"
+      },
+      "calls": [
+        {
+          "prompt": "Please include both mobile and desktop layouts.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"be1a26f3-50cf-4f54-bac8-920906d3526b\" }"
+        },
+        {
+          "prompt": "Please include both mobile and desktop layouts.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"be1a26f3-50cf-4f54-bac8-920906d3526b\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Please include both mobile and desktop layouts.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"be1a26f3-50cf-4f54-bac8-920906d3526b\" }"
+        },
+        {
+          "prompt": "Please include both [mobile] and desktop layouts.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"be1a26f3-50cf-4f54-bac8-920906d3526b\"\n}"
+        },
+        {
+          "prompt": "Please include both mobile and [desktop] layouts.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"requested layout\", \"message_id\": \"be1a26f3-50cf-4f54-bac8-920906d3526b\"}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Mobile and desktop layouts",
+        "quote": "Please include both mobile and desktop layouts."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nMobile and desktop layouts\nPlease include both mobile and desktop layouts.\nEstimate preview\nPending → €200–€300\n\nLayouts · Mobile and desktop layouts\n\nApply to brief\nDismiss",
+    "quotes": [
+      "Please include both mobile and desktop layouts."
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      }
+    }
+  },
+  {
+    "run_id": "215758a7-17c7-4450-a5d0-5afdd5477194",
+    "input": "Please include both mobile and desktop layouts",
+    "message_id": "3e8a7319-8b0d-431a-9a65-cc1681f9e8b5",
+    "request_id": "60959707-a4b8-455f-8158-62ac28c8f448",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "Please include both [mobile] and desktop layouts",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"3e8a7319-8b0d-431a-9a65-cc1681f9e8b5\"\n}"
+      },
+      "desktop": {
+        "prompt": "Please include both mobile and [desktop] layouts",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"3e8a7319-8b0d-431a-9a65-cc1681f9e8b5\"}"
+      },
+      "calls": [
+        {
+          "prompt": "Please include both mobile and desktop layouts",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"3e8a7319-8b0d-431a-9a65-cc1681f9e8b5\" }"
+        },
+        {
+          "prompt": "Please include both mobile and desktop layouts",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"3e8a7319-8b0d-431a-9a65-cc1681f9e8b5\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Please include both mobile and desktop layouts»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"3e8a7319-8b0d-431a-9a65-cc1681f9e8b5\" }"
+        },
+        {
+          "prompt": "Please include both [mobile] and desktop layouts",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"3e8a7319-8b0d-431a-9a65-cc1681f9e8b5\"\n}"
+        },
+        {
+          "prompt": "Please include both mobile and [desktop] layouts",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"requested layout\", \"message_id\": \"3e8a7319-8b0d-431a-9a65-cc1681f9e8b5\"}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Mobile and desktop layouts",
+        "quote": "Please include both mobile and desktop layouts"
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nMobile and desktop layouts\nPlease include both mobile and desktop layouts\nEstimate preview\nPending → €200–€300\n\nLayouts · Mobile and desktop layouts\n\nApply to brief\nDismiss",
+    "quotes": [
+      "Please include both mobile and desktop layouts"
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      }
+    }
+  },
+  {
+    "run_id": "70e5e28c-289d-46d0-9a1d-b9759c431d35",
+    "input": "Please include both desktop and mobile layouts.",
+    "message_id": "547195b2-17de-430a-8203-3fd77eb863cc",
+    "request_id": "0bb89a5b-a9e8-4bc2-93c1-0018caad1e84",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "Please include both desktop and [mobile] layouts.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"547195b2-17de-430a-8203-3fd77eb863cc\"\n}"
+      },
+      "desktop": {
+        "prompt": "Please include both [desktop] and mobile layouts.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"547195b2-17de-430a-8203-3fd77eb863cc\"\n}"
+      },
+      "calls": [
+        {
+          "prompt": "Please include both desktop and mobile layouts.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"547195b2-17de-430a-8203-3fd77eb863cc\" }"
+        },
+        {
+          "prompt": "Please include both desktop and mobile layouts.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"547195b2-17de-430a-8203-3fd77eb863cc\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Please include both desktop and mobile layouts.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"547195b2-17de-430a-8203-3fd77eb863cc\" }"
+        },
+        {
+          "prompt": "Please include both desktop and [mobile] layouts.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"547195b2-17de-430a-8203-3fd77eb863cc\"\n}"
+        },
+        {
+          "prompt": "Please include both [desktop] and mobile layouts.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"547195b2-17de-430a-8203-3fd77eb863cc\"\n}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Mobile and desktop layouts",
+        "quote": "Please include both desktop and mobile layouts."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nMobile and desktop layouts\nPlease include both desktop and mobile layouts.\nEstimate preview\nPending → €200–€300\n\nLayouts · Mobile and desktop layouts\n\nApply to brief\nDismiss",
+    "quotes": [
+      "Please include both desktop and mobile layouts."
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      }
+    }
+  },
+  {
+    "run_id": "db116d38-4daa-48c5-bd7d-f7234389eba0",
+    "input": "We need mobile and desktop versions of the landing page.",
+    "message_id": "5ed8c09e-d1a7-4103-979b-f3d6a1ba2a15",
+    "request_id": "98c7e23f-1588-4792-988f-4b04eba47fa2",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "We need [mobile] and desktop versions of the landing page.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"5ed8c09e-d1a7-4103-979b-f3d6a1ba2a15\"\n}"
+      },
+      "desktop": {
+        "prompt": "We need mobile and [desktop] versions of the landing page.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"5ed8c09e-d1a7-4103-979b-f3d6a1ba2a15\"\n}"
+      },
+      "calls": [
+        {
+          "prompt": "We need mobile and desktop versions of the landing page.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"5ed8c09e-d1a7-4103-979b-f3d6a1ba2a15\" }"
+        },
+        {
+          "prompt": "We need mobile and desktop versions of the landing page.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"5ed8c09e-d1a7-4103-979b-f3d6a1ba2a15\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «We need mobile and desktop versions of the landing page.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"5ed8c09e-d1a7-4103-979b-f3d6a1ba2a15\" }"
+        },
+        {
+          "prompt": "We need [mobile] and desktop versions of the landing page.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"5ed8c09e-d1a7-4103-979b-f3d6a1ba2a15\"\n}"
+        },
+        {
+          "prompt": "We need mobile and [desktop] versions of the landing page.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"5ed8c09e-d1a7-4103-979b-f3d6a1ba2a15\"\n}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Mobile and desktop layouts",
+        "quote": "We need mobile and desktop versions of the landing page."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nMobile and desktop layouts\nWe need mobile and desktop versions of the landing page.\nEstimate preview\nPending → €200–€300\n\nLayouts · Mobile and desktop layouts\n\nApply to brief\nDismiss",
+    "quotes": [
+      "We need mobile and desktop versions of the landing page."
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      }
+    }
+  },
+  {
+    "run_id": "0eaf11d2-7065-485a-896d-5f40905d2f50",
+    "input": "We need layouts for both mobile and desktop.",
+    "message_id": "d7ac7404-aa80-45c4-b9a7-b66e9f8f75e1",
+    "request_id": "c2dae313-86b5-4ebb-b48d-027d910b164c",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "We need layouts for both [mobile] and desktop.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"d7ac7404-aa80-45c4-b9a7-b66e9f8f75e1\"\n}"
+      },
+      "desktop": {
+        "prompt": "We need layouts for both mobile and [desktop].",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"d7ac7404-aa80-45c4-b9a7-b66e9f8f75e1\"\n}"
+      },
+      "calls": [
+        {
+          "prompt": "We need layouts for both mobile and desktop.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"d7ac7404-aa80-45c4-b9a7-b66e9f8f75e1\" }"
+        },
+        {
+          "prompt": "We need layouts for both mobile and desktop.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design and implementation\", \"message_id\": \"d7ac7404-aa80-45c4-b9a7-b66e9f8f75e1\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «We need layouts for both mobile and desktop.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"d7ac7404-aa80-45c4-b9a7-b66e9f8f75e1\" }"
+        },
+        {
+          "prompt": "We need layouts for both [mobile] and desktop.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"d7ac7404-aa80-45c4-b9a7-b66e9f8f75e1\"\n}"
+        },
+        {
+          "prompt": "We need layouts for both mobile and [desktop].",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"d7ac7404-aa80-45c4-b9a7-b66e9f8f75e1\"\n}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Mobile and desktop layouts",
+        "quote": "We need layouts for both mobile and desktop."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nMobile and desktop layouts\nWe need layouts for both mobile and desktop.\nEstimate preview\nPending → €200–€300\n\nLayouts · Mobile and desktop layouts\n\nApply to brief\nDismiss",
+    "quotes": [
+      "We need layouts for both mobile and desktop."
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      }
+    }
+  },
+  {
+    "run_id": "3e04b7b3-cd99-4b34-beab-43a2a5f35eb6",
+    "input": "Please include the mobile layout only.",
+    "message_id": "16622bf7-2769-4d66-ae9a-dd7b993aaf9c",
+    "request_id": "20d38422-b6ae-45a5-b4dd-fdb2d45065ca",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "Please include the [mobile] layout only.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"16622bf7-2769-4d66-ae9a-dd7b993aaf9c\"}"
+      },
+      "desktop": null,
+      "calls": [
+        {
+          "prompt": "Please include the mobile layout only.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"16622bf7-2769-4d66-ae9a-dd7b993aaf9c\" }"
+        },
+        {
+          "prompt": "Please include the mobile layout only.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"16622bf7-2769-4d66-ae9a-dd7b993aaf9c\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Please include the mobile layout only.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"16622bf7-2769-4d66-ae9a-dd7b993aaf9c\" }"
+        },
+        {
+          "prompt": "Please include the [mobile] layout only.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"requested layout\", \"message_id\": \"16622bf7-2769-4d66-ae9a-dd7b993aaf9c\"}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Mobile layout",
+        "quote": "Please include the mobile layout only."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nMobile layout\nPlease include the mobile layout only.\nEstimate preview\nPending → €150\n\nLayouts · Mobile layout\n\nApply to brief\nDismiss",
+    "quotes": [
+      "Please include the mobile layout only."
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile layout"
+        },
+        "displayed": "Mobile layout"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile layout"
+        },
+        "displayed": "Mobile layout"
+      }
+    }
+  },
+  {
+    "run_id": "d0cd4086-9af2-4afb-a676-b4d630cf9e4b",
+    "input": "Please include the desktop layout only.",
+    "message_id": "10316a80-0d51-4057-a262-3d0ebf0eacce",
+    "request_id": "bf1141d2-e6e1-468b-a3ce-0877d9f95d11",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": null,
+      "desktop": {
+        "prompt": "Please include the [desktop] layout only.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"10316a80-0d51-4057-a262-3d0ebf0eacce\"}"
+      },
+      "calls": [
+        {
+          "prompt": "Please include the desktop layout only.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"10316a80-0d51-4057-a262-3d0ebf0eacce\" }"
+        },
+        {
+          "prompt": "Please include the desktop layout only.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"10316a80-0d51-4057-a262-3d0ebf0eacce\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Please include the desktop layout only.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\":\"unspecified\",\"message_id\":\"10316a80-0d51-4057-a262-3d0ebf0eacce\"}"
+        },
+        {
+          "prompt": "Please include the [desktop] layout only.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"requested layout\", \"message_id\": \"10316a80-0d51-4057-a262-3d0ebf0eacce\"}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Desktop layout",
+        "quote": "Please include the desktop layout only."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nDesktop layout\nPlease include the desktop layout only.\nEstimate preview\nPending → Pending\n\nLayouts · Desktop layout\n\nThe studio needs to quote this scope individually.\n\nApply to brief\nDismiss",
+    "quotes": [
+      "Please include the desktop layout only."
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Desktop layout"
+        },
+        "displayed": "Desktop layout"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Desktop layout"
+        },
+        "displayed": "Desktop layout"
+      }
+    }
+  },
+  {
+    "run_id": "dceca0fb-0845-4889-bb8d-f1122999d746",
+    "input": "We haven't decided whether we need mobile or desktop layouts.",
+    "message_id": "5611c15a-81bb-4714-a795-3f44a2d4d399",
+    "request_id": "f39545f3-f643-4d06-83dd-ecd4d34d0607",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "We haven't decided whether we need [mobile] or desktop layouts.",
+        "basis": false,
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"undecided\", \"message_id\": \"5611c15a-81bb-4714-a795-3f44a2d4d399\"}"
+      },
+      "desktop": {
+        "prompt": "We haven't decided whether we need mobile or [desktop] layouts.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"undecided\", \"message_id\": \"5611c15a-81bb-4714-a795-3f44a2d4d399\"}"
+      },
+      "calls": [
+        {
+          "prompt": "We haven't decided whether we need mobile or desktop layouts.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"undecided\", \"message_id\": \"5611c15a-81bb-4714-a795-3f44a2d4d399\" }"
+        },
+        {
+          "prompt": "We haven't decided whether we need mobile or desktop layouts.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Unspecified\", \"message_id\": \"5611c15a-81bb-4714-a795-3f44a2d4d399\"}"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «We haven't decided whether we need mobile or desktop layouts.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"5611c15a-81bb-4714-a795-3f44a2d4d399\" }"
+        },
+        {
+          "prompt": "We haven't decided whether we need [mobile] or desktop layouts.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"undecided\", \"message_id\": \"5611c15a-81bb-4714-a795-3f44a2d4d399\"}"
+        },
+        {
+          "prompt": "We haven't decided whether we need mobile or [desktop] layouts.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"undecided\", \"message_id\": \"5611c15a-81bb-4714-a795-3f44a2d4d399\"}"
+        }
+      ]
+    },
+    "changes": [],
+    "question": "Do you need mobile layouts, desktop layouts, or both?",
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "quotes": [],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    }
+  },
+  {
+    "run_id": "c46a49bd-a399-4a2f-a293-b588c30a33b8",
+    "input": "Please include a photo of a phone and a desktop computer in the header.",
+    "message_id": "efde6da8-9ffc-42b0-a8e4-da412d31467d",
+    "request_id": "88db4252-6a5f-4943-b6fb-941169fea2fc",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "photo of a [phone] and a desktop computer",
+        "basis": false,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"efde6da8-9ffc-42b0-a8e4-da412d31467d\"\n}"
+      },
+      "desktop": {
+        "prompt": "photo of a phone and a [desktop] [computer]",
+        "basis": false,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"efde6da8-9ffc-42b0-a8e4-da412d31467d\"\n}"
+      },
+      "calls": [
+        {
+          "prompt": "Please include a photo of a phone and a desktop computer in the header.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"efde6da8-9ffc-42b0-a8e4-da412d31467d\" }"
+        },
+        {
+          "prompt": "Please include a photo of a phone and a desktop computer in the header.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"efde6da8-9ffc-42b0-a8e4-da412d31467d\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Please include a photo of a phone and a desktop computer in the header.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"efde6da8-9ffc-42b0-a8e4-da412d31467d\" }"
+        },
+        {
+          "prompt": "photo of a [phone] and a desktop computer",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"efde6da8-9ffc-42b0-a8e4-da412d31467d\"\n}"
+        },
+        {
+          "prompt": "photo of a phone and a [desktop] [computer]",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"efde6da8-9ffc-42b0-a8e4-da412d31467d\"\n}"
+        }
+      ]
+    },
+    "changes": [],
+    "question": "Do you need mobile layouts, desktop layouts, or both?",
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "quotes": [],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    }
+  },
+  {
+    "run_id": "a5eda61b-1492-4b18-b9af-1b9b650e528c",
+    "input": "For the desktop layout, include a photo of a mobile phone.",
+    "message_id": "8ab78b87-8e87-4859-be3e-ae15cf074b7d",
+    "request_id": "98d9a424-990d-4edc-b01e-735f3ec76bab",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "photo of a [mobile] [phone]",
+        "basis": false,
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"8ab78b87-8e87-4859-be3e-ae15cf074b7d\"}"
+      },
+      "desktop": {
+        "prompt": "For the [desktop] layout, include a «…» .",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"8ab78b87-8e87-4859-be3e-ae15cf074b7d\"\n}"
+      },
+      "calls": [
+        {
+          "prompt": "For the desktop layout, include a photo of a mobile phone.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"8ab78b87-8e87-4859-be3e-ae15cf074b7d\" }"
+        },
+        {
+          "prompt": "For the desktop layout, include a photo of a mobile phone.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"8ab78b87-8e87-4859-be3e-ae15cf074b7d\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «For the desktop layout, include a photo of a mobile phone.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"8ab78b87-8e87-4859-be3e-ae15cf074b7d\" }"
+        },
+        {
+          "prompt": "photo of a [mobile] [phone]",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"requested layout\", \"message_id\": \"8ab78b87-8e87-4859-be3e-ae15cf074b7d\"}"
+        },
+        {
+          "prompt": "For the [desktop] layout, include a «…» .",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"8ab78b87-8e87-4859-be3e-ae15cf074b7d\"\n}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Desktop layout",
+        "quote": "For the desktop layout, include a photo of a mobile phone."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nDesktop layout\nFor the desktop layout, include a photo of a mobile phone.\nEstimate preview\nPending → Pending\n\nLayouts · Desktop layout\n\nThe studio needs to quote this scope individually.\n\nApply to brief\nDismiss",
+    "quotes": [
+      "For the desktop layout, include a photo of a mobile phone."
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Desktop layout"
+        },
+        "displayed": "Desktop layout"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Desktop layout"
+        },
+        "displayed": "Desktop layout"
+      }
+    }
+  },
+  {
+    "run_id": "ca1c79ce-0f8a-43c7-85c2-72addcc52865",
+    "input": "Please include the desktop layout only.",
+    "message_id": "ca36e9bd-a623-424f-9d2c-89207f266a1d",
+    "request_id": "b0eb9b64-c0bd-4664-bfce-f356535e7181",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": null,
+      "desktop": {
+        "prompt": "Please include the [desktop] layout only.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"ca36e9bd-a623-424f-9d2c-89207f266a1d\"}"
+      },
+      "calls": [
+        {
+          "prompt": "Please include the desktop layout only.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"ca36e9bd-a623-424f-9d2c-89207f266a1d\" }"
+        },
+        {
+          "prompt": "Please include the desktop layout only.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"ca36e9bd-a623-424f-9d2c-89207f266a1d\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Please include the desktop layout only.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\":\"unspecified\",\"message_id\":\"ca36e9bd-a623-424f-9d2c-89207f266a1d\"}"
+        },
+        {
+          "prompt": "Please include the [desktop] layout only.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"requested layout\", \"message_id\": \"ca36e9bd-a623-424f-9d2c-89207f266a1d\"}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Desktop layout",
+        "quote": "Please include the desktop layout only."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nDesktop layout\nPlease include the desktop layout only.\nEstimate preview\nPending → Pending\n\nLayouts · Desktop layout\n\nThe studio needs to quote this scope individually.\n\nApply to brief\nDismiss",
+    "quotes": [
+      "Please include the desktop layout only."
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only"
+        },
+        "displayed": "Open"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Desktop layout"
+        },
+        "displayed": "Desktop layout"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Desktop layout"
+        },
+        "displayed": "Desktop layout"
+      }
+    }
+  },
+  {
+    "run_id": "ca1c79ce-0f8a-43c7-85c2-72addcc52865",
+    "input": "Please add a mobile layout as well.",
+    "message_id": "46e81156-9b18-4806-babb-1602e373da11",
+    "request_id": "5cd08594-8ddf-4511-828e-68414f33a4df",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "Please add a [mobile] layout as well.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"46e81156-9b18-4806-babb-1602e373da11\"\n}"
+      },
+      "desktop": null,
+      "calls": [
+        {
+          "prompt": "Please add a mobile layout as well.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"46e81156-9b18-4806-babb-1602e373da11\" }"
+        },
+        {
+          "prompt": "Please add a mobile layout as well.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"46e81156-9b18-4806-babb-1602e373da11\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Please add a mobile layout as well.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"46e81156-9b18-4806-babb-1602e373da11\"}"
+        },
+        {
+          "prompt": "Please add a [mobile] layout as well.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"46e81156-9b18-4806-babb-1602e373da11\"\n}"
+        },
+        {
+          "prompt": "Background (reference only): {\"brief\":{\"theme\":\"Dark\",\"work\":\"Design only\",\"formats\":\"Desktop layout\"},\"preferences\":[{\"id\":\"still\",\"label\":\"No animation\"}],\"previous_question\":null}\nLATEST statement: «Please add a mobile layout as well.»\nQuestion about the LATEST statement: How should this NEW request change the confirmed layouts? Expressing addition keeps the current layout. An exclusive choice replaces it.\nOptions: add alongside the current layout OR replace with the named layout only OR undecided",
+          "options": [
+            "add alongside the current layout",
+            "replace with the named layout only",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\":\"add alongside the current layout\",\"message_id\":\"46e81156-9b18-4806-babb-1602e373da11\"}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Mobile and desktop layouts",
+        "quote": "Please add a mobile layout as well."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nMobile and desktop layouts\nPlease add a mobile layout as well.\nEstimate preview\nPending → €200–€300\n\nLayouts · Mobile and desktop layouts\n\nApply to brief\nDismiss",
+    "quotes": [
+      "Please add a mobile layout as well."
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Desktop layout"
+        },
+        "displayed": "Desktop layout"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Desktop layout"
+        },
+        "displayed": "Desktop layout"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Desktop layout"
+        },
+        "displayed": "Desktop layout"
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Desktop layout"
+        },
+        "displayed": "Desktop layout"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 4,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      },
+      "studio": {
+        "version": 4,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      }
+    }
+  },
+  {
+    "run_id": "ca1c79ce-0f8a-43c7-85c2-72addcc52865",
+    "input": "Drop the desktop layout. Keep only the mobile layout.",
+    "message_id": "45e07e34-8bc7-4718-970a-a3e95e081b8d",
+    "request_id": "c28c6c48-4f12-41d3-9529-d02148eaf280",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "replies": {
+      "phone": {
+        "prompt": "Keep only the [mobile] layout.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"45e07e34-8bc7-4718-970a-a3e95e081b8d\"\n}"
+      },
+      "desktop": {
+        "prompt": "Drop the [desktop] layout.",
+        "basis": true,
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"excluded layout\", \"message_id\": \"45e07e34-8bc7-4718-970a-a3e95e081b8d\"}"
+      },
+      "calls": [
+        {
+          "prompt": "Drop the desktop layout. Keep only the mobile layout.",
+          "options": [
+            "unspecified",
+            "undecided",
+            "dark",
+            "light"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\", \"message_id\": \"45e07e34-8bc7-4718-970a-a3e95e081b8d\" }"
+        },
+        {
+          "prompt": "Drop the desktop layout. Keep only the mobile layout.",
+          "options": [
+            "Design only",
+            "Design and implementation",
+            "Implementation only",
+            "Unspecified"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"45e07e34-8bc7-4718-970a-a3e95e081b8d\" }"
+        },
+        {
+          "prompt": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Drop the desktop layout. Keep only the mobile layout.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+          "options": [
+            "unspecified",
+            "undecided",
+            "no animation",
+            "include animation"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"unspecified\",\"message_id\": \"45e07e34-8bc7-4718-970a-a3e95e081b8d\" }"
+        },
+        {
+          "prompt": "Keep only the [mobile] layout.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"requested layout\",\n  \"message_id\": \"45e07e34-8bc7-4718-970a-a3e95e081b8d\"\n}"
+        },
+        {
+          "prompt": "Drop the [desktop] layout.",
+          "options": [
+            "requested layout",
+            "excluded layout",
+            "page content",
+            "unspecified",
+            "undecided"
+          ],
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"excluded layout\", \"message_id\": \"45e07e34-8bc7-4718-970a-a3e95e081b8d\"}"
+        }
+      ]
+    },
+    "changes": [
+      {
+        "field": "formats",
+        "value": "Mobile layout",
+        "quote": "Drop the desktop layout. Keep only the mobile layout."
+      }
+    ],
+    "question": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nLayouts\nMobile layout\nDrop the desktop layout. Keep only the mobile layout.\nEstimate preview\n€200–€300 → €150\n\nLayouts · Mobile layout\n\nApply to brief\nDismiss",
+    "quotes": [
+      "Drop the desktop layout. Keep only the mobile layout."
+    ],
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ],
+    "before": {
+      "client": {
+        "version": 4,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      },
+      "studio": {
+        "version": 4,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      }
+    },
+    "pending": {
+      "client": {
+        "version": 4,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      },
+      "studio": {
+        "version": 4,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        },
+        "displayed": "Mobile and desktop layouts"
+      }
+    },
+    "afterReload": {
+      "client": {
+        "version": 5,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile layout"
+        },
+        "displayed": "Mobile layout"
+      },
+      "studio": {
+        "version": 5,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile layout"
+        },
+        "displayed": "Mobile layout"
+      }
+    }
+  }
+]

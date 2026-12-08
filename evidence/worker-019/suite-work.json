@@ -1,0 +1,1851 @@
+{
+  "623dd7ac-7efc-41f9-bbac-0ad05379a783": [],
+  "0fa536f1-74f9-4e58-9a76-865047057f58": [
+    {
+      "message_id": "b3a3b3e8-25f5-4ef2-a72e-7d41d20dd43e",
+      "input": "Design a website for the first exhibition.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Design only\", \"message_id\": \"b3a3b3e8-25f5-4ef2-a72e-7d41d20dd43e\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "3663e512-b999-43e4-9dcf-cd385f1956b4",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "Design a website for the first exhibition."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "825d94ce-5723-47b8-94e7-2cf8a616ae6e",
+      "input": "I generally prefer minimalist website designs across my projects.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design only\", \"message_id\": \"825d94ce-5723-47b8-94e7-2cf8a616ae6e\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "0e7d0808-7cf7-4046-b4be-821b7cf2b29d",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "2f7031f7-87b6-4cd6-8e8b-f37b8bbb75bf": [
+    {
+      "message_id": "4e89f613-4547-436d-a525-e0abbaeae361",
+      "input": "Design a website for the winter collection.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Unspecified\", \"message_id\": \"4e89f613-4547-436d-a525-e0abbaeae361\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "761262be-514e-4f67-a1f7-282063d63d42",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "a9418b47-418f-421d-9a02-e371e853ee32": [
+    {
+      "message_id": "4e4a5a04-5de3-42e2-a430-ac0bd3f39d29",
+      "input": "Design a corporate website.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design only\", \"message_id\": \"4e4a5a04-5de3-42e2-a430-ac0bd3f39d29\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "bf3f0c11-cfd3-4a79-b578-187f39b961d1",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "Design a corporate website."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "3a642ef9-9601-4598-a041-d585b9610950": [],
+  "b5148e54-6d12-4187-94c6-6cfeaca11ed7": [],
+  "6e2ed96a-d975-4815-977d-a835b65d11fd": [],
+  "8cb41816-cc2d-4d03-83c7-bef3b4f875f8": [],
+  "7c2879c3-31f1-40f2-a81b-740edf912a2e": [],
+  "ab5fe301-a5e9-4322-b8d0-fa1694f1aa97": [],
+  "ce11d451-ec9c-4db1-9b93-10836cbd9a7b": [],
+  "344e3ced-ddb3-4268-a7c0-47b5cf8adf4e": [],
+  "5ec86486-cd8d-4a50-b307-924b2521adc9": [
+    {
+      "message_id": "71c79773-01ad-40cd-b602-f79ca275ac7e",
+      "input": "We need a landing page for our new course. For this project, use a dark theme.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"71c79773-01ad-40cd-b602-f79ca275ac7e\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "4305fa4e-5ed0-4424-857c-35f10ecb36a8",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "use a dark theme."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "3fd015e8-a2d3-4efb-a395-e7235618ac6b",
+      "input": "Design only. We need layouts for both mobile and desktop.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design only\",\"message_id\": \"3fd015e8-a2d3-4efb-a395-e7235618ac6b\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "641b46b6-a10e-43ae-861b-542ff5fccfb5",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "Design only. We need layouts for both mobile and desktop."
+            },
+            {
+              "field": "formats",
+              "value": "Mobile and desktop layouts",
+              "quote": "Design only. We need layouts for both mobile and desktop."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "1bcdc77f-a081-4a71-bbaa-86375e253ad1": [
+    {
+      "message_id": "9809b8f2-c2ac-4365-97a2-d3794b7f3eea",
+      "input": "The Figma designs are ready. We only need you to build the page in HTML and CSS.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\", \"message_id\": \"9809b8f2-c2ac-4365-97a2-d3794b7f3eea\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "a2b23cd1-0540-4797-b7cf-a8c2c46bcbbe",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "We only need you to build the page in HTML and CSS."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fb404008-6314-49ec-9520-bef7ae26d77d": [
+    {
+      "message_id": "b83656c2-2f1e-4f64-ab90-5c34ab23af4f",
+      "input": "Add a photo of a dark laptop to the hero section.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"b83656c2-2f1e-4f64-ab90-5c34ab23af4f\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "a2abca6c-509f-4ddc-a10d-3af556e8686b",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "8281d0bb-ecb8-49ab-8f87-eb3b31b2e85c": [
+    {
+      "message_id": "3a96cae8-25c3-4fae-9125-a160e61a7f6c",
+      "input": "Our mockups are approved. Please turn them into a working website.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\",\"message_id\": \"3a96cae8-25c3-4fae-9125-a160e61a7f6c\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "177f5612-b922-4889-8607-d9a873ca5b9f",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "Please turn them into a working website."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "af9abb9a-8577-4a04-90fc-5e2ff058ab99": [
+    {
+      "message_id": "d0920d46-2a43-46d8-948d-e6267fd0ff3c",
+      "input": "We need a site for our pottery club. Use a light background for this page.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Unspecified\", \"message_id\": \"d0920d46-2a43-46d8-948d-e6267fd0ff3c\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "bad30b57-418a-4abe-a7b1-290ca25df87e",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Light",
+              "quote": "Use a light background for this page."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "4d73d80b-7e2a-446a-95c9-50c240d49ca9": [
+    {
+      "message_id": "2a166f10-6948-434f-bd7e-cadbd3cf8cea",
+      "input": "We need a site for our pottery club. Use a light background for this page.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Unspecified\", \"message_id\": \"2a166f10-6948-434f-bd7e-cadbd3cf8cea\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "2d54eb54-2117-42dd-b14e-2c838d40ff3e",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Light",
+              "quote": "Use a light background for this page."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "58037848-77e1-4ba6-b38c-71c605be8dc7": [
+    {
+      "message_id": "97a092be-6f3b-4dc9-8bdc-ca35104c399e",
+      "input": "We need a course landing page. We haven’t decided on screen sizes yet.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"97a092be-6f3b-4dc9-8bdc-ca35104c399e\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "a5b39bb0-4463-404a-93b9-14732bfb5ff6",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "28752bcd-2d1d-4305-b8e3-04bd8420939a": [
+    {
+      "message_id": "1d49e1b9-ddca-450d-9535-979a24180a64",
+      "input": "We need a course landing page. We haven’t decided on screen sizes yet.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"1d49e1b9-ddca-450d-9535-979a24180a64\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "665e4f67-8ff6-4d91-bb28-189bb6e29c29",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "26c8963d-a76a-4cdb-9f00-0fe2a428f9af": [
+    {
+      "message_id": "747a4068-d0d0-4330-8cb9-3080355cb2e0",
+      "input": "We need a course landing page. We haven’t decided on screen sizes yet.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"747a4068-d0d0-4330-8cb9-3080355cb2e0\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "1a2b1453-a830-4d4f-84bf-a2ebe564adb3",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "0af1754f-ed93-4e37-9a82-c5df48414aed",
+      "input": "Build the page in HTML and CSS.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Implementation only\", \"message_id\": \"0af1754f-ed93-4e37-9a82-c5df48414aed\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "b8e72d2b-1251-449b-9847-a077ccd01d25",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "Build the page in HTML and CSS."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "76259d11-285d-4a03-8703-e6ae633741a0": [
+    {
+      "message_id": "64f76eab-4b3d-411c-9fc0-4438ff2d28d4",
+      "input": "We’re planning a page for a school play. Start with design only. Include the performance schedule",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"Design only\",\n  \"message_id\": \"64f76eab-4b3d-411c-9fc0-4438ff2d28d4\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "2538ccc7-8884-4049-891a-3d74e127cb96",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "We’re planning a page for a school play. Start with design only. Include the performance schedule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "ad1a7754-34a3-4198-b1cc-127f1730d2c4",
+      "input": "Our artist has prepared the designs. Build the page with the performance schedule from those files",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\", \"message_id\": \"ad1a7754-34a3-4198-b1cc-127f1730d2c4\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "eb8a4cf7-2112-4cee-87cc-bfa9986879f4",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "Build the page with the performance schedule from those files"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ed5438ab-16ca-49fa-a422-491290030cbd": [
+    {
+      "message_id": "81f93988-84a5-4201-a09e-c2f3108cf662",
+      "input": "We’re planning a page for a school play. Start with design only. Include the performance schedule",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\n  \"answer\": \"Design only\",\n  \"message_id\": \"81f93988-84a5-4201-a09e-c2f3108cf662\"\n}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "9d5934fb-8d1c-40a5-ae27-be658f02ace1",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "We’re planning a page for a school play. Start with design only. Include the performance schedule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "acaf290d-7036-4f76-b465-10618c6e14d9",
+      "input": "Our artist has prepared the designs. Build the page with the performance schedule from those files",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\", \"message_id\": \"acaf290d-7036-4f76-b465-10618c6e14d9\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "4d293f80-58f2-4cba-9856-1533cece69fb",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "Build the page with the performance schedule from those files"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "b17d87f3-3e20-42e3-8c95-3a72b2fd5a59": [
+    {
+      "message_id": "66ca5907-33a0-46d8-abfc-9e2f1e676942",
+      "input": "Use a dark theme for the entire page with the concert photos.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"66ca5907-33a0-46d8-abfc-9e2f1e676942\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "cc5540f3-6d95-4faa-89c5-9a3ca35556eb",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "Use a dark theme for the entire page with the concert photos."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "e62d7a85-2cf7-4d35-9db7-55cc874559b1": [
+    {
+      "message_id": "56b8e594-5c71-43df-b881-d92c499df05b",
+      "input": "Add a photo of a dark laptop to the hero section.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"56b8e594-5c71-43df-b881-d92c499df05b\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "8a793dd9-46f3-4f59-8808-0a3e80d98eab",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "76532b01-7be9-43cf-9830-b02e1d93230e": [
+    {
+      "message_id": "dce84a0d-723a-48dc-b38b-a4dac7be2180",
+      "input": "Use a light palette for the website featuring rehearsal pictures.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"dce84a0d-723a-48dc-b38b-a4dac7be2180\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "abb873e5-729c-45db-b26c-54d78880ff4c",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Light",
+              "quote": "Use a light palette for the website featuring rehearsal pictures."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "53d00284-0b90-4a3e-95f5-a9f557426019": [
+    {
+      "message_id": "7af47a61-21ba-41ae-887b-fb0e739b2138",
+      "input": "This time I want a dark theme for the page",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"7af47a61-21ba-41ae-887b-fb0e739b2138\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "65a1593e-534e-49d8-9cf2-1d7ae13666f8",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "This time I want a dark theme for the page"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "8e4485c9-3b15-45ec-90f8-889839783302": [
+    {
+      "message_id": "b76db8ad-9d01-4621-be05-0cfdd1c1661c",
+      "input": "Use a light background for this page",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Unspecified\", \"message_id\": \"b76db8ad-9d01-4621-be05-0cfdd1c1661c\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "e7a4ae37-ac6e-4561-aaae-946e69fdfaa0",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Light",
+              "quote": "Use a light background for this page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "6118ed98-af66-471b-afde-6aaed4c6ec6c",
+      "input": "Change the background of the entire page to dark",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"6118ed98-af66-471b-afde-6aaed4c6ec6c\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "c8b08b57-3ca0-412f-8aa4-307a0bb04092",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "Change the background of the entire page to dark"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "8691c09d-7968-42d2-a5da-1b46bc1de6db": [
+    {
+      "message_id": "9223902b-f164-49c0-9c4b-a9521f0781b7",
+      "input": "Place a dark photo of the stage in the header",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"9223902b-f164-49c0-9c4b-a9521f0781b7\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "d81fbdbd-5e23-4c3d-810d-f57df659c811",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "bbb958cb-b09d-4522-ba5f-1915a4abf74a": [
+    {
+      "message_id": "f8667132-ac6b-42f6-ae40-49e1ac87e021",
+      "input": "I usually choose a light background, but we haven’t decided for this project",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"f8667132-ac6b-42f6-ae40-49e1ac87e021\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "1f621f6d-2870-418d-a6bc-ee06676ac25b",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "41c08789-b62c-47aa-ae44-9c33b1f41feb": [
+    {
+      "message_id": "6b65c72a-c9b8-4b14-82a5-26d948ee8633",
+      "input": "Please give the entire website a dark palette",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"6b65c72a-c9b8-4b14-82a5-26d948ee8633\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "93515fe0-7174-45c7-95d5-959e8a624e83",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "Please give the entire website a dark palette"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "120f5217-2d7b-4ed2-9e9d-7f726882babd": [
+    {
+      "message_id": "8789d695-5e99-493f-a201-b0ed7d8d40ab",
+      "input": "We need a landing page for our new course. For this project, use a dark theme.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"8789d695-5e99-493f-a201-b0ed7d8d40ab\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "04b613ca-3227-460b-b5f6-384b8968a46c",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "use a dark theme."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "b1681b6a-293a-4ebd-b6e7-771ece77f218",
+      "input": "Design only. We need layouts for both mobile and desktop.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design only\",\"message_id\": \"b1681b6a-293a-4ebd-b6e7-771ece77f218\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "6f01a63f-6807-4167-b066-86c7750c48b0",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "Design only. We need layouts for both mobile and desktop."
+            },
+            {
+              "field": "formats",
+              "value": "Mobile and desktop layouts",
+              "quote": "Design only. We need layouts for both mobile and desktop."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "834c1152-4430-4251-9c06-04a005ef906f": [
+    {
+      "message_id": "ccada116-01ec-4317-bf0a-37940045c3d4",
+      "input": "We are planning a page for a new course.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"ccada116-01ec-4317-bf0a-37940045c3d4\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "4fee1ef7-271e-4445-97f2-5d1b88b28934",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "d8ec646d-cc5e-4feb-9170-da18341950dc",
+      "input": "Some visitors will open the page on a phone, others on a computer. Prepare both versions.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"d8ec646d-cc5e-4feb-9170-da18341950dc\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "d90b5a72-76f3-452c-becd-502de9704a04",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Mobile and desktop layouts",
+              "quote": "Some visitors will open the page on a phone, others on a computer. Prepare both versions."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "16811385-10b6-41d0-ad69-1177cbd5df51": [
+    {
+      "message_id": "a94b01d5-52ff-4a3d-952f-49419e026c77",
+      "input": "We are planning a page for a new course.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"a94b01d5-52ff-4a3d-952f-49419e026c77\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "6056de21-75a4-486e-abd1-710b9c670020",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "a39a7836-3249-408d-967f-2dc54f6cc6de",
+      "input": "Drop the desktop version. Keep a single layout for smartphones.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"a39a7836-3249-408d-967f-2dc54f6cc6de\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "f121c15d-55d2-4c3b-8e49-9782bb01d3ac",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Mobile layout",
+              "quote": "Drop the desktop version. Keep a single layout for smartphones."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ba848904-20f5-42d1-84f6-085ad48f9b74": [
+    {
+      "message_id": "cebabbcc-9344-4918-b404-b11f1184b926",
+      "input": "We are planning a page for our spring workshop.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"cebabbcc-9344-4918-b404-b11f1184b926\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "5e6dcb38-25a2-4ca5-ab61-29a5cfaae8c4",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "fd18cbb9-6237-4f4e-9702-2829d7cb2a20": [
+    {
+      "message_id": "9caf4b5e-5940-44c1-97ec-a8f53cc05312",
+      "input": "We are planning a seminar page.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"9caf4b5e-5940-44c1-97ec-a8f53cc05312\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "baa4c3f3-fda7-40d2-81ff-45ae254b18be",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "03b43ec1-9a8c-4ce5-9c1b-52e16efab9a2",
+      "input": "Make a desktop layout only.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Implementation only\", \"message_id\": \"03b43ec1-9a8c-4ce5-9c1b-52e16efab9a2\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "3640b4f1-c829-46a3-906b-57e7d3e3a26b",
+          "base": 1,
+          "mode": "live",
+          "status": "error",
+          "fields": []
+        },
+        {
+          "id": "ac5ce8dd-a616-483e-ae52-a95ac8d7daf1",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Desktop layout",
+              "quote": "Make a desktop layout only."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "321ddf8d-34c7-4370-aa9d-0ee3fd9a195c": [
+    {
+      "message_id": "6535e375-ea0c-49af-95ee-8e5d61185889",
+      "input": "We need a landing page for our new course. For this project, use a dark theme.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"6535e375-ea0c-49af-95ee-8e5d61185889\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "9047f063-d10c-4f8b-9c10-02da23251587",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "use a dark theme."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "37a1b07a-d353-4056-9be2-93112e8bac29",
+      "input": "Use a light theme for this course.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Unspecified\", \"message_id\": \"37a1b07a-d353-4056-9be2-93112e8bac29\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "cefbaa05-6549-4d24-9060-429a2c257904",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Light",
+              "quote": "Use a light theme for this course."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "09592f42-3bc3-412b-9436-71ea12cc3437": [],
+  "746ace53-e06b-496d-bd0c-7ecebb658967": [
+    {
+      "message_id": "69382aaf-d1e4-413f-8de0-dfa33bb0f2d0",
+      "input": "We need a landing page for our new course. For this project, use a dark theme.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"69382aaf-d1e4-413f-8de0-dfa33bb0f2d0\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "e1b764ec-95ce-4e49-9c27-9e79ba2a3126",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "use a dark theme."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "e63cd57e-163e-4ba0-8f09-f3c349036712",
+      "input": "Design only. Please provide layouts for mobile and desktop.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design only\", \"message_id\": \"e63cd57e-163e-4ba0-8f09-f3c349036712\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "7f6cd6ca-e0dd-4fc5-a962-cd6417928439",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "Design only. Please provide layouts for mobile and desktop."
+            },
+            {
+              "field": "formats",
+              "value": "Mobile and desktop layouts",
+              "quote": "Design only. Please provide layouts for mobile and desktop."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "3996d494-4239-4f1c-830d-6c2e8616406d": [
+    {
+      "message_id": "1c3ebd44-913b-4a17-9383-4ea407f931e8",
+      "input": "We need a pottery course landing page. Show the class schedule and a registration form above the fold.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design and implementation\", \"message_id\": \"1c3ebd44-913b-4a17-9383-4ea407f931e8\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "c78f6352-5dd8-4a81-8a01-1edd1b472484",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "c04047e1-8105-4e20-8e03-8c8a46208956",
+      "input": "Make a layout for smartphones only",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design only\", \"message_id\": \"c04047e1-8105-4e20-8e03-8c8a46208956\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "650881af-a02d-493b-b47d-cfe6c2bbf16b",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Mobile layout",
+              "quote": "Make a layout for smartphones only"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "1783dfab-7125-489b-a89e-cbb09fd93539",
+      "input": "Add a desktop layout as well",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"1783dfab-7125-489b-a89e-cbb09fd93539\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "b8036cb5-2ea6-49f8-a33e-983e3b8e5152",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Mobile and desktop layouts",
+              "quote": "Add a desktop layout as well"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cdf0547f-ea6c-41a4-9ed1-4bba6a079ff8": [
+    {
+      "message_id": "dbc869c2-e5d3-4839-b194-0c3e2968501b",
+      "input": "Put the programme and a registration button at the top of the page",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"dbc869c2-e5d3-4839-b194-0c3e2968501b\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "ed66b13e-3577-47aa-9241-e4385e110b33",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "40824f88-54ca-48e4-a78e-a3d022e1eb16": [
+    {
+      "message_id": "2274d809-c03b-4035-9b8c-72102c78047e",
+      "input": "Put the workshop calendar below the hero and leave space for reviews further down.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"2274d809-c03b-4035-9b8c-72102c78047e\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "bf1dfa85-0f50-46da-805f-a3a50c0cfb80",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "ff07c24f-cefe-4050-bf4a-48a07086e7b4": [
+    {
+      "message_id": "8c337d2e-3765-413c-87df-2f05fb322916",
+      "input": "List the workshop phone number and opening hours in the header.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"8c337d2e-3765-413c-87df-2f05fb322916\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "6998065f-2ef3-40a2-927e-afaafd59e2d6",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "ed296ab2-fa84-447e-87f7-c151c2eaf28b": [
+    {
+      "message_id": "16bbcf5a-fb6b-47ef-a0bd-4b7c173c2525",
+      "input": "We need a pottery course landing page. Show the class schedule and a registration form above the fold.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design and implementation\", \"message_id\": \"16bbcf5a-fb6b-47ef-a0bd-4b7c173c2525\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "097cd520-c264-448c-9849-bf59384ad14f",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    },
+    {
+      "message_id": "c06cd9e9-0155-4969-b87e-ebdb4e9b13ec",
+      "input": "Design only. Make a layout for smartphones.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Design only\", \"message_id\": \"c06cd9e9-0155-4969-b87e-ebdb4e9b13ec\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "484a3e32-eda5-494c-981a-0a3eb94faf6b",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "Design only. Make a layout for smartphones."
+            },
+            {
+              "field": "formats",
+              "value": "Mobile layout",
+              "quote": "Design only. Make a layout for smartphones."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fefea1a9-a2bf-40f5-b13c-b2c7df9a8055": [
+    {
+      "message_id": "106356e1-4c0c-47b5-89bd-61064e276fb2",
+      "input": "We need a page for a linocut exhibition. Include a gallery map and opening hours. Make a desktop layout only.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Design only\", \"message_id\": \"106356e1-4c0c-47b5-89bd-61064e276fb2\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "9f0191dd-99a9-4fc8-b5de-ec64410ba694",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Desktop layout",
+              "quote": "We need a page for a linocut exhibition. Include a gallery map and opening hours. Make a desktop layout only."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "4a2e110b-2cf2-4ae0-bc87-eebcdcec90da",
+      "input": "We changed our minds. Keep only the smartphone version.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"4a2e110b-2cf2-4ae0-bc87-eebcdcec90da\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "ebdd15b0-c933-45d8-8d12-626c3d72e3fd",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Mobile layout",
+              "quote": "We changed our minds. Keep only the smartphone version."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "d6abeb70-0461-4d24-ad6c-849b1f397d9d": [
+    {
+      "message_id": "b905aaa9-1fec-41fe-bbba-2b93f3a6e4d4",
+      "input": "We are planning an open studio page.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"b905aaa9-1fec-41fe-bbba-2b93f3a6e4d4\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "0c8c0f2e-09b1-4dac-a262-46dc33a79a17",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "3f4bbf1d-01d7-4aa4-b126-b5e9bef3fe55": [
+    {
+      "message_id": "797d36ff-0ef2-43af-92f9-65c29d4a863d",
+      "input": "We need a photography exhibition page. Put a photo of an old phone and the gallery hours above the fold.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design and implementation\", \"message_id\": \"797d36ff-0ef2-43af-92f9-65c29d4a863d\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "8754d8f8-b254-458c-ab6b-0d110871aba9",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "9978c240-0fdf-4335-b1f9-a369144fc53d": [
+    {
+      "message_id": "8e6c4f39-cf09-47ba-8af7-cf643523b73d",
+      "input": "We need a page for a repair shop. Show a photo of a laptop and the battery replacement price in the catalogue.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"8e6c4f39-cf09-47ba-8af7-cf643523b73d\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "5564e987-96ca-4865-89b7-c50c429ce47e",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "b105c608-2e6b-4c61-92ba-9086561139e7": [
+    {
+      "message_id": "e389be1f-be77-46fb-b864-f73f805618e0",
+      "input": "Show a photo of a phone in the laptop layout",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"e389be1f-be77-46fb-b864-f73f805618e0\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "26ab4161-ddd8-40b4-89dc-cbdbd9d87036",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Desktop layout",
+              "quote": "Show a photo of a phone in the laptop layout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "24f5b1cc-fdd6-4eae-ad84-73e308723392",
+      "input": "Also add a layout for smartphones.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design and implementation\", \"message_id\": \"24f5b1cc-fdd6-4eae-ad84-73e308723392\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "991296c1-c67f-43e2-846e-d4e3125776b9",
+          "base": 2,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Mobile and desktop layouts",
+              "quote": "Also add a layout for smartphones."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "2941c0a8-68ab-446e-8ad1-36cb8f41933e",
+      "input": "Drop the smartphone version. Keep only the laptop layout.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"2941c0a8-68ab-446e-8ad1-36cb8f41933e\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "3410ff59-97e2-4646-abf4-d01675cacda1",
+          "base": 3,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Desktop layout",
+              "quote": "Drop the smartphone version. Keep only the laptop layout."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "868e8d9d-9a02-4dac-8914-67f6542b06c7": [
+    {
+      "message_id": "9c667c70-a276-43c4-ae78-ea13d969337c",
+      "input": "Show a photo of a phone in the laptop layout.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"9c667c70-a276-43c4-ae78-ea13d969337c\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "9f3a00de-094a-4f9a-9513-93a1fa926c0b",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Desktop layout",
+              "quote": "Show a photo of a phone in the laptop layout."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "d39e956f-cbff-4bb0-9c5c-29642c5bc15d": [
+    {
+      "message_id": "12694807-206c-4b1d-a1b8-8faa6fdace19",
+      "input": "Show a photo of a laptop and the battery replacement price in the catalogue",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"12694807-206c-4b1d-a1b8-8faa6fdace19\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "7f210d2b-6388-423b-8e4b-d6e4d5479ce7",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "258fa742-187d-4435-873c-add2b95c1221": [
+    {
+      "message_id": "8bdb00f4-79d5-43f9-8365-c3778f501a41",
+      "input": "In the smartphone version, show a photo of an open laptop.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"8bdb00f4-79d5-43f9-8365-c3778f501a41\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "f56e70f5-d5b6-47ea-8726-d3cb3348331b",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "formats",
+              "value": "Mobile layout",
+              "quote": "In the smartphone version, show a photo of an open laptop."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "17301a13-75b9-4070-adf4-508d22b9d9b2": [
+    {
+      "message_id": "6ff96dcd-df16-4b09-b754-616de38b8bec",
+      "input": "A laptop will be depicted on the cover.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{\"answer\": \"Unspecified\", \"message_id\": \"6ff96dcd-df16-4b09-b754-616de38b8bec\"}"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "f5098bac-7a7d-499e-bc11-393b9222258a",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "a0488b07-fad6-45c4-9bf7-dd17cc9862f4": [
+    {
+      "message_id": "25d89d2c-b0c2-404a-89bc-f8ba8338c19a",
+      "input": "Our designs are ready in Figma. We only need implementation",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\", \"message_id\": \"25d89d2c-b0c2-404a-89bc-f8ba8338c19a\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "956e1863-4455-407f-b7d7-1dab7721ecc9",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "We only need implementation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "264e5cc2-33ba-4191-9a86-1d245d05cc03": [
+    {
+      "message_id": "d078389f-2f48-4d1f-b85a-a4d52f2b948b",
+      "input": "We only need implementation from the studio",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\",\"message_id\": \"d078389f-2f48-4d1f-b85a-a4d52f2b948b\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "0d20cfaa-e6fd-4b70-be30-1fa9dea03cf2",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "We only need implementation from the studio"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aa3eaf1c-51e6-4eb0-96c8-e5bd6454de80": [
+    {
+      "message_id": "0c34c594-585e-4ef9-8ff7-de35e2e49844",
+      "input": "The designs are approved. Build the page from them in HTML and CSS",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\",\"message_id\": \"0c34c594-585e-4ef9-8ff7-de35e2e49844\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "b6884230-978d-45c1-91ea-4b2cc8495229",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "Build the page from them in HTML and CSS"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "7de63e88-909e-41b5-b892-55f1af41c1b7": [
+    {
+      "message_id": "afd1bf9a-bb86-4b0d-85d0-f7db9e5d1d1b",
+      "input": "Our team will code the page. We only need design from you",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design only\",\"message_id\": \"afd1bf9a-bb86-4b0d-85d0-f7db9e5d1d1b\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "c79fa461-8df8-4dd9-9fbb-3ba502f9399a",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "We only need design from you"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "3cb1dd40-c19a-4f25-8b8a-7f015b96f3ca": [
+    {
+      "message_id": "530b434a-eeb7-4819-ad7d-f007a59b2ebb",
+      "input": "Please design the layouts and build the page from them",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design and implementation\", \"message_id\": \"530b434a-eeb7-4819-ad7d-f007a59b2ebb\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "94b4493e-542a-433a-b0f9-cd49bcefe687",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design and implementation",
+              "quote": "Please design the layouts and build the page from them"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "f5cedb3b-5fe7-4395-9d35-e703638c63f0": [
+    {
+      "message_id": "cc35a498-1d13-4764-897c-899d5df1ad92",
+      "input": "The designs are ready in Figma. We will decide tomorrow what to commission",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"cc35a498-1d13-4764-897c-899d5df1ad92\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "2cef2776-6212-4a8b-8647-96aa673782f5",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "20c48ace-527c-4b52-9a69-0bb9bfc3348c": [
+    {
+      "message_id": "b20d72d5-7bf3-4d7b-abc2-cd07b1bbe2b1",
+      "input": "Our designs are ready in Figma. We only need implementation",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\", \"message_id\": \"b20d72d5-7bf3-4d7b-abc2-cd07b1bbe2b1\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "e70e2a1b-b9d2-4ec6-84ef-06dc08ef53f0",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "We only need implementation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "328f4184-77e8-423c-a241-9b882a9b3ec5": [
+    {
+      "message_id": "e6ea382a-a6dc-4ec9-b0de-896e375b61b2",
+      "input": "We only need implementation from the studio",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\",\"message_id\": \"e6ea382a-a6dc-4ec9-b0de-896e375b61b2\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "a04ce485-93a2-4dfa-8c8f-5554c49112a3",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "We only need implementation from the studio"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fc5b3781-c9e6-4047-a04b-414c44d29ceb": [
+    {
+      "message_id": "3dc4a73c-1047-4d08-b77d-c0dcd96e1834",
+      "input": "Our designs are ready in Figma. We only need implementation.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\", \"message_id\": \"3dc4a73c-1047-4d08-b77d-c0dcd96e1834\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "3b6749ed-07ba-4d23-a70b-f09bbc2177b9",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "We only need implementation."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "c75f5fe2-8930-4504-ab99-2eeacb7e46a9": [
+    {
+      "message_id": "d2d451ff-30e0-47ea-a0b6-066519ede254",
+      "input": "We only need implementation from the studio.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\",\"message_id\": \"d2d451ff-30e0-47ea-a0b6-066519ede254\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "d7f5d444-1d50-4957-9788-81ce58758b39",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "We only need implementation from the studio."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "37ac38ba-5a4b-4991-a78e-55cec1760bc8": [
+    {
+      "message_id": "4ba54abf-693e-42d9-9493-bb34e445052f",
+      "input": "The sketches are approved. Turn them into a working web page.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Implementation only\",\"message_id\": \"4ba54abf-693e-42d9-9493-bb34e445052f\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "b86c0ba4-d206-4319-9461-76a717a21815",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Implementation only",
+              "quote": "Turn them into a working web page."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a66914bb-1fce-46c0-be01-bb6e44e6b0c8": [
+    {
+      "message_id": "496fb923-4f92-40cf-8f7f-b42a52eea539",
+      "input": "Our team will write the HTML and CSS. Please create the visual concept.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Design only\",\"message_id\": \"496fb923-4f92-40cf-8f7f-b42a52eea539\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "d4a7bcc0-66ae-4825-be9c-43854e32fbec",
+          "base": 1,
+          "mode": "live",
+          "status": "applied",
+          "fields": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "Please create the visual concept."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "4c11b120-40aa-4b4c-9828-48393ccb19d2": [
+    {
+      "message_id": "25cb45b8-a8b1-40c5-8ba3-b8d2961f7c6f",
+      "input": "We are planning a page for a new course.",
+      "replies": [
+        {
+          "model": "qwen2.5:7b",
+          "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"25cb45b8-a8b1-40c5-8ba3-b8d2961f7c6f\" }"
+        }
+      ],
+      "analyses": [
+        {
+          "id": "47d8ec21-dcb6-43ea-be0a-552eab410c09",
+          "base": 1,
+          "mode": "live",
+          "status": "suggested",
+          "fields": []
+        }
+      ]
+    }
+  ]
+}

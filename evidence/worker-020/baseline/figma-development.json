@@ -1,0 +1,38 @@
+{
+  "run_id": "2c71ea11-0987-42ec-9303-46c487cf92b3",
+  "input": "The Figma designs are ready. We only need you to build the page in HTML and CSS.",
+  "analysis_id": "4c40a1a8-8e7d-4515-8b4e-4e6d80d5b9c1",
+  "mode": "live",
+  "model": "qwen2.5:7b",
+  "replies": [
+    {
+      "input": "The Figma designs are ready. We only need you to build the page in HTML and CSS.",
+      "model": "qwen2.5:7b",
+      "content": "{ \"answer\": \"unspecified\", \"message_id\": \"3e0b88f4-d5a6-42a0-8afe-e8bc1a0c4a61\" }"
+    },
+    {
+      "input": "Client message: The Figma designs are ready. We only need you to build the page in HTML and CSS.\nClassify the studio assignment: We only need you to build the page in HTML and CSS.",
+      "model": "qwen2.5:7b",
+      "content": "{ \"answer\": \"Implementation only\", \"message_id\": \"3e0b88f4-d5a6-42a0-8afe-e8bc1a0c4a61\" }"
+    },
+    {
+      "input": "{\"previous_question\":null,\"latest_statement\":\"The Figma designs are ready. We only need you to build the page in HTML and CSS.\"}",
+      "model": "qwen2.5:7b",
+      "content": "{ \"answer\": \"no animation\",\"message_id\": \"3e0b88f4-d5a6-42a0-8afe-e8bc1a0c4a61\" }"
+    }
+  ],
+  "fields": [
+    {
+      "field": "work",
+      "value": "Implementation only",
+      "quote": "We only need you to build the page in HTML and CSS."
+    },
+    {
+      "field": "motion",
+      "value": "No animation",
+      "quote": "The Figma designs are ready. We only need you to build the page in HTML and CSS."
+    }
+  ],
+  "studioQuestion": "",
+  "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nAnimation\nNo animation\nWe only need you to build the page in HTML and CSS.\nThe Figma designs are ready. We only need you to build the page in HTML and CSS.\nEstimate preview\nPending → Pending\n\nScope of work · Implementation only. Animation · No animation\n\nConfirm layouts to estimate the page.\n\nApply to brief\nDismiss"
+}

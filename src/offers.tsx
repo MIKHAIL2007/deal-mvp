@@ -1,3 +1,4 @@
+import { clients } from "../shared/projects";
 import { useState } from "react";
 import {
   BookOpen,
@@ -47,6 +48,12 @@ export function Estimate({ v, all = false }: { v: View; all?: boolean }) {
             <summary>
               {all ? "Past projects and hours" : "Estimate details"}
             </summary>
+            {!all && !!s.extraHours && (
+              <p>
+                Current duration and captions add {s.extraHours} h to each
+                reference edit.
+              </p>
+            )}
             {(all ? s.examples : s.matches).map((ex) => (
               <div key={ex.title}>
                 <strong>{ex.title}</strong>
@@ -73,12 +80,17 @@ export function defaultTerms(v: View): Terms {
     (a) =>
       a.status === "applied" || (a.status === "suggested" && !a.changes.length),
   );
+  const sharedNoAnimation = v.shared.some(({ label }) =>
+    /^(?:no animation|без анимации)\.?$/iu.test(label.trim()),
+  );
   const conditions = [
+    b.duration,
+    b.captions,
+    b.pace,
     b.work,
     b.formats,
     b.theme && b.theme + " theme",
-    b.motion ||
-      (v.shared.some((p) => p.id === "still") ? "No animation" : null),
+    b.motion || (sharedNoAnimation ? "No animation" : null),
   ].filter(Boolean);
   // After a confirmed revision the original wording is a source for the
   // editor. Bulk copying it back could reinstate a superseded requirement.
@@ -295,7 +307,8 @@ export function OfferCard({
         {v.accepted ? (
           <div className="success">
             <CheckCheck size={17} />
-            Anna accepted version {o.version}
+            {clients[v.participants?.clientId ?? "anna"]} accepted version{" "}
+            {o.version}
           </div>
         ) : v.role === "client" ? (
           <button
@@ -307,7 +320,9 @@ export function OfferCard({
             Accept proposal
           </button>
         ) : (
-          <p className="help">Waiting for Anna to review</p>
+          <p className="help">
+            Waiting for {clients[v.participants?.clientId ?? "anna"]} to review
+          </p>
         )}
       </div>
     </section>

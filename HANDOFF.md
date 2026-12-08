@@ -1,3 +1,406 @@
+# Deal · Передача 022 · 8 декабря 2026
+
+Просьба о фотографии телефона и десктопном макете дала одну правку **Layouts → Desktop layout**. До подтверждения у Анны и Forma был бриф v2 с открытым форматом. После **Apply to brief** и обновления обе роли увидели v3 с десктопным макетом. Анна приняла предложение за **€280**, версия предложения 1. [Открыть принятый заказ](http://127.0.0.1:4173/?run=48d5dad7-1a6a-4bd3-aeb1-16ea9cd7c318&role=client) · [Накопительный патч 022](patches/022-deal-photo-and-layout.patch)
+
+## Воспроизведение на 021
+
+Перед изменениями все 871 файл сверены с принятой поставкой 021. Git-дерево `59db874f1152b1f5767f1efc4d56b7ef0088fc05`. Выполнены два новых заказа в Chrome с живой Ollama `qwen2.5:7b`. В каждом Анна передала только **No animation** и подтвердила реплику `Please design our website with a dark theme.` Перед следующим сообщением обе роли показывали Design only, Dark, Layouts Open и Animation Open.
+
+| Реплика на 021 | Фрагмент, который сервер отнёс к фото | Ответ Ollama по телефону / компьютеру | Карточка и состояние после обновления | run_id и данные |
+| --- | --- | --- | --- | --- |
+| Please deliver two separate files: a photo of a phone and a desktop layout for our homepage. | `photo of a phone and a desktop` | requested layout / requested layout | Пустая карточка, вопрос студии. v2 Open | [6203a2e7-ee89-4d84-8c7f-617f498bdf37](http://127.0.0.1:4173/?run=6203a2e7-ee89-4d84-8c7f-617f498bdf37&role=client) · [JSON](evidence/worker-022/baseline/baseline-0.json) |
+| Please deliver two separate files: a photo of a laptop and a mobile layout for our homepage. | `photo of a laptop and a mobile` | requested layout / page content | Пустая карточка, вопрос студии. v2 Open | [116528ac-5099-48e6-b33b-a3d8ee8406b5](http://127.0.0.1:4173/?run=116528ac-5099-48e6-b33b-a3d8ee8406b5&role=client) · [JSON](evidence/worker-022/baseline/baseline-1.json) |
+
+Сервер 021 включал второе устройство в описание фотографии. Для проверки макета оставалось отдельное слово `layout`. Поэтому даже ответ модели `requested layout` терял основание, и студия получала вопрос `Do you need mobile layouts, desktop layouts, or both?` Новая доменная проверка упала на 021 при сравнении границы фотографии. Остальные 16 прошли. [Результат доменной регрессии](evidence/worker-022/baseline/domain-test.json)
+
+## Правило 022
+
+Если после ряда устройств стоит `layout`, `mockup` или `version`, разбор ищет начало отдельной именной группы. В сочетании `a phone and a desktop layout` слово `phone` завершает описание физического объекта, а `a desktop layout` называет второй результат. В сочетании `a phone and a desktop computer` оба устройства остаются внутри фотографии. Сохранилась и форма с общим существительным, например `mobile and desktop layouts`. Слова `two separate files` для решения не требуются.
+
+`formatSource` закрывает только найденный фрагмент, оставляя столько же символов. Свободный текст справа и его смещения сохраняются. Ollama по-прежнему классифицирует каждое упомянутое устройство отдельно. Сервер присваивает роль `page content`, если все упоминания устройства попали в описание фотографии. Для правки брифа он проверяет текст вне фотографии в полном сообщении и в цитате через то же правило. Доменные тесты проверяют в том числе несколько объектов на фото, макет без повторного артикля, смещения после эмодзи и попытку обосновать макет цитатой только о фотографии. [server/formats.ts](server/formats.ts) · [tests/domain.test.ts](tests/domain.test.ts)
+
+## Девять независимых заказов
+
+Все реплики отправлены в Chrome в личных веб-заказах Anna → Forma после того же вступления и подтверждения брифа v2. Таблица показывает ответ Ollama для каждого устройства. Стрелка в колонке устройства обозначает коррекцию сервером. В колонке брифа приведено фактическое состояние после обновления клиента и студии. В положительных случаях в карточке была ровно одна правка `formats`, без дополнительного вопроса, с полной исходной репликой в цитате.
+
+| Точная реплика клиента | Фрагмент фотографии | Телефон · модель и сервер | Компьютер · модель и сервер | Результат у обеих ролей | run_id |
+| --- | --- | --- | --- | --- | --- |
+| Please deliver two separate files: a photo of a phone and a desktop layout for our homepage. | photo of a phone | requested layout → page content | requested layout | v3 · Desktop layout | [48d5dad7-1a6a-4bd3-aeb1-16ea9cd7c318](http://127.0.0.1:4173/?run=48d5dad7-1a6a-4bd3-aeb1-16ea9cd7c318&role=client) |
+| Please deliver two separate files: a photo of a laptop and a mobile layout for our homepage. | photo of a laptop | requested layout | requested layout → page content | v3 · Mobile layout | [0e692f30-e39e-4c06-bff8-a9f40501f527](http://127.0.0.1:4173/?run=0e692f30-e39e-4c06-bff8-a9f40501f527&role=client) |
+| Please include a photo of a phone and a desktop mockup for the homepage. | photo of a phone | requested layout → page content | requested layout | v3 · Desktop layout | [6a4eaac0-1153-413c-a37b-6df9e7be3271](http://127.0.0.1:4173/?run=6a4eaac0-1153-413c-a37b-6df9e7be3271&role=client) |
+| For the desktop layout, include a photo of a mobile phone. | photo of a mobile phone | requested layout → page content | requested layout | v3 · Desktop layout | [e9a9c51b-6d49-418c-91a1-e90506d79763](http://127.0.0.1:4173/?run=e9a9c51b-6d49-418c-91a1-e90506d79763&role=client) |
+| Please include a photo of a phone and a desktop computer in the header. | photo of a phone and a desktop computer | requested layout → page content | requested layout → page content | v2 · Open | [21b4c318-074b-4a7d-9b14-88ec64b111a2](http://127.0.0.1:4173/?run=21b4c318-074b-4a7d-9b14-88ec64b111a2&role=client) |
+| Please include both mobile and desktop layouts. | — | requested layout | requested layout | v3 · Mobile and desktop layouts | [8c158c10-1546-4bd0-bef6-7571e4b69e65](http://127.0.0.1:4173/?run=8c158c10-1546-4bd0-bef6-7571e4b69e65&role=client) |
+| Please include both desktop and mobile layouts. | — | requested layout | requested layout | v3 · Mobile and desktop layouts | [da6d645b-e991-41f3-9fc2-99308ad1e4f4](http://127.0.0.1:4173/?run=da6d645b-e991-41f3-9fc2-99308ad1e4f4&role=client) |
+| We need mobile and desktop versions of the landing page. | — | requested layout | requested layout | v3 · Mobile and desktop layouts | [7f21e25d-0d37-447f-9f43-edbc54a1a643](http://127.0.0.1:4173/?run=7f21e25d-0d37-447f-9f43-edbc54a1a643&role=client) |
+| We haven't decided whether we need mobile or desktop layouts. | — | undecided | undecided | v2 · Open | [d26b4bcb-148a-48df-95ea-852638d1a3d7](http://127.0.0.1:4173/?run=d26b4bcb-148a-48df-95ea-852638d1a3d7&role=client) |
+
+В файле наблюдений `source.content` содержит дословно выделенные фрагменты, а `source.layoutText` сохраняет весь остальной текст и заполнители с исходной длиной. В `replies.phone` и `replies.desktop` сохранены реальный вход классификатора, тело ответа Ollama с `message_id`, присутствие устройства в тексте макета и наличие текстового основания. Поля `changes`, `question`, `card` и `quotes` показывают результат Deal. Состояния записаны до отправки, в ожидании решения и после обновления. [Дословные ответы и состояния всех заказов](evidence/worker-022/photo-and-layout.json)
+
+## Принятое предложение
+
+В заказе `48d5dad7-1a6a-4bd3-aeb1-16ea9cd7c318` сервер выделил только `photo of a phone`. Компьютер сохранил основание в `a desktop layout for our homepage`. После подтверждения обе роли увидели v3 с Desktop layout, Design only и Dark. Поле Animation осталось открытым, а переданное No animation сохранилось среди пожеланий. В Proposal менеджер ввёл €280 и отправил автоматически составленный Scope. Обе роли после принятия и обновления показали версию 1 по брифу v3 со следующим текстом.
+
+```text
+Design only. Desktop layout. Dark theme. No animation.
+```
+
+[Карточка до подтверждения](evidence/worker-022/photo-layout-pending.png) · [Принятая версия у Анны](evidence/worker-022/photo-layout-accepted.png) · [Условия обеих ролей](evidence/worker-022/photo-layout-offer.json)
+
+## Запуск и повтор
+
+На этом Mac использованы установленный Google Chrome и локальная Ollama `qwen2.5:7b`. При запущенной Ollama команды из корня проекта открывают [Deal](http://127.0.0.1:4173).
+
+```sh
+ollama list
+npm ci
+npm run build
+npm start
+```
+
+Начать независимый заказ можно через **New order → Set up project**. Для повтора новой группы и чтения следа принятого заказа выполните в другом терминале.
+
+```sh
+npm run test:ui -- photo-and-layout
+npm run --silent trace -- 48d5dad7-1a6a-4bd3-aeb1-16ea9cd7c318
+```
+
+## Результаты проверок
+
+`npm run check` и `npm run build` прошли. `npm test` — **17/17**. Полный `npm run test:ui` — **20/20 групп Chrome**, 114 комнат вместе со стартовыми. `coordinated-layouts` повторил 13 разборов в 11 заказах, включая добавление и замену формата. `A1-photo` повторил проверки роли изображённого устройства. Учебная карточка в S4 проверена отдельно от живого повтора после ответа прокси 503. [Результаты проверок](evidence/worker-022/checks.json) · [Все run_id](evidence/worker-022/runs.json)
+
+| Сценарий | Ввод | Фактический результат | run_id |
+| --- | --- | --- | --- |
+| S1 | Design only. We need layouts for both mobile and desktop. | Предложены оба поля. Оценка €200–300, принята версия 1 за €275. | [939995f8-f351-42fc-b0e9-6508e4e7b97d](http://127.0.0.1:4173/?run=939995f8-f351-42fc-b0e9-6508e4e7b97d&role=client) |
+| S2 | Some visitors will open the page on a phone, others on a computer. Prepare both versions. / Drop the desktop version. Keep a single layout for smartphones. | В первом заказе подтверждены оба макета. Во втором предложен Mobile layout, после обновления обе роли остались на v1. | [6782ccd4-4dec-48f0-81d8-ad3928cb8ec6](http://127.0.0.1:4173/?run=6782ccd4-4dec-48f0-81d8-ad3928cb8ec6&role=client)<br>[beec1f12-fc20-49ff-9de5-6a640be526bb](http://127.0.0.1:4173/?run=beec1f12-fc20-49ff-9de5-6a640be526bb&role=client) |
+| S3 | We are planning a page for our spring workshop. Выбрано No animation. | Студия и исходящий запрос общего помощника получили разрешённое обобщение. Закрытые источники и пожелание о светлом фоне отсутствуют. | [be5e6802-dd23-4b31-88a6-5bd8dd1eccee](http://127.0.0.1:4173/?run=be5e6802-dd23-4b31-88a6-5bd8dd1eccee&role=client) |
+| S4 | Make a desktop layout only. Ответ прокси 503, затем повтор. | Ошибка показана в Chrome, отдельный пример помечен Practice example. Повтор живого вызова предложил Desktop layout. Бриф прежний. | [52be591d-3e09-4cd8-adaa-bfd999367eaa](http://127.0.0.1:4173/?run=52be591d-3e09-4cd8-adaa-bfd999367eaa&role=client) |
+| S5 | Use a light theme for this course. Затем попытка подтвердить устаревшую подсказку. Предложения €210 и €225. | Конфликты версий отклонены. Повтор принятия версии 2 дал одну запись. Новый независимый заказ пуст. | [d917550c-c2a5-4cf7-b709-36fd1829fc56](http://127.0.0.1:4173/?run=d917550c-c2a5-4cf7-b709-36fd1829fc56&role=client)<br>[2f087ce7-d275-4df6-a0f5-dede2dd98b60](http://127.0.0.1:4173/?run=2f087ce7-d275-4df6-a0f5-dede2dd98b60&role=client) |
+| S6 | Design only. Please provide layouts for mobile and desktop. | Макеты синхронизировались в одиночной вкладке и обеих панелях показа. Предложение €260 видно в обеих ролях. Проверена ширина 390 px. | [1a738662-3741-4d13-94ab-05f95e65e821](http://127.0.0.1:4173/?run=1a738662-3741-4d13-94ab-05f95e65e821&role=client) |
+
+Другие пройденные группы — `photo-and-layout`, `coordinated-layouts`, `proposal-motion`, `passport`, `video-pricing`, `participants`, `english`, `editable-questions`, `theme`, `A1`, `A2`, `A3`, `A1-photo`, `work-scope`. След каждого заказа читается через `npm run --silent trace -- <run_id>`.
+
+## Передача
+
+Правка рабочего кода находится в [server/formats.ts](server/formats.ts). Две матрицы фраз используют общую проверку карточек, согласия, состояния обеих ролей и принятия. Новый сценарий включён в полный набор. [tests/coordinated-layouts.ts](tests/coordinated-layouts.ts) · [tests/scenarios.ts](tests/scenarios.ts) · [Команды запуска и применения](README.md)
+
+Накопительный патч проверен применением с `git apply --index --check` и `git apply --index` на чистой базе `5394783`. Сверены список файлов, их байты, исполняемые биты и итоговое Git-дерево. На восстановленной копии повторены сборка, доменные тесты, чтение архивных JSONL и новый браузерный сценарий с живой моделью. В проверенных девяти фразах расхождений с ожидаемыми карточками не осталось. Ссылки на заказы используют локальную SQLite этого Mac, а JSONL и снимки входят в патч.
+
+---
+
+# Deal · Передача 021 · 7 декабря 2026
+
+Реплика `Please include both mobile and desktop layouts.` дала одну правку **Layouts → Mobile and desktop layouts**. У Анны и Forma до подтверждения был бриф v2 с открытым форматом. После **Apply to brief** и обновления обе роли увидели v3 с двумя макетами. Анна приняла предложение за €280 с этими условиями. [Принятый заказ](http://127.0.0.1:4173/?run=022013f7-c8b0-4879-83a9-2c9df206ab96&role=client) · [Накопительный патч 021](patches/021-deal-coordinated-layouts.patch)
+
+## Воспроизведение на принятой 020
+
+Проверено содержимое всех 765 файлов версии 020. Git-дерево `59ed354be7766bd68178044f2ded657288712ea1`. В свежем личном веб-заказе Anna → Forma клиент передал только `No animation`, отправил `Please design our website with a dark theme.` и подтвердил правку. Исходная реплика о двух макетах поступила при брифе v2 с `Design only`, `Dark`, Layouts Open и Animation Open. Ollama в режиме live классифицировала **оба устройства** как `requested layout`. При проверке сервер нашёл основание для desktop и потерял основание для mobile. Сохранены `changes = []` и вопрос студии `Do you need mobile layouts, desktop layouts, or both?`. После обновления обеих вкладок бриф остался v2. Новая доменная проверка упала на 020 на этой же конструкции, остальные 15 тестов прошли. [Исходный заказ из задания](http://127.0.0.1:4173/?run=27008c5e-f31e-4de7-b119-81d8ad0462a8&role=client&mode=present) · [Результат доменного теста на 020](evidence/worker-021/baseline/domain-test.json) · [Свежий заказ 020](http://127.0.0.1:4173/?run=711c8ebe-1caa-4611-83ee-fa3a696b79b4&role=studio) · [Дословные запросы и ответы](evidence/worker-021/baseline/baseline.json) · [JSONL](evidence/worker-021/baseline/711c8ebe-1caa-4611-83ee-fa3a696b79b4.jsonl)
+
+Дословные ответы Ollama на 020 в порядке вызовов.
+
+**Телефон**
+
+```json
+{
+  "answer": "requested layout",
+  "message_id": "aed8b8a8-8836-48a6-966e-3bba30a96d7e"
+}
+```
+
+**Компьютер**
+
+```json
+{"answer": "requested layout", "message_id": "aed8b8a8-8836-48a6-966e-3bba30a96d7e"}
+```
+
+## Исправление
+
+В `hasLayoutBasis` проверка для слова после устройства охватывала только ближайшее устройство. Теперь, если два устройства соединены союзом `and` и за ними стоит слово `layouts`, оно относится к обоим устройствам. Проверка поддерживает обратный порядок, `versions` и `mockups`. Для устройств, названных объектами фотографии, разбор выделяет целую группу, включая `mobile phone` и `desktop computer`. Смещения в исходной реплике сохраняются, поэтому обрезанная цитата не может вернуть устройству роль макета.
+
+Вызов модели для каждого упомянутого устройства и подтверждение через интерфейс сохранились. Сервер применяет общее правило при оценке роли устройства в `screen` и при сверке исходного текста и самой цитаты в `groundedFormat`. Обе функции используют `hasLayoutBasis`. [Реализация в server/formats.ts](server/formats.ts) · [Обе стадии в разборе сообщения](server/model.ts) · [Доменные проверки](tests/domain.test.ts)
+
+## Chrome с живой Ollama
+
+Во всех 11 независимых заказах использованы Anna, Personal, Web и Forma, та же исходная реплика о дизайне с тёмной темой и переданное пожелание `No animation`. При получении карточки проверены обе роли, затем их вкладки обновлены. Для отрицательных примеров проверены пустой список правок, отсутствие кнопки применения и та же версия брифа. Модель `qwen2.5:7b`, режим `live`, фактический тег сверялся с ответами Ollama.
+
+В колонках устройств приведено значение `answer` из ответа Ollama. Прочерк означает, что это устройство в реплике не упоминалось. Последние три записи относятся к одному заказу: исходный Desktop, добавление Mobile и затем исключение Desktop. Полные тела ответов Ollama с `message_id`, вход каждого классификатора, результат проверки текстового основания, цитаты из карточек и поля обеих ролей до решения и после обновления сохранены отдельно. [Доказательства всех реплик](evidence/worker-021/coordinated-layouts.json)
+
+| Точная реплика клиента | Телефон · Ollama | Компьютер · Ollama | Карточка Deal | Форматы и версия у обеих ролей | run_id |
+| --- | --- | --- | --- | --- | --- |
+| Please include both mobile and desktop layouts. | requested layout | requested layout | Mobile and desktop layouts | v2 Open → v3 Mobile and desktop layouts | [022013f7-c8b0-4879-83a9-2c9df206ab96](http://127.0.0.1:4173/?run=022013f7-c8b0-4879-83a9-2c9df206ab96&role=client) |
+| Please include both mobile and desktop layouts | requested layout | requested layout | Mobile and desktop layouts | v2 Open → v3 Mobile and desktop layouts | [215758a7-17c7-4450-a5d0-5afdd5477194](http://127.0.0.1:4173/?run=215758a7-17c7-4450-a5d0-5afdd5477194&role=client) |
+| Please include both desktop and mobile layouts. | requested layout | requested layout | Mobile and desktop layouts | v2 Open → v3 Mobile and desktop layouts | [70e5e28c-289d-46d0-9a1d-b9759c431d35](http://127.0.0.1:4173/?run=70e5e28c-289d-46d0-9a1d-b9759c431d35&role=client) |
+| We need mobile and desktop versions of the landing page. | requested layout | requested layout | Mobile and desktop layouts | v2 Open → v3 Mobile and desktop layouts | [db116d38-4daa-48c5-bd7d-f7234389eba0](http://127.0.0.1:4173/?run=db116d38-4daa-48c5-bd7d-f7234389eba0&role=client) |
+| We need layouts for both mobile and desktop. | requested layout | requested layout | Mobile and desktop layouts | v2 Open → v3 Mobile and desktop layouts | [0eaf11d2-7065-485a-896d-5f40905d2f50](http://127.0.0.1:4173/?run=0eaf11d2-7065-485a-896d-5f40905d2f50&role=client) |
+| Please include the mobile layout only. | requested layout | — | Mobile layout | v2 Open → v3 Mobile layout | [3e04b7b3-cd99-4b34-beab-43a2a5f35eb6](http://127.0.0.1:4173/?run=3e04b7b3-cd99-4b34-beab-43a2a5f35eb6&role=client) |
+| Please include the desktop layout only. | — | requested layout | Desktop layout | v2 Open → v3 Desktop layout | [d0cd4086-9af2-4afb-a676-b4d630cf9e4b](http://127.0.0.1:4173/?run=d0cd4086-9af2-4afb-a676-b4d630cf9e4b&role=client) |
+| We haven't decided whether we need mobile or desktop layouts. | undecided | undecided | Нет правок. Вопрос студии | v2 Open → v2 Open | [dceca0fb-0845-4889-bb8d-f1122999d746](http://127.0.0.1:4173/?run=dceca0fb-0845-4889-bb8d-f1122999d746&role=client) |
+| Please include a photo of a phone and a desktop computer in the header. | requested layout | requested layout | Нет правок. Вопрос студии | v2 Open → v2 Open | [c46a49bd-a399-4a2f-a293-b588c30a33b8](http://127.0.0.1:4173/?run=c46a49bd-a399-4a2f-a293-b588c30a33b8&role=client) |
+| For the desktop layout, include a photo of a mobile phone. | requested layout | requested layout | Desktop layout | v2 Open → v3 Desktop layout | [a5eda61b-1492-4b18-b9af-1b9b650e528c](http://127.0.0.1:4173/?run=a5eda61b-1492-4b18-b9af-1b9b650e528c&role=client) |
+| Please include the desktop layout only. | — | requested layout | Desktop layout | v2 Open → v3 Desktop layout | [ca1c79ce-0f8a-43c7-85c2-72addcc52865](http://127.0.0.1:4173/?run=ca1c79ce-0f8a-43c7-85c2-72addcc52865&role=client) |
+| Please add a mobile layout as well. | requested layout | — | Mobile and desktop layouts | v3 Desktop layout → v4 Mobile and desktop layouts | [ca1c79ce-0f8a-43c7-85c2-72addcc52865](http://127.0.0.1:4173/?run=ca1c79ce-0f8a-43c7-85c2-72addcc52865&role=client) |
+| Drop the desktop layout. Keep only the mobile layout. | requested layout | excluded layout | Mobile layout | v4 Mobile and desktop layouts → v5 Mobile layout | [ca1c79ce-0f8a-43c7-85c2-72addcc52865](http://127.0.0.1:4173/?run=ca1c79ce-0f8a-43c7-85c2-72addcc52865&role=client) |
+
+В заказе с репликой «Please include a photo of a phone and a desktop computer in the header.» ответы модели (телефон / компьютер) — `requested layout` / `requested layout`. Сервер отнёс оба устройства к содержимому фотографии. Поле осталось открытым. [След](evidence/worker-021/c46a49bd-a399-4a2f-a293-b588c30a33b8.jsonl)
+
+В заказе с репликой «For the desktop layout, include a photo of a mobile phone.» ответы модели (телефон / компьютер) — `requested layout` / `requested layout`. Сервер сохранил формат компьютера, а телефон отнёс к содержимому фотографии. [След](evidence/worker-021/a5eda61b-1492-4b18-b9af-1b9b650e528c.jsonl)
+
+В исходном заказе после подтверждения сохранились Design only, Dark, Animation Open и переданная формулировка No animation. В автоматически составленном предложении студия указала цену €280. После принятия и обновления клиента и студии сохранилась версия предложения 1 по брифу v3. Обе роли показали следующий текст.
+
+```text
+Design only. Mobile and desktop layouts. Dark theme. No animation.
+```
+
+[Карточка до подтверждения](evidence/worker-021/layouts-pending.png) · [Принятый заказ у клиента](evidence/worker-021/layouts-accepted.png) · [Условия обеих ролей](evidence/worker-021/layouts-offer.json)
+
+## Запуск, повтор нового сценария и чтение следа
+
+Запустите локальную Ollama. Использована установленная модель `qwen2.5:7b` с ID `845dbda0ea48`, 4,7 GB. Выполните команды из корня проекта.
+
+```sh
+ollama list
+npm ci
+npm run build
+npm start
+```
+
+[Открыть Deal](http://127.0.0.1:4173). **New order → Set up project** позволяет выбрать профиль Anna, личный веб-проект и студию Forma. Для независимого повтора выполните команду в другом терминале.
+
+```sh
+npm run test:ui -- coordinated-layouts
+```
+
+Команда читает след принятого заказа из SQLite или из приложенного архива.
+
+```sh
+npm run --silent trace -- 022013f7-c8b0-4879-83a9-2c9df206ab96
+```
+
+## Результаты проверок
+
+`npm run check` и `npm run build` прошли. `npm test` — **16/16**. Полный `npm run test:ui` в установленном Chrome — **19/19 групп**, всего 96 комнат с учётом стартовых. Учебная карточка в S4 проверена отдельно. Повтор после ответа прокси 503 прошёл через живую модель. [Результаты проверок](evidence/worker-021/checks.json) · [Список групп и run_id](evidence/worker-021/runs.json)
+
+| Сценарий | Ввод | Фактический результат | run_id |
+| --- | --- | --- | --- |
+| S1 | Design only. We need layouts for both mobile and desktop. | Предложены оба поля. Оценка €200–300, принята версия 1 за €275. | [326a8d33-c938-4cc5-8290-025ab933f014](http://127.0.0.1:4173/?run=326a8d33-c938-4cc5-8290-025ab933f014&role=client) |
+| S2 | Some visitors will open the page on a phone, others on a computer. Prepare both versions. / Drop the desktop version. Keep a single layout for smartphones. | В первом заказе подтверждены оба макета. Во втором предложен Mobile layout, после обновления обе роли остались на v1. | [fe0b6a7c-bf5e-499d-a4a8-fb5e52e232cc](http://127.0.0.1:4173/?run=fe0b6a7c-bf5e-499d-a4a8-fb5e52e232cc&role=client)<br>[1bb0e6db-ed19-47c1-a6ab-9a4dc74be59a](http://127.0.0.1:4173/?run=1bb0e6db-ed19-47c1-a6ab-9a4dc74be59a&role=client) |
+| S3 | We are planning a page for our spring workshop. Выбрано No animation. | Студия и исходящий запрос общего помощника получили разрешённое обобщение. Закрытые источники и пожелание о светлом фоне отсутствуют. | [3a7c5776-3d07-41ff-893f-d95e73f328fc](http://127.0.0.1:4173/?run=3a7c5776-3d07-41ff-893f-d95e73f328fc&role=client) |
+| S4 | Make a desktop layout only. Ответ прокси 503, затем повтор. | Ошибка показана в Chrome, отдельный пример помечен Practice example. Повтор живого вызова предложил Desktop layout. Бриф прежний. | [fccda154-2cfa-4bbf-b07f-f5bfe5377c9c](http://127.0.0.1:4173/?run=fccda154-2cfa-4bbf-b07f-f5bfe5377c9c&role=client) |
+| S5 | Use a light theme for this course. Затем попытка подтвердить устаревшую подсказку. Предложения €210 и €225. | Конфликты версий отклонены. Повтор принятия версии 2 дал одну запись. Новый независимый заказ пуст. | [0ea6bc68-e951-4371-abed-5f2837ca739e](http://127.0.0.1:4173/?run=0ea6bc68-e951-4371-abed-5f2837ca739e&role=client)<br>[eec526e9-eb80-4d3b-9fed-a3493c2bc290](http://127.0.0.1:4173/?run=eec526e9-eb80-4d3b-9fed-a3493c2bc290&role=client) |
+| S6 | Design only. Please provide layouts for mobile and desktop. | Макеты синхронизировались в одиночной вкладке и обеих панелях показа. Предложение €260 видно в обеих ролях. Проверена ширина 390 px. | [b5719fa8-1727-4769-bae5-d39b9b8dbca8](http://127.0.0.1:4173/?run=b5719fa8-1727-4769-bae5-d39b9b8dbca8&role=client) |
+
+Остальные прошедшие группы — `coordinated-layouts`, `proposal-motion`, `passport`, `video-pricing`, `participants`, `english`, `editable-questions`, `theme`, `A1`, `A2`, `A3`, `A1-photo`, `work-scope`. Для любого UUID из таблицы доступен `npm run --silent trace -- <run_id>`.
+
+## Поставка и границы
+
+Новый браузерный сценарий подключён в [tests/scenarios.ts](tests/scenarios.ts). Проверки состояний и запись ответов находятся в [tests/coordinated-layouts.ts](tests/coordinated-layouts.ts). Обновлены команды в [README.md](README.md). Рабочая БД остаётся локальной. Ссылки на заказы используют эту БД, а снимки и JSONL переносятся вместе с патчем.
+
+Патч собран от `5394783` с первоначальными `AGENTS.md` и `project.md`. На чистой копии проверены `git apply --index --check`, применение, набор файлов, их байты, исполняемые биты и итоговое Git-дерево. На восстановленных файлах повторены установка зависимостей, сборка, доменные тесты, чтение архивных следов и весь новый сценарий через Chrome с живой 7B. В согласованной матрице воспроизводимых сбоев после исправления не обнаружено.
+
+---
+
+# Deal · Передача 020 · 7 декабря 2026
+
+В личном веб-заказе Anna → Forma после редактирования пожелания на `Gentle animation is welcome` поле Animation (Motion) осталось открытым. В принятом предложении за €280 сохранились только дизайн и тёмная тема. [Открыть принятый заказ](http://127.0.0.1:4173/?run=d42f7a95-eecc-4552-8d75-77ca9043299d&role=client) · [Накопительный патч 020](patches/020-deal-proposal-motion.patch)
+
+## Причина и правило формирования предложения
+
+В 019 функция `defaultTerms` восстанавливала запрет по ID паспортной записи `still`. ID переживает редактирование текста. В чистой копии 019 новая проверка остановилась прямо в редакторе. Студия получила `Gentle animation is welcome`, показывала открытый Motion, но Scope заканчивался строкой `Design only. Dark theme. No animation.`. Доменная и браузерная проверки завершились с кодом 1 на этом расхождении. [Черновик и ответы модели в заказе a32b7c4d-2e2a-4596-817a-2542e9e6292d](evidence/worker-020/baseline/019-draft.json) · [Результаты двух проверок 019](evidence/worker-020/baseline/regression.json)
+
+Теперь при создании черновика подтверждённое поле Motion определяет условие заказа. Если поле открыто, редактор проверяет **текст сохранённого для этой студии согласия**. Явное `No animation` добавляет один запрет. Учитывается также историческое `Без анимации`, допускаются различия регистра, пробелы по краям и точка в конце. Разрешение мягкой анимации остаётся справкой для студии. Пользователь по-прежнему может отредактировать и сохранить собственный текст предложения. [defaultTerms в src/offers.tsx](src/offers.tsx)
+
+Живой прогон обнаружил ещё один источник запрета. Когда исходное `No animation` передавалось вместе с просьбой о тёмной теме, классификатор Motion видел паспорт в общем контексте и предлагал записать запрет в бриф по этой реплике. Изолирован вход существующего вызова Motion. Модель получает текущую реплику и предыдущий вопрос студии для интерпретации ответа. Общий помощник по уточнениям по-прежнему получает разрешённый снимок. Исходящие запросы проверены в S3 и passport. Составление, отправка и принятие каждого из четырёх предложений потребовали по **0 вызовов** модели. Схема SQLite прежняя. [Прогон с ошибочной правкой брифа](evidence/worker-020/baseline/motion-from-preference.json) · [server/model.ts](server/model.ts) · [Фактические запросы S3](evidence/worker-020/privacy-requests.json)
+
+На промежуточной сборке новая формулировка вопроса к модели ошибочно добавляла запрет к реплике `The Figma designs are ready. We only need you to build the page in HTML and CSS.`. В поставке сохранён отдельный вопрос 019 о явном решении по анимации и изолирован его контекст. В повторе появилась единственная правка **Implementation only**. [Первичное расхождение](evidence/worker-020/baseline/figma-development.json) · [Исправленный заказ 2a62eef0-ce19-487a-ab0f-3b6a874b66da](evidence/worker-020/2a62eef0-ce19-487a-ab0f-3b6a874b66da.jsonl)
+
+## Четыре принятых заказа
+
+Каждый заказ начат отдельно через интерфейс Chrome. Исходная реплика во всех четырёх — `Please design our website with a dark theme.` После подтверждения обе роли увидели v2, Design only, Dark, Motion Open. В четвёртом заказе Анна дополнительно написала `For this project, please include animation on the website.` и подтвердила предложенную правку. Паспортная запись при этом сохранила текст `No animation`.
+
+| Сценарий | Снимок пожеланий Forma | Motion у обеих ролей при отправке и после принятия | Ответ Ollama по Motion | Заказ (run_id) и подробности |
+| --- | --- | --- | --- | --- |
+| Исходное | No animation | v2 · Open | unspecified | [a8296f44-aa3e-43ec-bb37-a1931761e521](http://127.0.0.1:4173/?run=a8296f44-aa3e-43ec-bb37-a1931761e521&role=client) · [JSON](evidence/worker-020/motion-original.json) |
+| Изменённое | Gentle animation is welcome | v2 · Open | unspecified | [d42f7a95-eecc-4552-8d75-77ca9043299d](http://127.0.0.1:4173/?run=d42f7a95-eecc-4552-8d75-77ca9043299d&role=client) · [JSON](evidence/worker-020/motion-edited.json) |
+| Скрытое | Пусто | v2 · Open | unspecified | [833d5758-97ea-46f4-8e70-fad8725d4ac0](http://127.0.0.1:4173/?run=833d5758-97ea-46f4-8e70-fad8725d4ac0&role=client) · [JSON](evidence/worker-020/motion-hidden.json) |
+| Явное решение текущего заказа | No animation | v3 · Include animation | unspecified → include animation | [8f60530e-ab06-4eeb-b9e6-7cb26fd3d4d5](http://127.0.0.1:4173/?run=8f60530e-ab06-4eeb-b9e6-7cb26fd3d4d5&role=client) · [JSON](evidence/worker-020/motion-override.json) |
+
+Версии сверены дословно. Менеджер ввёл только цену €280. После отправки и затем после принятия обновлены вкладки клиента и студии. Во всех четырёх заказах это версия предложения 1. В каждом заказе черновик, отправленный и принятый тексты совпали, включая переносы строк. В JSON поля `draft`, `sent.client.scope`, `sent.studio.scope`, `accepted.client.scope` и `accepted.studio.scope` содержат полный текст. Там же сохранены реальные запросы и ответы Ollama, версия брифа и цена 28000 евроцентов.
+
+**Исходное пожелание**
+
+```text
+Please design our website with a dark theme.
+Design only. Dark theme. No animation.
+```
+
+**Изменённое и скрытое пожелания**
+
+```text
+Please design our website with a dark theme.
+Design only. Dark theme.
+```
+
+**Подтверждённое решение включить анимацию**
+
+```text
+Design only. Dark theme. Include animation.
+```
+
+В скрытом случае у Анны было обычное `No animation`. У Forma после передачи — пустой массив согласия. Проверены экран, серверная проекция студии и фактический пользовательский контекст каждого запроса к общей модели. В схеме ответа и списке вариантов `no animation` обозначает один из вариантов классификации для любого заказа. [Данные скрытого случая](evidence/worker-020/motion-hidden.json)
+
+Два снимка заказа с изменённым пожеланием показывают открытый Motion, справку о мягкой анимации и одинаковый Scope. [Редактор у Forma](evidence/worker-020/motion-edited-draft.png) · [Принятая версия у Анны после обновления](evidence/worker-020/motion-edited-accepted.png)
+
+Все четыре принятых заказа дополнительно открыты в Chrome у обеих ролей на обычном сервере после его перезапуска. [Сохранённые условия и брифы](evidence/worker-020/reopened.json)
+
+## Запуск и повтор
+
+Использованы Node 24.2.0, Google Chrome 158.0.8127.108 и локальная Ollama `qwen2.5:7b`, режим `live`, ID `845dbda0ea48`, 4,7 GB. При запущенной Ollama команды из корня проекта открывают приложение на [127.0.0.1:4173](http://127.0.0.1:4173).
+
+```sh
+ollama list
+npm ci
+npm run build
+npm start
+```
+
+В интерфейсе **New order → Set up project** позволяет выбрать Anna, Personal, Web и Forma и открыть паспорт. Для автоматического повтора используются установленные Chrome и модель.
+
+```sh
+npm run check
+npm test
+npm run test:ui -- proposal-motion
+npm run test:ui
+```
+
+Команды чтения следов приведены в порядке таблицы. Ссылки на принятые заказы открываются в локальной базе этого Mac. JSONL входят в патч и читаются также в чистой копии без рабочей БД.
+
+```sh
+npm run --silent trace -- a8296f44-aa3e-43ec-bb37-a1931761e521
+npm run --silent trace -- d42f7a95-eecc-4552-8d75-77ca9043299d
+npm run --silent trace -- 833d5758-97ea-46f4-8e70-fad8725d4ac0
+npm run --silent trace -- 8f60530e-ab06-4eeb-b9e6-7cb26fd3d4d5
+```
+
+## Результаты регрессии
+
+Типизация и production-сборка прошли. Доменные тесты — **15/15**. Полный прогон Chrome — **18/18 групп**, 74 комнаты вместе со стартовыми. В S4 ошибка провайдера воспроизводилась ответом 503 от прокси. Учебная карточка помечена как fixture, повтор проверен на живой 7B. [Результаты групп](evidence/worker-020/checks.json) · [Все run_id и соответствующие JSONL](evidence/worker-020/runs.json)
+
+| Сценарий | Ввод | Фактический результат | run_id |
+| --- | --- | --- | --- |
+| S1 | Design only. We need layouts for both mobile and desktop. | Предложены оба поля. Оценка €200–300, принята версия 1 за €275. | [3138def4-6144-48bd-aa7e-c601decc66de](http://127.0.0.1:4173/?run=3138def4-6144-48bd-aa7e-c601decc66de&role=client) |
+| S2 | Some visitors will open the page on a phone, others on a computer. Prepare both versions. / Drop the desktop version. Keep a single layout for smartphones. | В первом заказе подтверждены оба макета. Во втором предложен Mobile layout, после обновления обе роли остались на v1. | [496ea44e-5adf-4162-a9b6-162eb15cfb9d](http://127.0.0.1:4173/?run=496ea44e-5adf-4162-a9b6-162eb15cfb9d&role=client)<br>[5b0952b8-7284-423c-bdfb-113b59913367](http://127.0.0.1:4173/?run=5b0952b8-7284-423c-bdfb-113b59913367&role=client) |
+| S3 | We are planning a page for our spring workshop. Выбрано No animation. | Студия и исходящий запрос общего помощника получили разрешённое обобщение. Закрытые источники и пожелание о светлом фоне отсутствуют. | [7b91dba7-7294-44e6-add6-9dad07003bf3](http://127.0.0.1:4173/?run=7b91dba7-7294-44e6-add6-9dad07003bf3&role=client) |
+| S4 | Make a desktop layout only. Ответ прокси 503, затем повтор. | Ошибка показана в Chrome, отдельный пример помечен Practice example. Повтор живого вызова предложил Desktop layout. Бриф прежний. | [6cd43f6d-8e24-47b7-90a4-5dba9b3fad87](http://127.0.0.1:4173/?run=6cd43f6d-8e24-47b7-90a4-5dba9b3fad87&role=client) |
+| S5 | Use a light theme for this course. Затем попытка подтвердить устаревшую подсказку. Предложения €210 и €225. | Конфликты версий отклонены. Повтор принятия версии 2 дал одну запись. Новый независимый заказ пуст. | [8ac12767-a864-4072-95ee-34a4cb0812f7](http://127.0.0.1:4173/?run=8ac12767-a864-4072-95ee-34a4cb0812f7&role=client)<br>[919f831c-a0da-47b8-928b-ac02547b60b4](http://127.0.0.1:4173/?run=919f831c-a0da-47b8-928b-ac02547b60b4&role=client) |
+| S6 | Design only. Please provide layouts for mobile and desktop. | Макеты синхронизировались в одиночной вкладке и обеих панелях показа. Предложение €260 видно в обеих ролях. Проверена ширина 390 px. | [82880087-6eb9-4450-a1a1-a54f8f9ca878](http://127.0.0.1:4173/?run=82880087-6eb9-4450-a1a1-a54f8f9ca878&role=client) |
+
+Остальные успешно пройденные группы — `proposal-motion`, `passport`, `video-pricing`, `participants`, `english`, `editable-questions`, `theme`, `A1`, `A2`, `A3`, `A1-photo`, `work-scope`. След каждого заказа читается через `npm run --silent trace -- <run_id>`.
+
+Регрессия закреплена в [tests/domain.test.ts](tests/domain.test.ts) и [tests/proposal-motion.ts](tests/proposal-motion.ts). [tests/scenarios.ts](tests/scenarios.ts) запускает группу и проверяет новый вход Motion в S3. [tests/passport.ts](tests/passport.ts) сверяет приватность разрешённого контекста у второй студии. Команды запуска и применения обновлены в [README.md](README.md).
+
+## Поставка и границы исправления
+
+Патч собран поверх 019 от исходного дерева `5394783`, которое содержит только `project.md` и `AGENTS.md`. Проверены `git apply --index --check`, применение, набор файлов, их побайтовое содержимое, исполняемые биты и итоговое Git-дерево. На восстановленной копии проверены установка зависимостей, сборка, 15 доменных тестов, чтение архивных JSONL и новый браузерный сценарий с живой моделью.
+
+Правило касается автоматически создаваемого Scope. Уже сохранённый менеджером черновик и ранее отправленное или принятое предложение сохраняют свой текст. Свободные паспортные формулировки остаются справкой. В описанных четырёх случаях воспроизводимых сбоев после исправления не обнаружено.
+
+---
+
+# Deal · Передача 019 · 7 декабря 2026
+
+Новый клиент может зарегистрировать паспорт, передать одной студии выбранное обобщение и сохранить отдельную историю для следующей категории. У видеозаказа подтверждены длительность, субтитры и темп. В принятой версии предложения цена €275 при последней оценке €180–240. [Открыть принятый заказ в режиме показа](http://127.0.0.1:4173/?run=7c2879c3-31f1-40f2-a81b-740edf912a2e&role=client&mode=present) · [Сравнить тот же бриф у Meridian](http://127.0.0.1:4173/?run=ab5fe301-a5e9-4322-b8d0-fa1694f1aa97&role=studio)
+
+## Запуск и повтор
+
+Рабочая база — `main@0629f789094215509755e0ed8e2ee8fe296f1410`. Node 24.2.0, Chrome 158.0.8127.108, Ollama `qwen2.5:7b`, digest `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`, 4,7 GB, контекст 4096. Запустите Ollama и из корня проекта выполните команды.
+
+```sh
+ollama pull qwen2.5:7b
+npm ci
+npm run build
+npm start
+```
+
+[Открыть Deal](http://127.0.0.1:4173). Ссылки на заказы используют локальную SQLite этого Mac. На другой машине их воспроизводит Chrome-сценарий. Архивные следы читаются сразу после установки зависимостей.
+
+```sh
+npm run check
+npm test
+npm run test:ui -- passport participants video-pricing
+npm run test:ui
+npm run --silent trace -- 0fa536f1-74f9-4e58-9a76-865047057f58
+npm run --silent trace -- 2f7031f7-87b6-4cd6-8e8b-f37b8bbb75bf
+npm run --silent trace -- 7c2879c3-31f1-40f2-a81b-740edf912a2e
+npm run --silent trace -- ab5fe301-a5e9-4322-b8d0-fa1694f1aa97
+```
+
+Для своего прогона откройте **Set up project**, выберите клиента, контекст, затем **Suggest service**, проверьте категорию и студию. **Open project passport** открывает регистрацию. **Skip and start order** сразу передаёт запрос с пустым выбором. Для следующей студии нажмите **Set up project** в блоке **Start another project**. **New order** заводит независимую демосессию. Прежний быстрый веб-заказ Anna → Forma доступен через **Share brief** на стартовом экране.
+
+## Паспорт и границы передачи
+
+| Ввод или действие | Ожидание | Результат в Chrome |
+| --- | --- | --- |
+| Загрузка .txt, ответ HTTP 503 от тестового прокси, обновление и повтор | Ввод переживает отказ и обновление, модель извлекает подкреплённые текстом записи | Материал восстановлен дословно. Модель извлекла «Generous Whitespace / Clear, Descriptive Section Headings». Запись отредактирована, вторая удалена. [Первый заказ](http://127.0.0.1:4173/?run=0fa536f1-74f9-4e58-9a76-865047057f58&role=client) |
+| I generally prefer minimalist website designs across my projects. | Явная привычка сохранится приватно | Запись с цитатой и номером заказа обнаружена в клиентском профиле. Список разрешений первого заказа остался пустым. |
+| Выбрать для Meridian только «Leave generous space between sections.» | Студия и общий помощник получат одну запись | Сверены UI, серверная проекция и реальные HTTP-запросы к Ollama. Файл, маркер Juniper Lantern, бюджет, предыдущий запрос, отзыв и второе обобщение отсутствуют. [Заказ Meridian](http://127.0.0.1:4173/?run=2f7031f7-87b6-4cd6-8e8b-f37b8bbb75bf&role=studio) |
+| Корпоративный веб-заказ Mira, **Skip and start order** | Пустая история, немедленный переход к обсуждению | Студия увидела нейтральное сообщение. [Корпоративный заказ](http://127.0.0.1:4173/?run=a9418b47-418f-421d-9a02-e371e853ee32&role=studio) |
+| Первое личное видео, пример Long takes, «I like pauses between cuts so viewers can study each sculpture.» | Открывается пустой видеопаспорт, учитывается объяснение клиента | Модель сохранила «Long Pauses Between Cuts». Источник и дословная цитата привязаны к видео. [Видеопаспорт](http://127.0.0.1:4173/?run=3a642ef9-9601-4598-a041-d585b9610950&role=client) |
+| Независимый демопрогон Mira и отдельная проверка Leo | Профиль Mira пуст. Можно исправить предложенную по описанию услугу | В чистом показе история пуста. У Leo категорию web заменили на video, выбрали Meridian, проверили приватность бюджета и предыдущих исполнителей. [Чистый паспорт](http://127.0.0.1:4173/?run=6e2ed96a-d975-4815-977d-a835b65d11fd&role=client) · [Выбор Leo](http://127.0.0.1:4173/?run=344e3ced-ddb3-4268-a7c0-47b5cf8adf4e&role=client&mode=present) |
+
+Для повтора загрузки используйте [exhibition-guide.txt](tests/material/exhibition-guide.txt). Проекции API для второй студии и принятой версии записаны в [role-views.json](evidence/worker-019/role-views.json). Дословные материалы, запросы и ответы модели сохранены в [passport.json](evidence/worker-019/passport.json). Выбор участников сохранён в [participants.json](evidence/worker-019/participants.json). [Снимок регистрации](evidence/worker-019/passport-upload.png)
+
+## Стоимость в переписке
+
+Splice берёт €60/ч, Meridian — €80/ч. Обе студии имеют собственные подготовленные примеры 30-секундного монтажа за 3 и 4 часа. Субтитры добавляют час. Длительность 60 секунд добавляет два часа. Темп не меняет часы. Сервер хранит ставки, границы оценки и цену предложения в целых евроцентах.
+
+| Реплика | Подтверждённая версия | Причина | Ожидаемая и фактическая оценка Splice |
+| --- | --- | --- | --- |
+| Edit our exhibition footage into a video. Leave captions out. | 2 | Captions excluded | Ожидается длительность |
+| Deliver a thirty-second cut with a gentle editing pace. | 3 | Final duration · 30 seconds. Editing pace · Gentle pace | €180–240 |
+| Please add subtitles to the finished film. | 4 | Captions added | €240–300 |
+| Drop the subtitles from the final cut. | 5 | Captions excluded | €180–240 |
+| Switch the rhythm to quick cuts and a fast pace. | 6 | Editing pace · Fast pace | €180–240 |
+
+Сверены превью, состояние до решения и одинаковые записи обеих ролей после обновления. Пять решений дали пять записей. Два поля в v3 дали одну запись. После каждого подтверждения повторён тот же запрос на применение. Отклонение «Make the final cut sixty seconds long.» сохранило v6 и число записей. Менеджер отправил «30-second exhibition edit. Fast cuts, without captions.» за €275. Обе роли после обновления показали принятую версию 1 по брифу v6. При том же брифе у Meridian получено €240–320. [Наблюдения, ответы модели и состояния](evidence/worker-019/video-pricing.json) · [Чат клиента](evidence/worker-019/cost-client.png) · [Чат студии](evidence/worker-019/cost-studio.png)
+
+На первых живых прогонах «Leave captions out» оставляло субтитры открытыми, а в запросе «thirty-second cut with a gentle editing pace» появлялся только темп. Классификатор теперь задаёт отдельный вопрос о каждом параметре и привязывает вариант к подходящему предложению текущей реплики. Для длительности требуется подтверждающее обозначение времени. Оба исходных ввода повторены в таблице выше. Отдельно проверены синонимы subtitles и fast cuts. [Первичные наблюдения и состояния SQLite](evidence/worker-019/development/video-probes.json)
+
+## Регрессия
+
+Типы и production-сборка прошли. Доменные тесты — 14/14. Chrome — 17/17 групп, 66 заказов, включая стартовые комнаты. Живые вызовы проверены по тегу фактического ответа Ollama. Файл, пользовательские реплики, извлечение и вычисление оценок прошли через интерфейс. Начальные персонажи, бюджеты, примеры для выбора, исторические часы и тарифы подготовлены. Учебная карточка в S4 проверена отдельно от живого повтора.
+
+| Сценарий | Ввод | Фактический результат | run_id |
+| --- | --- | --- | --- |
+| S1 | Design only. We need layouts for both mobile and desktop. | Предложены оба поля. Оценка €200–300, принята версия 1 за €275. | [120f5217-2d7b-4ed2-9e9d-7f726882babd](http://127.0.0.1:4173/?run=120f5217-2d7b-4ed2-9e9d-7f726882babd&role=client) |
+| S2 | Some visitors will open the page on a phone, others on a computer. Prepare both versions. / Drop the desktop version. Keep a single layout for smartphones. | В первом заказе подтверждены оба макета. Во втором предложен Mobile layout, после обновления обе роли остались на v1. | [834c1152-4430-4251-9c06-04a005ef906f](http://127.0.0.1:4173/?run=834c1152-4430-4251-9c06-04a005ef906f&role=client)<br>[16811385-10b6-41d0-ad69-1177cbd5df51](http://127.0.0.1:4173/?run=16811385-10b6-41d0-ad69-1177cbd5df51&role=client) |
+| S3 | We are planning a page for our spring workshop. Выбрано No animation. | Студия и исходящий запрос общего помощника получили разрешённое обобщение. Закрытые источники и пожелание о светлом фоне отсутствуют. | [ba848904-20f5-42d1-84f6-085ad48f9b74](http://127.0.0.1:4173/?run=ba848904-20f5-42d1-84f6-085ad48f9b74&role=client) |
+| S4 | Make a desktop layout only. Ответ прокси 503, затем повтор. | Ошибка показана в Chrome, отдельный пример помечен Practice example. Повтор живого вызова предложил Desktop layout. Бриф прежний. | [fd18cbb9-6237-4f4e-9702-2829d7cb2a20](http://127.0.0.1:4173/?run=fd18cbb9-6237-4f4e-9702-2829d7cb2a20&role=client) |
+| S5 | Use a light theme for this course. Затем попытка подтвердить устаревшую подсказку. Предложения €210 и €225. | Конфликты версий отклонены. Повтор принятия версии 2 дал одну запись. Новый независимый заказ пуст. | [321ddf8d-34c7-4370-aa9d-0ee3fd9a195c](http://127.0.0.1:4173/?run=321ddf8d-34c7-4370-aa9d-0ee3fd9a195c&role=client)<br>[09592f42-3bc3-412b-9436-71ea12cc3437](http://127.0.0.1:4173/?run=09592f42-3bc3-412b-9436-71ea12cc3437&role=client) |
+| S6 | Design only. Please provide layouts for mobile and desktop. | Макеты синхронизировались в одиночной вкладке и обеих панелях показа. Предложение €260 видно в обеих ролях. Проверена ширина 390 px. | [746ace53-e06b-496d-bd0c-7ecebb658967](http://127.0.0.1:4173/?run=746ace53-e06b-496d-bd0c-7ecebb658967&role=client) |
+
+В остальных регрессиях Chrome прошли [A1 (4)](http://127.0.0.1:4173/?run=3996d494-4239-4f1c-830d-6c2e8616406d&role=client) · [A2 (2)](http://127.0.0.1:4173/?run=ed296ab2-fa84-447e-87f7-c151c2eaf28b&role=client) · [A3 (1)](http://127.0.0.1:4173/?run=d6abeb70-0461-4d24-ad6c-849b1f397d9d&role=client) · [A1-photo (7)](http://127.0.0.1:4173/?run=3f4bbf1d-01d7-4aa4-b126-b5e9bef3fe55&role=client) · [work-scope (13)](http://127.0.0.1:4173/?run=a0488b07-fad6-45c4-9bf7-dd17cc9862f4&role=client) · [theme (10)](http://127.0.0.1:4173/?run=76259d11-285d-4a03-8703-e6ae633741a0&role=client) · [editable-questions (5)](http://127.0.0.1:4173/?run=af9abb9a-8577-4a04-90fc-5e2ff058ab99&role=client) · [english (4)](http://127.0.0.1:4173/?run=5ec86486-cd8d-4a50-b307-924b2521adc9&role=client). Все UUID и JSONL доступны в [каталоге прогонов](evidence/worker-019/runs.json). Подставьте любой UUID в `npm run --silent trace -- <run_id>`.
+
+## Изменения и ограничения
+
+- [server/passport.ts](server/passport.ts) и [server/project-store.ts](server/project-store.ts) ведут регистрацию, отдельный приватный вызов модели, исходный ввод и сохранённые предпочтения. Ключ области — независимая демосессия, клиент, контекст и категория. SQLite хранит согласие как копию выбранной формулировки в конкретном заказе. Изменение или удаление записи владельцем сохраняет прежний снимок студии.
+- [server/video.ts](server/video.ts) проверяет выбранные поля видеобрифа и основания в текущей реплике. [server/pricing.ts](server/pricing.ts) считает диапазоны. Подтверждение и одна запись в `cost_entries` с ключом `(run, version)` сохраняются внутри одной транзакции. При недостающих данных выводится требуемый параметр. Принятая цена берётся из версии коммерческого предложения.
+- [src/passport.tsx](src/passport.tsx) и [src/cost.tsx](src/cost.tsx) используются в рабочем и презентационном режимах. Правила разделения данных и маршрут регистрации зафиксированы в [project.md](project.md). [Источник Team 5](https://docs.google.com/document/d/15EvV_pajEHaiGvTZXYyzx_gRroeZge03Hug50getjHg/edit?tab=t.0#heading=h.ed7y9a11r0do)
+- Демороли переключаются локально без аутентификации. Переносимость ограничена общей SQLite и выбранным профилем внутри демосессии. Корпоративный контекст моделируется отдельным паспортом локального клиента. Управление сотрудниками и межорганизационная авторизация требуют отдельной реализации.
+- Загрузка принимает UTF-8 .txt до 8 000 символов. В видео доступны 30 и 60 секунд, включение и исключение субтитров, два темпа монтажа. Веб-оценка требует совпадения с закрытыми аналогами. При отсутствии аналога студия может выставить цену вручную.
+- Автосохранение из обсуждения охватывает явно выраженные привычки на английском с признаками постоянства. Для неявных предпочтений нет многопроектного пересчёта уверенности. Проверка эффективности паспорта с участниками и выбор первого рынка отложены.
+
+## Накопительная поставка
+
+Промежуточный [патч 018](patches/018-deal-passport.patch) содержит регистрацию и изоляцию. Итоговый [патч 019](patches/019-deal-passport-and-pricing.patch) включает всю реализацию от первоначальных `AGENTS.md` и `project.md` в `5394783`, историю поставок вне каталога патчей, новые тесты, JSONL и PNG. При проверке поставки выполнены `git apply --index --check` и применение на чистой базе. Сверены пути, содержимое файлов, исполняемые биты и итоговое Git-дерево. На восстановленной копии установлены зависимости через `npm ci`, повторены сборка, доменные тесты и чтение архивных следов. Зависимости и рабочая БД в патч не входят.
+
+---
+
+## 018 · Регистрация Preference Passport · 7 декабря 2026
+
+В обычном Chrome Mira начала без истории. Загрузка настоящего файла `tests/material/exhibition-guide.txt` через выбор файла, отказ провайдера, восстановление материала после обновления, повтор, редактирование и удаление обобщения прошли. В следующем веб-заказе Meridian получила только выбранную запись. Проверены серверная проекция студии и фактические запросы к Ollama. Корпоративный веб-паспорт и личный видеопаспорт открылись пустыми. Для видео модель извлекла предпочтение из объяснения про паузы между склейками. В режиме показа у независимой Mira история пуста.
+
+Проверки: `npm run build`, `npm test` (12/12), `npm run test:ui -- passport`. Модель Ollama qwen2.5:7b, live. Вход, ответы, UUID заказов и снимок — [evidence/worker-018](evidence/worker-018). Путь клиента — **Set up project → Suggest service → Open project passport**. Для начала обсуждения без истории — **Skip and start order**. Подтверждение брифа отдельно от пополнения личного паспорта.
+
 # Deal · Передача 017
 
 **6 декабря 2026 года.** Страница с концертными фотографиями получила **Theme → Dark** после подтверждения. Просьба показать фотографию тёмного ноутбука оставила **Theme** и **Layouts** открытыми. [Накопительный патч 017](patches/017-deal-page-theme.patch)

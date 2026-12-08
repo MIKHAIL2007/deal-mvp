@@ -1,0 +1,16 @@
+{
+  "tree": "59ed354be7766bd68178044f2ded657288712ea1",
+  "test": "A shared layout noun grounds both device roles in the actual quoted span",
+  "first_input": "mobile and desktop layouts",
+  "basis": {
+    "phone": false,
+    "desktop": true
+  },
+  "expected": {
+    "phone": true,
+    "desktop": true
+  },
+  "exit_code": 1,
+  "passed": 15,
+  "failed": 1
+}

@@ -13,6 +13,9 @@ import {
 } from "lucide-react";
 import { fields, type Field, type View } from "../shared/types";
 export const fieldIcons: Record<Field, LucideIcon> = {
+  duration: Activity,
+  captions: FileText,
+  pace: Activity,
   work: PenTool,
   formats: MonitorSmartphone,
   theme: SunMoon,
@@ -61,7 +64,11 @@ export function BriefCard({ v }: { v: View }) {
           {v.request || "Shared details will appear here."}
         </p>
         <div className="field-list">
-          {(["work", "formats", "theme", "motion"] as Field[]).map((k) => {
+          {(
+            (v.participants?.category === "video"
+              ? ["duration", "captions", "pace"]
+              : ["work", "formats", "theme", "motion"]) as Field[]
+          ).map((k) => {
             const Icon = fieldIcons[k];
             return (
               <div key={k} className="field" data-field={k}>
@@ -76,6 +83,9 @@ export function BriefCard({ v }: { v: View }) {
             );
           })}
         </div>
+        {v.participants && !v.shared.length && (
+          <p className="help">No preference history shared for this service.</p>
+        )}
         {!!v.shared.length && (
           <div className="permission-list">
             <p className="small-title">Shared preferences</p>

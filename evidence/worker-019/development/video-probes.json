@@ -1,0 +1,43 @@
+[
+  {
+    "run": "84ce0fe9-8c90-4471-997a-05d7911473c9",
+    "id": "0309843d-33e6-4980-b2de-bfc1f2430a68",
+    "body": "Edit our exhibition footage into a video. Leave captions out.",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "changes": [],
+    "base": 1,
+    "brief_at_failure": {
+      "version": 1,
+      "fields": {}
+    },
+    "expected_fields": [
+      "captions"
+    ]
+  },
+  {
+    "run": "f292ec42-acaa-49a3-bb96-a7e75da9758a",
+    "id": "772d4bc8-09c7-4619-ac2c-645c9142d762",
+    "body": "Deliver a thirty-second cut with a gentle editing pace.",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "changes": [
+      {
+        "field": "pace",
+        "value": "Gentle pace",
+        "quote": "Deliver a thirty-second cut with a gentle editing pace."
+      }
+    ],
+    "base": 2,
+    "brief_at_failure": {
+      "version": 2,
+      "fields": {
+        "captions": "No captions"
+      }
+    },
+    "expected_fields": [
+      "duration",
+      "pace"
+    ]
+  }
+]

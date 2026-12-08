@@ -1,3 +1,9 @@
+import { videoAnalysis } from "./video";
+import { costChange } from "./pricing";
+import { project } from "./project-store";
+import { studioCatalog } from "./data";
+import { captureFeedback } from "./passport";
+import { ask } from "./ollama";
 import { modelName } from "./model-config";
 import { themeBasis, themeInstruction } from "./theme";
 import {
@@ -44,13 +50,13 @@ import {
   type Room,
 } from "./data";
 export { modelName };
-const keys = Object.keys(fields) as Field[];
+const keys = ["theme", "work", "formats", "motion"] as const;
 const output = z.strictObject({
   message_id: z.string(),
   changes: z
     .array(
       z.strictObject({
-        field: z.enum(keys as [Field, ...Field[]]),
+        field: z.enum(keys),
         value: z.string(),
         quote: z.string().min(1).max(2000),
       }),
@@ -122,7 +128,7 @@ export function validate(data: unknown, ctx: Context, readings?: Readings) {
 // Focus each inference on one independent decision. A device choice alone
 // cannot supply an answer to the separate question about paid services.
 const topics: Record<
-  Exclude<Field, "formats" | "work">,
+  "theme" | "motion",
   {
     ask: string;
     answers: Record<string, string>;
@@ -162,35 +168,6 @@ Return answer and message_id.`;
 const retentionInstruction =
   " The bracketed device is the subject of your answer. In “keep only X” or “retain X”, X is the layout the client wants. Select requested layout for X. The excluded device would be the OTHER device.";
 
-async function ask(
-  instruction: string,
-  prompt: string,
-  format: object,
-  signal: AbortSignal,
-) {
-  const url = (process.env.OLLAMA_URL || "http://127.0.0.1:11434").replace(
-    /\/$/,
-    "",
-  );
-  const response = await fetch(url + "/api/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    signal,
-    body: JSON.stringify({
-      model: modelName,
-      stream: false,
-      format,
-      options: { temperature: 0, seed: 42, num_ctx: 4096, num_predict: 1500 },
-      messages: [
-        { role: "system", content: instruction },
-        { role: "user", content: prompt },
-      ],
-    }),
-  });
-  if (!response.ok) throw new Error("provider_unavailable");
-  const body = await response.json();
-  return JSON.parse(body.message.content) as unknown;
-}
 async function live(ctx: Context) {
   const signal = AbortSignal.timeout(
     Number(process.env.MODEL_TIMEOUT_MS || 90000),
@@ -200,12 +177,6 @@ async function live(ctx: Context) {
     preferences: ctx.preferences,
     previous_question: ctx.previous_question,
   };
-  const prompt =
-    "Background (reference only): " +
-    JSON.stringify(background) +
-    "\nLATEST statement: «" +
-    ctx.message.text +
-    "»";
   async function classify<T extends string>(
     options: readonly T[],
     system: string,
@@ -228,12 +199,19 @@ async function live(ctx: Context) {
       })
       .parse(raw).answer;
   }
-  function choose(options: string[], question: string) {
+  function choose(
+    options: string[],
+    question: string,
+    reference: Partial<typeof background> = background,
+  ) {
     return classify(
       options,
       instruction,
-      prompt +
-        "\nQuestion about the LATEST statement: " +
+      "Background (reference only): " +
+        JSON.stringify(reference) +
+        "\nLATEST statement: «" +
+        ctx.message.text +
+        "»\nQuestion about the LATEST statement: " +
         question +
         "\nOptions: " +
         options.join(" OR "),
@@ -268,7 +246,9 @@ async function live(ctx: Context) {
     const decision =
       field === "theme"
         ? await classify(options, topic.ask, ctx.message.text)
-        : await choose(options, topic.ask);
+        : await choose(options, topic.ask, {
+            previous_question: ctx.previous_question,
+          });
     if (decision === "undecided") {
       if (topic.mentioned.test(ctx.message.text)) question ||= topic.clarify;
       continue;
@@ -424,9 +404,10 @@ export function startAnalysis(
   );
   if (prior) return prior.id;
   const ctx = context(r, m);
+  const video = project(r.run)?.category === "video";
   if (mode === "fixture")
     need(
-      m.body === exampleMessage,
+      !video && m.body === exampleMessage,
       400,
       "Use the sample message for a practice run",
     );
@@ -456,7 +437,14 @@ export function startAnalysis(
   // Run only after the encompassing message transaction has committed.
   setImmediate(async () => {
     try {
-      const result = mode === "live" ? await live(ctx) : fixture(ctx);
+      if (mode === "live" && m.role === "client")
+        void captureFeedback(r, m.id, m.body);
+      const result =
+        mode === "fixture"
+          ? fixture(ctx)
+          : video
+            ? await videoAnalysis(ctx)
+            : await live(ctx);
       atomic(() => {
         write(
           "UPDATE analyses SET status='suggested',changes=?,question=? WHERE id=?",
@@ -540,6 +528,14 @@ export function decide(r: Room, role: Role, id: string, apply: boolean) {
     const { brief } = sharedContext(r),
       changes = readChanges(a.changes);
     need(changes.length, 400, "There are no changes to apply");
+    const { rate, examples } = studioCatalog(r.run);
+    const summary = costChange(
+      brief,
+      changes,
+      examples,
+      rate,
+      project(r.run)?.category ?? "web",
+    );
     for (const c of changes) brief[c.field] = c.value;
     write(
       "INSERT INTO briefs VALUES(?,?,?)",
@@ -548,6 +544,17 @@ export function decide(r: Room, role: Role, id: string, apply: boolean) {
       JSON.stringify(brief),
     );
     write("UPDATE rooms SET version=? WHERE run=?", r.version + 1, r.run);
+    write(
+      "INSERT INTO cost_entries(run,version,afterMessage,summary) SELECT ?,?,id,? FROM messages WHERE run=? ORDER BY rowid DESC LIMIT 1",
+      r.run,
+      r.version + 1,
+      JSON.stringify(summary),
+      r.run,
+    );
+    event(r, role, "cost.estimated", {
+      brief_version: r.version + 1,
+      ...summary,
+    });
   }
   write(
     "UPDATE analyses SET status=? WHERE id=?",

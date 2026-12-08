@@ -1,0 +1,46 @@
+{
+  "run_id": "48d5dad7-1a6a-4bd3-aeb1-16ea9cd7c318",
+  "draft": "Design only. Desktop layout. Dark theme. No animation.",
+  "client": {
+    "offer": {
+      "version": 1,
+      "briefVersion": 3,
+      "scope": "Design only. Desktop layout. Dark theme. No animation.",
+      "cents": 28000,
+      "due": "2026-12-11"
+    },
+    "brief": {
+      "theme": "Dark",
+      "work": "Design only",
+      "formats": "Desktop layout"
+    },
+    "version": 3,
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ]
+  },
+  "studio": {
+    "offer": {
+      "version": 1,
+      "briefVersion": 3,
+      "scope": "Design only. Desktop layout. Dark theme. No animation.",
+      "cents": 28000,
+      "due": "2026-12-11"
+    },
+    "brief": {
+      "theme": "Dark",
+      "work": "Design only",
+      "formats": "Desktop layout"
+    },
+    "version": 3,
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ]
+  }
+}

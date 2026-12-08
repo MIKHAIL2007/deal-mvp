@@ -1,0 +1,516 @@
+[
+  {
+    "kind": "initial",
+    "run_id": "af9abb9a-8577-4a04-90fc-5e2ff058ab99",
+    "clientInput": "We need a site for our pottery club. Use a light background for this page.",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "d0920d46-2a43-46d8-948d-e6267fd0ff3c",
+    "analysis_id": "bad30b57-418a-4abe-a7b1-290ca25df87e",
+    "modelQuestion": "",
+    "pendingFields": [
+      {
+        "field": "theme",
+        "value": "Light",
+        "quote": "Use a light background for this page."
+      }
+    ],
+    "modelReplies": [
+      {
+        "input": "We need a site for our pottery club. Use a light background for this page.",
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"light\",\n  \"message_id\": \"d0920d46-2a43-46d8-948d-e6267fd0ff3c\"\n}"
+      },
+      {
+        "input": "We need a site for our pottery club. Use a light background for this page.",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"Unspecified\", \"message_id\": \"d0920d46-2a43-46d8-948d-e6267fd0ff3c\"}"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We need a site for our pottery club. Use a light background for this page.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"d0920d46-2a43-46d8-948d-e6267fd0ff3c\" }"
+      }
+    ],
+    "source": "initial",
+    "original": "Do you need us to build the page? Which screen sizes should we design for?",
+    "priorDraft": "",
+    "inserted": "Do you need us to build the page? Which screen sizes should we design for?",
+    "final": "Should we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+    "beforeSend": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "d0920d46-2a43-46d8-948d-e6267fd0ff3c",
+            "role": "client",
+            "body": "We need a site for our pottery club. Use a light background for this page.",
+            "time": "2026-12-07T14:53:54.398Z"
+          }
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "d0920d46-2a43-46d8-948d-e6267fd0ff3c",
+            "role": "client",
+            "body": "We need a site for our pottery club. Use a light background for this page.",
+            "time": "2026-12-07T14:53:54.398Z"
+          }
+        ]
+      },
+      "remaining": [
+        {
+          "source": "initial",
+          "text": "Do you need us to build the page? Which screen sizes should we design for?"
+        }
+      ]
+    },
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "d0920d46-2a43-46d8-948d-e6267fd0ff3c",
+            "role": "client",
+            "body": "We need a site for our pottery club. Use a light background for this page.",
+            "time": "2026-12-07T14:53:54.398Z"
+          },
+          {
+            "id": "3f7176d8-2f25-4f37-820f-f3161f1514a2",
+            "role": "studio",
+            "body": "Should we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+            "time": "2026-12-07T14:54:02.280Z"
+          }
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "d0920d46-2a43-46d8-948d-e6267fd0ff3c",
+            "role": "client",
+            "body": "We need a site for our pottery club. Use a light background for this page.",
+            "time": "2026-12-07T14:53:54.398Z"
+          },
+          {
+            "id": "3f7176d8-2f25-4f37-820f-f3161f1514a2",
+            "role": "studio",
+            "body": "Should we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+            "time": "2026-12-07T14:54:02.280Z"
+          }
+        ]
+      },
+      "remaining": []
+    }
+  },
+  {
+    "kind": "draft",
+    "run_id": "4d73d80b-7e2a-446a-95c9-50c240d49ca9",
+    "clientInput": "We need a site for our pottery club. Use a light background for this page.",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "2a166f10-6948-434f-bd7e-cadbd3cf8cea",
+    "analysis_id": "2d54eb54-2117-42dd-b14e-2c838d40ff3e",
+    "modelQuestion": "",
+    "pendingFields": [
+      {
+        "field": "theme",
+        "value": "Light",
+        "quote": "Use a light background for this page."
+      }
+    ],
+    "modelReplies": [
+      {
+        "input": "We need a site for our pottery club. Use a light background for this page.",
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"light\",\n  \"message_id\": \"2a166f10-6948-434f-bd7e-cadbd3cf8cea\"\n}"
+      },
+      {
+        "input": "We need a site for our pottery club. Use a light background for this page.",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"Unspecified\", \"message_id\": \"2a166f10-6948-434f-bd7e-cadbd3cf8cea\"}"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We need a site for our pottery club. Use a light background for this page.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"2a166f10-6948-434f-bd7e-cadbd3cf8cea\" }"
+      }
+    ],
+    "source": "initial",
+    "original": "Do you need us to build the page? Which screen sizes should we design for?",
+    "priorDraft": "One more thing about timing",
+    "inserted": "One more thing about timing\nDo you need us to build the page? Which screen sizes should we design for?",
+    "final": "One more thing about timing\nShould we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+    "beforeSend": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "2a166f10-6948-434f-bd7e-cadbd3cf8cea",
+            "role": "client",
+            "body": "We need a site for our pottery club. Use a light background for this page.",
+            "time": "2026-12-07T14:54:03.063Z"
+          }
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "2a166f10-6948-434f-bd7e-cadbd3cf8cea",
+            "role": "client",
+            "body": "We need a site for our pottery club. Use a light background for this page.",
+            "time": "2026-12-07T14:54:03.063Z"
+          }
+        ]
+      },
+      "remaining": [
+        {
+          "source": "initial",
+          "text": "Do you need us to build the page? Which screen sizes should we design for?"
+        }
+      ]
+    },
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "2a166f10-6948-434f-bd7e-cadbd3cf8cea",
+            "role": "client",
+            "body": "We need a site for our pottery club. Use a light background for this page.",
+            "time": "2026-12-07T14:54:03.063Z"
+          },
+          {
+            "id": "cde0dc73-e197-4cb8-878f-64885960aef8",
+            "role": "studio",
+            "body": "One more thing about timing\nShould we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+            "time": "2026-12-07T14:54:10.347Z"
+          }
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "2a166f10-6948-434f-bd7e-cadbd3cf8cea",
+            "role": "client",
+            "body": "We need a site for our pottery club. Use a light background for this page.",
+            "time": "2026-12-07T14:54:03.063Z"
+          },
+          {
+            "id": "cde0dc73-e197-4cb8-878f-64885960aef8",
+            "role": "studio",
+            "body": "One more thing about timing\nShould we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+            "time": "2026-12-07T14:54:10.347Z"
+          }
+        ]
+      },
+      "remaining": []
+    }
+  },
+  {
+    "kind": "live",
+    "run_id": "58037848-77e1-4ba6-b38c-71c605be8dc7",
+    "clientInput": "We need a course landing page. We haven’t decided on screen sizes yet.",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "97a092be-6f3b-4dc9-8bdc-ca35104c399e",
+    "analysis_id": "a5b39bb0-4463-404a-93b9-14732bfb5ff6",
+    "modelQuestion": "Do you need mobile layouts, desktop layouts, or both?",
+    "pendingFields": [],
+    "modelReplies": [
+      {
+        "input": "We need a course landing page. We haven’t decided on screen sizes yet.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"undecided\", \"message_id\": \"97a092be-6f3b-4dc9-8bdc-ca35104c399e\" }"
+      },
+      {
+        "input": "We need a course landing page. We haven’t decided on screen sizes yet.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"97a092be-6f3b-4dc9-8bdc-ca35104c399e\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We need a course landing page. We haven’t decided on screen sizes yet.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"97a092be-6f3b-4dc9-8bdc-ca35104c399e\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We need a course landing page. We haven’t decided on screen sizes yet.»\nQuestion about the LATEST statement: Which topic does the latest statement discuss or leave undecided? Screen sizes include choices of devices and layouts. Use other for a general project description. Ignore the background.\nOptions: color theme OR services OR screen sizes OR animation OR other",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"screen sizes\",\"message_id\":\"97a092be-6f3b-4dc9-8bdc-ca35104c399e\"}"
+      }
+    ],
+    "source": "97a092be-6f3b-4dc9-8bdc-ca35104c399e",
+    "original": "Do you need mobile layouts, desktop layouts, or both?",
+    "priorDraft": "",
+    "inserted": "Do you need mobile layouts, desktop layouts, or both?",
+    "final": "Please clarify, do you need mobile layouts, desktop layouts, or both?\nCould you also send us a link to your current site?",
+    "beforeSend": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "97a092be-6f3b-4dc9-8bdc-ca35104c399e",
+            "role": "client",
+            "body": "We need a course landing page. We haven’t decided on screen sizes yet.",
+            "time": "2026-12-07T14:54:11.196Z"
+          }
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "97a092be-6f3b-4dc9-8bdc-ca35104c399e",
+            "role": "client",
+            "body": "We need a course landing page. We haven’t decided on screen sizes yet.",
+            "time": "2026-12-07T14:54:11.196Z"
+          }
+        ]
+      },
+      "remaining": [
+        {
+          "source": "initial",
+          "text": "Do you need us to build the page? Which screen sizes should we design for?"
+        },
+        {
+          "source": "97a092be-6f3b-4dc9-8bdc-ca35104c399e",
+          "analysisId": "a5b39bb0-4463-404a-93b9-14732bfb5ff6",
+          "text": "Do you need mobile layouts, desktop layouts, or both?"
+        }
+      ]
+    },
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "97a092be-6f3b-4dc9-8bdc-ca35104c399e",
+            "role": "client",
+            "body": "We need a course landing page. We haven’t decided on screen sizes yet.",
+            "time": "2026-12-07T14:54:11.196Z"
+          },
+          {
+            "id": "1ff934ce-23e1-4741-97eb-6bfbba4f8f40",
+            "role": "studio",
+            "body": "Please clarify, do you need mobile layouts, desktop layouts, or both?\nCould you also send us a link to your current site?",
+            "time": "2026-12-07T14:54:21.497Z"
+          }
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "97a092be-6f3b-4dc9-8bdc-ca35104c399e",
+            "role": "client",
+            "body": "We need a course landing page. We haven’t decided on screen sizes yet.",
+            "time": "2026-12-07T14:54:11.196Z"
+          },
+          {
+            "id": "1ff934ce-23e1-4741-97eb-6bfbba4f8f40",
+            "role": "studio",
+            "body": "Please clarify, do you need mobile layouts, desktop layouts, or both?\nCould you also send us a link to your current site?",
+            "time": "2026-12-07T14:54:21.497Z"
+          }
+        ]
+      },
+      "remaining": [
+        {
+          "source": "initial",
+          "text": "Do you need us to build the page? Which screen sizes should we design for?"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "presentation",
+    "run_id": "28752bcd-2d1d-4305-b8e3-04bd8420939a",
+    "clientInput": "We need a course landing page. We haven’t decided on screen sizes yet.",
+    "model": "qwen2.5:7b",
+    "mode": "live",
+    "message_id": "1d49e1b9-ddca-450d-9535-979a24180a64",
+    "analysis_id": "665e4f67-8ff6-4d91-bb28-189bb6e29c29",
+    "modelQuestion": "Do you need mobile layouts, desktop layouts, or both?",
+    "pendingFields": [],
+    "modelReplies": [
+      {
+        "input": "We need a course landing page. We haven’t decided on screen sizes yet.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"undecided\", \"message_id\": \"1d49e1b9-ddca-450d-9535-979a24180a64\" }"
+      },
+      {
+        "input": "We need a course landing page. We haven’t decided on screen sizes yet.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"1d49e1b9-ddca-450d-9535-979a24180a64\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We need a course landing page. We haven’t decided on screen sizes yet.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"1d49e1b9-ddca-450d-9535-979a24180a64\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We need a course landing page. We haven’t decided on screen sizes yet.»\nQuestion about the LATEST statement: Which topic does the latest statement discuss or leave undecided? Screen sizes include choices of devices and layouts. Use other for a general project description. Ignore the background.\nOptions: color theme OR services OR screen sizes OR animation OR other",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"screen sizes\",\"message_id\":\"1d49e1b9-ddca-450d-9535-979a24180a64\"}"
+      }
+    ],
+    "source": "initial",
+    "original": "Do you need us to build the page? Which screen sizes should we design for?",
+    "priorDraft": "",
+    "inserted": "Do you need us to build the page? Which screen sizes should we design for?",
+    "final": "Should we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+    "beforeSend": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "1d49e1b9-ddca-450d-9535-979a24180a64",
+            "role": "client",
+            "body": "We need a course landing page. We haven’t decided on screen sizes yet.",
+            "time": "2026-12-07T14:54:22.753Z"
+          }
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "1d49e1b9-ddca-450d-9535-979a24180a64",
+            "role": "client",
+            "body": "We need a course landing page. We haven’t decided on screen sizes yet.",
+            "time": "2026-12-07T14:54:22.753Z"
+          }
+        ]
+      },
+      "remaining": [
+        {
+          "source": "initial",
+          "text": "Do you need us to build the page? Which screen sizes should we design for?"
+        },
+        {
+          "source": "1d49e1b9-ddca-450d-9535-979a24180a64",
+          "analysisId": "665e4f67-8ff6-4d91-bb28-189bb6e29c29",
+          "text": "Do you need mobile layouts, desktop layouts, or both?"
+        }
+      ]
+    },
+    "afterReload": {
+      "client": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "1d49e1b9-ddca-450d-9535-979a24180a64",
+            "role": "client",
+            "body": "We need a course landing page. We haven’t decided on screen sizes yet.",
+            "time": "2026-12-07T14:54:22.753Z"
+          },
+          {
+            "id": "feedb160-56a2-43d0-8c97-c544f963d19f",
+            "role": "studio",
+            "body": "Should we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+            "time": "2026-12-07T14:54:32.491Z"
+          }
+        ]
+      },
+      "studio": {
+        "version": 1,
+        "brief": {},
+        "messages": [
+          {
+            "id": "1d49e1b9-ddca-450d-9535-979a24180a64",
+            "role": "client",
+            "body": "We need a course landing page. We haven’t decided on screen sizes yet.",
+            "time": "2026-12-07T14:54:22.753Z"
+          },
+          {
+            "id": "feedb160-56a2-43d0-8c97-c544f963d19f",
+            "role": "studio",
+            "body": "Should we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+            "time": "2026-12-07T14:54:32.491Z"
+          }
+        ]
+      },
+      "remaining": [
+        {
+          "source": "1d49e1b9-ddca-450d-9535-979a24180a64",
+          "analysisId": "665e4f67-8ff6-4d91-bb28-189bb6e29c29",
+          "text": "Do you need mobile layouts, desktop layouts, or both?"
+        }
+      ]
+    },
+    "quick": {
+      "source": "1d49e1b9-ddca-450d-9535-979a24180a64",
+      "text": "Do you need mobile layouts, desktop layouts, or both?",
+      "afterReload": {
+        "client": {
+          "version": 1,
+          "brief": {},
+          "messages": [
+            {
+              "id": "1d49e1b9-ddca-450d-9535-979a24180a64",
+              "role": "client",
+              "body": "We need a course landing page. We haven’t decided on screen sizes yet.",
+              "time": "2026-12-07T14:54:22.753Z"
+            },
+            {
+              "id": "feedb160-56a2-43d0-8c97-c544f963d19f",
+              "role": "studio",
+              "body": "Should we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+              "time": "2026-12-07T14:54:32.491Z"
+            },
+            {
+              "id": "2fcaf0ff-305f-40ed-a4db-e4ea5762936c",
+              "role": "studio",
+              "body": "Do you need mobile layouts, desktop layouts, or both?",
+              "time": "2026-12-07T14:54:33.396Z"
+            }
+          ]
+        },
+        "studio": {
+          "version": 1,
+          "brief": {},
+          "messages": [
+            {
+              "id": "1d49e1b9-ddca-450d-9535-979a24180a64",
+              "role": "client",
+              "body": "We need a course landing page. We haven’t decided on screen sizes yet.",
+              "time": "2026-12-07T14:54:22.753Z"
+            },
+            {
+              "id": "feedb160-56a2-43d0-8c97-c544f963d19f",
+              "role": "studio",
+              "body": "Should we handle the build? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+              "time": "2026-12-07T14:54:32.491Z"
+            },
+            {
+              "id": "2fcaf0ff-305f-40ed-a4db-e4ea5762936c",
+              "role": "studio",
+              "body": "Do you need mobile layouts, desktop layouts, or both?",
+              "time": "2026-12-07T14:54:33.396Z"
+            }
+          ]
+        },
+        "remaining": []
+      }
+    }
+  }
+]

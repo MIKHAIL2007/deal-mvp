@@ -1,0 +1,16 @@
+{
+  "run": "344e3ced-ddb3-4268-a7c0-47b5cf8adf4e",
+  "request": "We are preparing the website for the market interviews.",
+  "model": {
+    "model": "qwen2.5:7b",
+    "content": "{\"answer\": \"web\", \"message_id\": \"4d78538d-89af-4a48-ae87-9545b3586046\"}"
+  },
+  "suggested": "web",
+  "chosen": {
+    "clientId": "leo",
+    "studioId": "meridian",
+    "category": "video"
+  },
+  "setting": "corporate",
+  "privateBudget": "€300–650"
+}

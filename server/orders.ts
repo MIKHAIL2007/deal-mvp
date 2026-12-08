@@ -27,7 +27,7 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
     const v = z
       .strictObject({
         request: text,
-        ids: z.array(z.enum(["light", "still"])).max(2),
+        ids: z.array(z.string().min(1).max(64)).max(200),
       })
       .parse(input);
     const messageId = share(r, role, v.request, v.ids);
@@ -63,10 +63,16 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
   need(
     r.stage === "shared" || r.stage === "sent",
     409,
-    r.stage === "accepted" ? "The proposal has already been accepted" : "Share the brief first",
+    r.stage === "accepted"
+      ? "The proposal has already been accepted"
+      : "Share the brief first",
   );
   if (action === "question") {
-    need(role === "studio", 403, "Only the studio can send a suggested question");
+    need(
+      role === "studio",
+      403,
+      "Only the studio can send a suggested question",
+    );
     const { body, sources } = z
       .strictObject({
         body: z

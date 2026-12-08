@@ -33,9 +33,22 @@ import { englishScenario } from "./english";
 import { themeScenario } from "./theme";
 import { workScopeScenario } from "./work-scope";
 import { deviceRolesScenario } from "./device-roles";
+import { videoPricingScenario } from "./video-pricing";
+import { passportScenario, categoryCorrectionScenario } from "./passport";
+import { proposalMotionScenario } from "./proposal-motion";
+import {
+  coordinatedLayoutsScenario,
+  photoAndLayoutScenario,
+} from "./coordinated-layouts";
 import { reviewScenarios } from "./review";
 try {
   await ready();
+  await photoAndLayoutScenario();
+  await coordinatedLayoutsScenario();
+  await proposalMotionScenario();
+  await passportScenario();
+  await videoPricingScenario();
+  await categoryCorrectionScenario();
   await englishScenario();
   await editableQuestionsScenario();
   await themeScenario();
@@ -170,6 +183,13 @@ try {
         input.format.properties.answer.enum.includes("dark")
       ) {
         assert.equal(prompt, text);
+      } else if (
+        input.format.properties.answer.enum.includes("include animation")
+      ) {
+        assert.deepEqual(prompt.split("\n").slice(0, 2), [
+          'Background (reference only): {"previous_question":null}',
+          "LATEST statement: «" + text + "»",
+        ]);
       } else {
         const background = JSON.parse(
           prompt.split("\n")[0].replace("Background (reference only): ", ""),

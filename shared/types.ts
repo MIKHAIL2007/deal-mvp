@@ -1,3 +1,4 @@
+import type { Participants, Project, PassportInput } from "./projects";
 export type Role = "client" | "studio";
 export type Stage = "draft" | "shared" | "sent" | "accepted";
 export const stages: Record<Stage, string> = {
@@ -7,6 +8,9 @@ export const stages: Record<Stage, string> = {
   accepted: "Accepted",
 };
 export const fields = {
+  duration: { label: "Final duration", options: ["30 seconds", "60 seconds"] },
+  captions: { label: "Captions", options: ["Include captions", "No captions"] },
+  pace: { label: "Editing pace", options: ["Gentle pace", "Fast pace"] },
   theme: { label: "Theme", options: ["Dark", "Light"] },
   work: {
     label: "Scope of work",
@@ -59,7 +63,19 @@ export interface Change {
   value: string;
   quote: string;
 }
+export type PriceRange = [number, number];
+export interface CostChange {
+  before: PriceRange | null;
+  after: PriceRange | null;
+  reason: string;
+  missing: string;
+}
+export interface CostEntry extends CostChange {
+  version: number;
+  afterMessage: string;
+}
 export interface Analysis {
+  preview?: CostChange;
   id: string;
   messageId: string;
   base: number;
@@ -91,15 +107,24 @@ export interface View {
   shared: Preference[];
   messages: Message[];
   analyses: Analysis[];
+  costs?: CostEntry[];
   offer: Offer | null;
   accepted: number | null;
   acceptedBrief?: Brief;
-  client?: { memories: Memory[] };
+  participants?: Participants;
+  client?: {
+    memories: Memory[];
+    project?: Project;
+    budget?: string;
+    history?: string[];
+    input?: PassportInput;
+  };
   studio?: {
     questions: QuestionSuggestion[];
     examples: Example[];
     matches: Example[];
     rate: number;
+    extraHours?: number;
     range: [number, number] | null;
     draft: Terms | null;
     draftRevision: number;

@@ -1,0 +1,417 @@
+{
+  "scenario": "override",
+  "run_id": "8f60530e-ab06-4eeb-b9e6-7cb26fd3d4d5",
+  "opening": "Please design our website with a dark theme.",
+  "followUp": "For this project, please include animation on the website.",
+  "passport": {
+    "id": "still",
+    "label": "No animation"
+  },
+  "shared": [
+    {
+      "id": "still",
+      "label": "No animation"
+    }
+  ],
+  "before": {
+    "client": {
+      "version": 3,
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "motion": "Include animation"
+      },
+      "displayed": "Include animation"
+    },
+    "studio": {
+      "version": 3,
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "motion": "Include animation"
+      },
+      "displayed": "Include animation"
+    }
+  },
+  "requests": [
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "undecided",
+                "dark",
+                "light"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "efcd634c-0ab1-4f39-85f6-60ebd2c42ce0"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify only the customer's choice for THIS page's overall colour theme in the given message.\ndark = the customer chooses a dark page theme or background;\nlight = the customer chooses a light page theme or background;\nundecided = the customer explicitly leaves the current page theme open;\nunspecified = no current choice, including a habitual preference or the colour of an image, a logo, or a single block.\nReturn the exact label in answer and the supplied message_id."
+          },
+          {
+            "role": "user",
+            "content": "Please design our website with a dark theme."
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"efcd634c-0ab1-4f39-85f6-60ebd2c42ce0\"\n}"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "Design only",
+                "Unspecified"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "efcd634c-0ab1-4f39-85f6-60ebd2c42ce0"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "What work is the customer commissioning from the studio?\nDesign only = visual design, not development.\nImplementation only = code, HTML/CSS, or building a page from supplied designs.\nDesign and implementation = the customer explicitly asks the studio for both.\nUnspecified = the decision is open or the message only describes materials, page contents, colours or devices.\nSelect an allowed answer and return the supplied message_id."
+          },
+          {
+            "role": "user",
+            "content": "Please design our website with a dark theme."
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"Design only\", \"message_id\": \"efcd634c-0ab1-4f39-85f6-60ebd2c42ce0\"}"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "undecided",
+                "no animation",
+                "include animation"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "efcd634c-0ab1-4f39-85f6-60ebd2c42ce0"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read a project update and answer ONE multiple-choice reading comprehension question. Ignore profile defaults when choosing the answer. Select the exact English option. Select unspecified if the author does not mention this topic. If they mention the topic but cannot choose, return undecided."
+          },
+          {
+            "role": "user",
+            "content": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «Please design our website with a dark theme.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"efcd634c-0ab1-4f39-85f6-60ebd2c42ce0\" }"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "undecided",
+                "dark",
+                "light"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "138d3a65-a83a-486a-a437-4530736f4f32"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify only the customer's choice for THIS page's overall colour theme in the given message.\ndark = the customer chooses a dark page theme or background;\nlight = the customer chooses a light page theme or background;\nundecided = the customer explicitly leaves the current page theme open;\nunspecified = no current choice, including a habitual preference or the colour of an image, a logo, or a single block.\nReturn the exact label in answer and the supplied message_id."
+          },
+          {
+            "role": "user",
+            "content": "For this project, please include animation on the website."
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"138d3a65-a83a-486a-a437-4530736f4f32\" }"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "Design only",
+                "Design and implementation",
+                "Implementation only",
+                "Unspecified"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "138d3a65-a83a-486a-a437-4530736f4f32"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "What work is the customer commissioning from the studio?\nDesign only = visual design, not development.\nImplementation only = code, HTML/CSS, or building a page from supplied designs.\nDesign and implementation = the customer explicitly asks the studio for both.\nUnspecified = the decision is open or the message only describes materials, page contents, colours or devices.\nSelect an allowed answer and return the supplied message_id."
+          },
+          {
+            "role": "user",
+            "content": "For this project, please include animation on the website."
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"138d3a65-a83a-486a-a437-4530736f4f32\" }"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "undecided",
+                "no animation",
+                "include animation"
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "138d3a65-a83a-486a-a437-4530736f4f32"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Read a project update and answer ONE multiple-choice reading comprehension question. Ignore profile defaults when choosing the answer. Select the exact English option. Select unspecified if the author does not mention this topic. If they mention the topic but cannot choose, return undecided."
+          },
+          {
+            "role": "user",
+            "content": "Background (reference only): {\"previous_question\":null}\nLATEST statement: «For this project, please include animation on the website.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"include animation\",\"message_id\": \"138d3a65-a83a-486a-a437-4530736f4f32\" }"
+      }
+    }
+  ],
+  "mode": "live",
+  "draft": "Design only. Dark theme. Include animation.",
+  "sent": {
+    "client": {
+      "scope": "Design only. Dark theme. Include animation.",
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Design only. Dark theme. Include animation.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "motion": "Include animation"
+      },
+      "version": 3,
+      "accepted": null
+    },
+    "studio": {
+      "scope": "Design only. Dark theme. Include animation.",
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Design only. Dark theme. Include animation.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "motion": "Include animation"
+      },
+      "version": 3,
+      "accepted": null
+    }
+  },
+  "accepted": {
+    "client": {
+      "scope": "Design only. Dark theme. Include animation.",
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Design only. Dark theme. Include animation.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "motion": "Include animation"
+      },
+      "version": 3,
+      "accepted": 1
+    },
+    "studio": {
+      "scope": "Design only. Dark theme. Include animation.",
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Design only. Dark theme. Include animation.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "motion": "Include animation"
+      },
+      "version": 3,
+      "accepted": 1
+    }
+  },
+  "proposalModelCalls": 0
+}

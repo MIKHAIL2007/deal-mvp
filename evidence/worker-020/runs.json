@@ -1,0 +1,112 @@
+{
+  "proposal-motion": [
+    "9be84dc5-8ce2-4175-adc2-be027141f6a1",
+    "d42f7a95-eecc-4552-8d75-77ca9043299d",
+    "aa6586fd-e7ee-4736-a63c-2d6f8c9bfc13",
+    "a8296f44-aa3e-43ec-bb37-a1931761e521",
+    "92bae7db-895e-4af5-9514-ded09c8724a5",
+    "833d5758-97ea-46f4-8e70-fad8725d4ac0",
+    "4858ed8a-ae60-47bc-9d79-8086e16888e3",
+    "8f60530e-ab06-4eeb-b9e6-7cb26fd3d4d5"
+  ],
+  "passport": [
+    "12f76e71-5e0f-407a-907a-cebd7aea8588",
+    "600b424c-40dd-47b7-b0fa-cec438731058",
+    "c1e20d80-d6eb-4536-8ba6-f0897ffa8c70",
+    "61f2e944-68d6-4595-9008-d844a48ea3b8",
+    "30268791-4740-436a-b17d-619d28ecaa6b",
+    "43ecb200-d1f7-4911-9b79-03ca051228e6",
+    "b5b346ca-ecfc-4e17-8ab9-a49ffa3a5a2e"
+  ],
+  "video-pricing": [
+    "d535cb33-a02c-4188-aa86-0220b25f2a70",
+    "68e09a88-b1b5-4d72-a010-91d8871df515",
+    "638a29e8-3170-4337-a84c-18ff2cccfe71"
+  ],
+  "participants": [
+    "76747ecc-fad9-4d14-80bc-2e1a6ea09b43",
+    "97aaf5b6-b553-4eef-b20a-0dedf5f3eecb"
+  ],
+  "english": [
+    "a432ef4a-2897-49ce-9136-49490a1509a2",
+    "2a62eef0-ce19-487a-ab0f-3b6a874b66da",
+    "0b71ea58-1e82-4e42-b706-5a214f77cde2",
+    "bfe83837-2b71-4844-98f1-f2096af561ca"
+  ],
+  "editable-questions": [
+    "03f354d0-6133-417c-a53b-cc5b48a57145",
+    "8d8babdf-8f70-4f34-8330-5f1bfa4d5e48",
+    "7d8488ee-adb6-4851-b92c-89e7abb99d99",
+    "28b05144-47f7-4d67-a501-67b4505ad7a0",
+    "e3a11d6f-0e57-46fd-933f-1ccd4b51c7cd"
+  ],
+  "theme": [
+    "e992835d-d783-4a49-ae50-388886382831",
+    "9dceb8b7-501f-4648-99c7-a807227e9354",
+    "3cabe923-8c6e-44fe-9b7b-afa8ca3ae21e",
+    "4497bb0e-5e53-41d7-84a7-05e8453dce33",
+    "a2d195c0-525f-4a95-8a81-d86021e1b824",
+    "3096dbfc-7b3d-44fe-bd15-fd7469d93083",
+    "7d39ca57-debb-4b2d-8d2f-d71ee4fe8763",
+    "9e4c4f3d-ff01-4f5b-ac22-27fed4e2acf7",
+    "1e6fc99a-1fc9-4d64-8ec0-18997794e5d8",
+    "c513fcd6-d198-4c62-8ec7-94ec89723375"
+  ],
+  "S1": [
+    "3138def4-6144-48bd-aa7e-c601decc66de"
+  ],
+  "S2": [
+    "496ea44e-5adf-4162-a9b6-162eb15cfb9d",
+    "5b0952b8-7284-423c-bdfb-113b59913367"
+  ],
+  "S3": [
+    "7b91dba7-7294-44e6-add6-9dad07003bf3"
+  ],
+  "S4": [
+    "6cd43f6d-8e24-47b7-90a4-5dba9b3fad87"
+  ],
+  "S5": [
+    "8ac12767-a864-4072-95ee-34a4cb0812f7",
+    "919f831c-a0da-47b8-928b-ac02547b60b4"
+  ],
+  "S6": [
+    "82880087-6eb9-4450-a1a1-a54f8f9ca878"
+  ],
+  "A1": [
+    "8a54dcac-a267-49cf-8a43-4b6a524f3b21",
+    "394a2166-d1fe-4b3b-8b0c-cb1e2d368875",
+    "a42d8ff6-8533-4fec-9640-0222ea443356",
+    "1a3d9f6f-e59e-48b9-b4bc-323a872730e9"
+  ],
+  "A2": [
+    "0e5703b7-8dfe-49bb-9f19-526187ab4053",
+    "8d665717-ca7b-49ee-84f4-d8802bf0668f"
+  ],
+  "A3": [
+    "0fac579f-a36a-422c-b8a6-35b0bcbf305b"
+  ],
+  "A1-photo": [
+    "603e0f70-2e61-4bdb-8891-a923101bc1ca",
+    "c845ae5e-0985-47d2-b162-58cb810cacfd",
+    "384d2811-8d06-4fe0-b56a-cb8af8a59dfa",
+    "96f92a2c-929a-4865-ab81-c0f764642f7c",
+    "b2de9277-52d5-4feb-aa88-0fdd0b37d788",
+    "49f6998f-f882-4dea-a24a-94fdbb8addd1",
+    "ed2308a6-b7d0-4e0c-a737-d2a0705990ef"
+  ],
+  "work-scope": [
+    "d33b3ec4-e7ca-44ec-8abc-8b6b4ab791b7",
+    "8a7c1924-51ed-4318-9fe4-d2722fe5256b",
+    "63247219-0981-4bec-8c66-0bcbd9ea1e48",
+    "ad31f1a7-f224-4659-8fff-8a99378867bd",
+    "18486486-0394-46d2-94c1-abbcb41b98ab",
+    "2c427e62-fd54-443d-a6f6-12704c47d0ba",
+    "5339870c-b254-4961-9b1d-6287a8180e4e",
+    "8d03f01b-bfba-4ca5-b4f9-b2098fe7b886",
+    "93368bc4-88a7-4c1e-b47d-05ff22be764e",
+    "6d73cc14-8ee0-457d-a312-c154137370cb",
+    "35aabd2c-eca8-4bbb-bb7d-f121abff8dea",
+    "9583e085-bae5-4a3a-b66d-f50b9f1d0e76",
+    "09b9edc2-7770-4e30-a8b7-a64f5f42da94"
+  ]
+}

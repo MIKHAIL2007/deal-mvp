@@ -231,7 +231,7 @@ async function check(name: string, fn: () => Promise<void>) {
             (call) =>
               call.messageId === message.id &&
               call.reply &&
-              JSON.parse(call.wire).format.properties.answer.enum.includes(
+              JSON.parse(call.wire).format.properties.answer?.enum?.includes(
                 option,
               ),
           );

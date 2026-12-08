@@ -4,9 +4,12 @@ import { recoverAnalyses } from "./model";
 import { resolve } from "node:path";
 import { z } from "zod";
 import { atomic, createRoom, event, Problem, roleView, room } from "./data";
+import { newProject, suggestCategory, intake, editEntry } from "./passport";
+import { write, need } from "./data";
 recoverAnalyses();
+write("UPDATE intake SET status='error' WHERE status='running'");
 const app = express();
-app.use(express.json({ limit: "24kb" }));
+app.use(express.json({ limit: "64kb" }));
 app.use("/api", (_req, res, next) => {
   res.set("Cache-Control", "no-store");
   next();
@@ -23,6 +26,39 @@ app.get(path, (req, res) =>
     ),
   ),
 );
+const passportActions = {
+  projects: newProject,
+  category: suggestCategory,
+  intake,
+  preference: editEntry,
+};
+app.post(path + "/:action", async (req, res, next) => {
+  const action = String(req.params.action);
+  if (!Object.hasOwn(passportActions, action)) return next();
+  try {
+    need(
+      req.params.role === "client",
+      403,
+      "Only the client can manage a passport",
+    );
+    res.json(
+      await passportActions[action as keyof typeof passportActions](
+        room(String(req.params.run)),
+        req.body,
+      ),
+    );
+  } catch (e) {
+    if (
+      action === "category" &&
+      !(e instanceof Problem || e instanceof z.ZodError)
+    )
+      return res.status(503).json({
+        error:
+          "Category suggestion unavailable. Retry or select the service yourself.",
+      });
+    next(e);
+  }
+});
 app.post(path + "/:action", (req, res, next) => {
   const { run, action } = z
     .object({ run: z.string(), action: z.string() })

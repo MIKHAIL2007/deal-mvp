@@ -1,3 +1,5 @@
+import { Passport, ProjectEntry } from "./passport";
+import { clients, studios, categories } from "../shared/projects";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -110,6 +112,7 @@ function NewRun({ role, present = false }: { role: Role; present?: boolean }) {
     <>
       <button
         disabled={busy}
+        title="Start an independent demo with a fresh history"
         className="new-run"
         onClick={async () => {
           setBusy(true);
@@ -153,10 +156,16 @@ function Sidebar({
           <span
             className={"avatar " + (v.role === "client" ? "peach" : "mint")}
           >
-            {v.role === "client" ? "A" : "F"}
+            {v.role === "client"
+              ? clients[v.participants?.clientId ?? "anna"][0]
+              : studios[v.participants?.studioId ?? "forma"].name[0]}
           </span>
           <div>
-            <strong>{v.role === "client" ? "Anna" : "Forma Studio"}</strong>
+            <strong>
+              {v.role === "client"
+                ? clients[v.participants?.clientId ?? "anna"]
+                : studios[v.participants?.studioId ?? "forma"].name + " Studio"}
+            </strong>
             <small>{v.role === "client" ? "Client" : "Studio manager"}</small>
           </div>
         </div>
@@ -207,6 +216,10 @@ function Pane({
       </div>
     );
   const props = { v, act, busy };
+  const name =
+    role === "client"
+      ? clients[v.participants?.clientId ?? "anna"]
+      : studios[v.participants?.studioId ?? "forma"].name;
   return (
     <div className={present ? "pane" : "app"} data-role={role}>
       {!present && <Sidebar v={v} tab={tab} onTab={setTab} />}
@@ -219,9 +232,9 @@ function Pane({
                   "avatar sm " + (role === "client" ? "peach" : "mint")
                 }
               >
-                {role === "client" ? "A" : "F"}
+                {name[0]}
               </span>
-              <b>{role === "client" ? "Client · Anna" : "Studio · Forma"}</b>
+              <b>{names[role] + " · " + name}</b>
               <Tag>{stages[v.stage]}</Tag>
               <button
                 onClick={toggle}
@@ -237,7 +250,11 @@ function Pane({
           <header className="top">
             <div className="order-heading">
               <span>Order {String(v.number).padStart(3, "0")}</span>
-              <h1>Landing page project</h1>
+              <h1>
+                {v.participants
+                  ? categories[v.participants.category] + " project"
+                  : "Landing page project"}
+              </h1>
             </div>
             <Roles run={run} role={role} />
           </header>
@@ -262,7 +279,7 @@ function Pane({
           )}
           {!present && (
             <div className="order-context">
-              <b>{role === "client" ? "Anna · Client" : "Forma · Studio"}</b>
+              <b>{name + " · " + names[role]}</b>
               <Tag>{stages[v.stage]}</Tag>
             </div>
           )}
@@ -276,7 +293,10 @@ function Pane({
             <div className="stack">
               {tab === "memory" ? (
                 role === "client" ? (
-                  <Profile v={v} />
+                  <>
+                    <Profile {...props} />
+                    <ProjectEntry v={v} />
+                  </>
                 ) : (
                   <Estimate v={v} all />
                 )
@@ -286,7 +306,14 @@ function Pane({
                 <>
                   {v.offer && <OfferCard {...props} />}
                   {v.stage === "draft" && role === "client" ? (
-                    <Share {...props} />
+                    <>
+                      {v.client?.project ? (
+                        <Passport {...props} />
+                      ) : (
+                        <ProjectEntry v={v} />
+                      )}
+                      <Share {...props} />
+                    </>
                   ) : v.accepted ? (
                     <details className="history">
                       <summary>Conversation history</summary>
@@ -294,6 +321,9 @@ function Pane({
                     </details>
                   ) : (
                     <Discussion {...props} />
+                  )}
+                  {role === "client" && v.stage !== "draft" && (
+                    <ProjectEntry v={v} />
                   )}
                   {role === "studio" &&
                     v.stage !== "draft" &&

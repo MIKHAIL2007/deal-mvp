@@ -1,10 +1,10 @@
 # Deal
 
-Deal is a local order room for Anna and Forma Studio. The two sides can discuss a landing page, confirm changes to a shared brief and agree on a versioned proposal. The live assistant runs on your computer. Each new order starts in English.
+Deal is a local order room for web design and video editing. A client can build a private Preference Passport, choose a studio and share selected summaries. Both sides see confirmed requirements, changes in estimated cost and the versioned studio proposal. The live assistant runs on your computer. Each new order starts in English.
 
 ## Run Deal
 
-1. Get the code. For the team's published version, [download the public ZIP](https://github.com/MIKHAIL2007/deal-mvp/archive/refs/heads/main.zip) or clone the repository. Open a terminal in the folder containing `package.json`. To reproduce the English edition from its cumulative patch, use the commands under **Apply the handoff** below.
+1. Get the code. For the team's published version, [download the public ZIP](https://github.com/MIKHAIL2007/deal-mvp/archive/refs/heads/main.zip) or clone the repository. Open a terminal in the folder containing `package.json`. To reproduce the passport and pricing edition from its cumulative patch, use the commands under **Apply the handoff** below.
 2. Install Node.js with npm and Ollama. Node.js 24.x is recommended for this project. The minimum is 22.18, which includes SQLite. Start the Ollama app or run `ollama serve` in a separate terminal. [Node.js](https://nodejs.org/en/download) · [Ollama](https://ollama.com/download) · [Git](https://git-scm.com/install/)
 3. Download the weights once (about 4.7 GB), then build and start the application.
 
@@ -25,7 +25,14 @@ git clone https://github.com/MIKHAIL2007/deal-mvp.git
 cd deal-mvp
 ```
 
-## Walk through an order
+## Start with a new client
+
+1. Choose **Set up project** on the Preference Passport card. Mira starts with an empty history. Select the client and **Personal** or **Corporate**, describe the project and choose **Suggest service**. Review the suggested category, choose a studio and open the project passport.
+2. Upload a UTF-8 **.txt** file (up to 8,000 characters), or select a service example and explain what you like or dislike. Choose **Analyse preferences** for a private live reading. You can edit or delete the resulting summaries. Select the ones to share under **Start your brief**, then choose **Share brief**. **Skip and start order** immediately opens the discussion with an empty selection.
+3. For a video, try “Deliver a thirty-second cut with a gentle editing pace.” Review the estimate preview and apply it. With Splice the 30-second cut starts at €180–240. “Please add subtitles to the finished film.” changes the estimate to €240–300 after confirmation. The studio can send a different price from **Proposal**.
+4. Use **Start another project → Set up project** in the room or in **My preferences** to keep the same client's passport. Select another studio, context or service. Each new order starts with an empty permission selection. **New order** starts an independent demo.
+
+## Walk through Anna’s web order
 
 1. Choose **Presentation view** to see Client and Studio side by side, or open Studio in another tab of the same order. Both URLs must contain the same `run` ID. On a phone, use **Client** and **Studio** to switch roles.
 2. As Anna, leave **I usually prefer a light background** checked, uncheck **No animation** and share the prefilled request “We need a landing page for our new course. For this project, use a dark theme.” **View source** opens the private project and review behind each preference. Choose **Share brief**.
@@ -44,7 +51,10 @@ npm run check
 npm test
 npm run build
 npm run test:ui -- english
+npm run test:ui -- passport participants video-pricing
 npm run test:ui -- editable-questions
+npm run test:ui -- coordinated-layouts
+npm run test:ui -- photo-and-layout
 npm run test:ui
 ```
 
@@ -60,12 +70,12 @@ Archived traces under `evidence/` are also readable on a clean installation. [Ha
 
 ## Apply the handoff
 
-The 017 patch is cumulative. In a separate clone, check out the original two-file base, then apply the downloaded patch using its absolute path.
+The 022 patch is cumulative. In a separate clone, check out the original two-file base, then apply the downloaded patch using its absolute path.
 
 ```sh
 git switch --detach 5394783
-git apply --check /path/to/017-deal-page-theme.patch
-git apply /path/to/017-deal-page-theme.patch
+git apply --check /path/to/022-deal-photo-and-layout.patch
+git apply /path/to/022-deal-photo-and-layout.patch
 ```
 
 Then run the installation and build commands above. Keep an existing database if you want to reopen earlier orders. The server recognises older structured field values. Stored messages, quoted text and proposal terms retain their original wording.
@@ -88,6 +98,8 @@ If the assistant says **Model unavailable**, start Ollama, check `ollama list` a
 
 | Files | Responsibility |
 | --- | --- |
+| `server/passport.ts`, `server/project-store.ts` | Owner-only intake, saved sources, scoped passports and participant setup |
+| `server/video.ts`, `server/pricing.ts` | Grounded video requirements and deterministic estimates from the selected studio |
 | `server/data.ts` | SQLite schema, sample projects, private role views and the estimate in euro cents |
 | `server/main.ts`, `server/orders.ts` | Local HTTP API, role and version checks, sending and accepting an offer |
 | `server/model.ts`, `server/model-config.ts` | Allowed model context, Ollama model tag, structured replies, retries and confirmed updates |
@@ -99,10 +111,10 @@ SQLite keeps the client profile, studio project history and shared preferences s
 
 Ollama receives one structured question at a time. For page styling it sees the current message. For work it distinguishes an assignment from material the client already has. For each device it reads whether the customer wants a layout, excludes it or depicts the device in the page content. Where needed, a further question distinguishes adding a layout from replacing one. Each reply includes its message ID. The server validates the answers and quotes the original text before showing suggested changes. An interrupted or invalid analysis can be retried from the conversation.
 
-Run one case with `npm run test:ui -- S3`, or pass several names. S1 covers acceptance, S2 live interpretation, S3 privacy, S4 provider failure, S5 version conflicts, repeated acceptance and order isolation, and S6 presentation and mobile layout. The other cases are `A1`, `A2`, `A3`, `A1-photo`, `work-scope`, `theme`, `editable-questions` and `english`.
+Run one case with `npm run test:ui -- S3`, or pass several names. S1 covers acceptance, S2 live interpretation, S3 privacy, S4 provider failure, S5 version conflicts, repeated acceptance and order isolation, and S6 presentation and mobile layout. Run `npm run test:ui -- proposal-motion` to check animation terms against the shared preference and confirmed brief. The passport and pricing cases are `passport`, `participants` and `video-pricing`. The other cases are `A1`, `A2`, `A3`, `A1-photo`, `work-scope`, `theme`, `editable-questions` and `english`.
 
 ## Demo boundaries
 
-The role switch is intended for a local demonstration on one computer. Studio estimates come from matching the confirmed work and layout fields to historical examples. The assistant proposes changes to four fields covering theme, scope of work, layouts and animation. A person confirms each proposed update. Other requests can be discussed and included in the editable scope. An unsent question draft lives in the current discussion tab until navigation or refresh.
+The role switch is intended for a local demonstration on one computer. Web estimates use confirmed scope and layouts. Video estimates use the studio’s demonstrated hours, final duration (30 or 60 seconds) and captions. Editing pace can change without affecting cost. English-language video requests are supported. Each confirmed update creates one public estimate entry; the studio’s cases and hourly rate stay in the studio view. A person confirms each proposed update. Other requests can be discussed and included in the editable scope. An unsent question draft lives in the current discussion tab until navigation or refresh.
 
 The `theme` Chrome scenario checks a dark theme for an entire page with concert photos and a photo of a dark laptop in the hero section. Only the page-wide choice offers **Apply to brief**.

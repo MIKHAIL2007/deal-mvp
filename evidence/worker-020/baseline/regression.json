@@ -1,0 +1,10 @@
+{
+  "domain": {
+    "exit_code": 1,
+    "cause": "unexpected No animation in the automatic scope"
+  },
+  "chrome": {
+    "exit_code": 1,
+    "cause": "unexpected No animation in the automatic scope"
+  }
+}

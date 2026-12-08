@@ -1,0 +1,46 @@
+{
+  "run_id": "022013f7-c8b0-4879-83a9-2c9df206ab96",
+  "draft": "Design only. Mobile and desktop layouts. Dark theme. No animation.",
+  "client": {
+    "offer": {
+      "version": 1,
+      "briefVersion": 3,
+      "scope": "Design only. Mobile and desktop layouts. Dark theme. No animation.",
+      "cents": 28000,
+      "due": "2026-12-11"
+    },
+    "brief": {
+      "theme": "Dark",
+      "work": "Design only",
+      "formats": "Mobile and desktop layouts"
+    },
+    "version": 3,
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ]
+  },
+  "studio": {
+    "offer": {
+      "version": 1,
+      "briefVersion": 3,
+      "scope": "Design only. Mobile and desktop layouts. Dark theme. No animation.",
+      "cents": 28000,
+      "due": "2026-12-11"
+    },
+    "brief": {
+      "theme": "Dark",
+      "work": "Design only",
+      "formats": "Mobile and desktop layouts"
+    },
+    "version": 3,
+    "shared": [
+      {
+        "id": "still",
+        "label": "No animation"
+      }
+    ]
+  }
+}

@@ -1,9 +1,12 @@
+import { CostSummary } from "./cost";
+import { Source } from "./source";
+import { clients, studios } from "../shared/projects";
+import { PreferenceRow } from "./passport";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowUp,
   BookOpen,
   Check,
-  ChevronDown,
   FlaskConical,
   History,
   LoaderCircle,
@@ -18,29 +21,17 @@ import {
   fields,
   initialRequest,
   type Analysis,
-  type Memory,
   type View,
 } from "../shared/types";
 import { Empty, Private, SectionHead, Tag } from "./ui";
 import type { Act } from "./useRoom";
-export function Source({ memory: m }: { memory: Memory }) {
-  return (
-    <details className="source">
-      <summary>
-        <BookOpen size={13} />
-        View source
-        <ChevronDown size={12} />
-      </summary>
-      <div>
-        <b>{m.project}</b> · {m.studio}
-        <blockquote>«{m.quote}»</blockquote>
-      </div>
-    </details>
-  );
-}
 export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
-  const [request, setRequest] = useState(initialRequest),
-    [ids, setIds] = useState<string[]>(["light", "still"]);
+  const [request, setRequest] = useState(
+      v.client?.project?.description || initialRequest,
+    ),
+    [ids, setIds] = useState<string[]>(
+      v.participants ? [] : ["light", "still"],
+    );
   return (
     <section className="card">
       <SectionHead title="Start your brief" icon={Send}>
@@ -50,7 +41,12 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
         className="share-form"
         onSubmit={async (e) => {
           e.preventDefault();
-          await act("share", { request, ids });
+          await act("share", {
+            request,
+            ids: ids.filter((id) =>
+              v.client!.memories.some((m) => m.id === id),
+            ),
+          });
         }}
       >
         <label htmlFor={"req-" + v.run}>
@@ -102,24 +98,45 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
     </section>
   );
 }
-export function Profile({ v }: { v: View }) {
+export function Profile({
+  v,
+  act,
+  busy,
+}: {
+  v: View;
+  act: Act;
+  busy: boolean;
+}) {
   return (
     <section className="card">
       <SectionHead title="Your preferences" icon={History}>
         <Private />
       </SectionHead>
       <div className="body">
-        {v.client!.memories.map((m) => (
-          <div className="memory" key={m.id}>
-            <span className="memory-icon">
-              <BookOpen size={18} />
-            </span>
-            <div>
-              <h3>{m.label}</h3>
-              <Source memory={m} />
+        {v.client?.project && (
+          <>
+            <p>Usual budget: {v.client.budget}</p>
+            <p>
+              Previous projects:{" "}
+              {v.client.history?.join(", ") || "No previous projects"}
+            </p>
+          </>
+        )}
+        {v.client!.memories.map((m) =>
+          v.participants ? (
+            <PreferenceRow key={m.id} {...{ m, act, busy }} />
+          ) : (
+            <div className="memory" key={m.id}>
+              <span className="memory-icon">
+                <BookOpen size={18} />
+              </span>
+              <div>
+                <h3>{m.label}</h3>
+                <Source memory={m} />
+              </div>
             </div>
-          </div>
-        ))}
+          ),
+        )}
       </div>
     </section>
   );
@@ -185,15 +202,17 @@ function Assistant({
                 <RefreshCw size={14} />
                 Retry analysis
               </button>
-              <button
-                onClick={() =>
-                  act("message", { body: exampleMessage, mode: "fixture" })
-                }
-                disabled={busy}
-              >
-                <FlaskConical size={14} />
-                Try practice example
-              </button>
+              {v.participants?.category !== "video" && (
+                <button
+                  onClick={() =>
+                    act("message", { body: exampleMessage, mode: "fixture" })
+                  }
+                  disabled={busy}
+                >
+                  <FlaskConical size={14} />
+                  Try practice example
+                </button>
+              )}
             </div>
           )}
         </>
@@ -230,6 +249,7 @@ function Assistant({
                 {v.shared.find((p) => p.id === "light")?.label}”.
               </p>
             )}
+          {a.preview && <CostSummary value={a.preview} />}
           {question}
           {a.status === "suggested" &&
             a.changes.length > 0 &&
@@ -290,6 +310,8 @@ export function Discussion({
     editor = useRef<HTMLTextAreaElement>(null),
     list = useRef<HTMLDivElement>(null),
     nearEnd = useRef(true);
+  const clientName = clients[v.participants?.clientId ?? "anna"],
+    studioName = studios[v.participants?.studioId ?? "forma"].name;
   const questions = v.studio?.questions ?? [];
   const initial = questions.find((q) => q.source === "initial");
   const unavailable = sources.some(
@@ -362,41 +384,54 @@ export function Discussion({
         }}
       >
         {v.messages.length === 0 ? (
-          <Empty title="Waiting for Anna’s brief">
-            Anna’s request and shared preferences will appear here.
+          <Empty title={"Waiting for " + clientName + "’s brief"}>
+            {clientName}’s request and shared preferences will appear here.
           </Empty>
         ) : (
           v.messages.map((m) => (
-            <article className="message" key={m.id}>
-              <div className="msg-header">
-                <span
-                  className={
-                    "avatar sm " + (m.role === "client" ? "peach" : "mint")
-                  }
-                >
-                  {m.role === "client" ? "A" : "F"}
-                </span>
-                <b>{m.role === "client" ? "Anna" : "Forma Studio"}</b>
-                <time>
-                  {new Date(m.time).toLocaleTimeString("en-GB", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </time>
-              </div>
-              <p className="bubble">{m.body}</p>
-              {v.analyses
-                .filter((a) => a.messageId === m.id)
-                .map((a) => (
-                  <Assistant
-                    key={a.id}
-                    {...{ a, v, act, busy }}
-                    question={questionActions(
-                      questions.find((q) => q.analysisId === a.id),
-                    )}
+            <div key={m.id}>
+              <article className="message">
+                <div className="msg-header">
+                  <span
+                    className={
+                      "avatar sm " + (m.role === "client" ? "peach" : "mint")
+                    }
+                  >
+                    {m.role === "client" ? clientName[0] : studioName[0]}
+                  </span>
+                  <b>
+                    {m.role === "client" ? clientName : studioName + " Studio"}
+                  </b>
+                  <time>
+                    {new Date(m.time).toLocaleTimeString("en-GB", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </time>
+                </div>
+                <p className="bubble">{m.body}</p>
+                {v.analyses
+                  .filter((a) => a.messageId === m.id)
+                  .map((a) => (
+                    <Assistant
+                      key={a.id}
+                      {...{ a, v, act, busy }}
+                      question={questionActions(
+                        questions.find((q) => q.analysisId === a.id),
+                      )}
+                    />
+                  ))}
+              </article>
+              {v.costs
+                ?.filter((cost) => cost.afterMessage === m.id)
+                .map((cost) => (
+                  <CostSummary
+                    key={cost.version}
+                    value={cost}
+                    version={cost.version}
                   />
                 ))}
-            </article>
+            </div>
           ))
         )}
       </div>

@@ -1,0 +1,186 @@
+[
+  {
+    "scenario": "original",
+    "run_id": "a8296f44-aa3e-43ec-bb37-a1931761e521",
+    "client": {
+      "stage": "accepted",
+      "version": 2,
+      "accepted": 1,
+      "offer": {
+        "version": 1,
+        "briefVersion": 2,
+        "scope": "Please design our website with a dark theme.\nDesign only. Dark theme. No animation.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "acceptedBrief": {
+        "theme": "Dark",
+        "work": "Design only"
+      },
+      "shared": [
+        {
+          "id": "still",
+          "label": "No animation"
+        }
+      ]
+    },
+    "studio": {
+      "stage": "accepted",
+      "version": 2,
+      "accepted": 1,
+      "offer": {
+        "version": 1,
+        "briefVersion": 2,
+        "scope": "Please design our website with a dark theme.\nDesign only. Dark theme. No animation.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "acceptedBrief": {
+        "theme": "Dark",
+        "work": "Design only"
+      },
+      "shared": [
+        {
+          "id": "still",
+          "label": "No animation"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "edited",
+    "run_id": "d42f7a95-eecc-4552-8d75-77ca9043299d",
+    "client": {
+      "stage": "accepted",
+      "version": 2,
+      "accepted": 1,
+      "offer": {
+        "version": 1,
+        "briefVersion": 2,
+        "scope": "Please design our website with a dark theme.\nDesign only. Dark theme.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "acceptedBrief": {
+        "theme": "Dark",
+        "work": "Design only"
+      },
+      "shared": [
+        {
+          "id": "still",
+          "label": "Gentle animation is welcome"
+        }
+      ]
+    },
+    "studio": {
+      "stage": "accepted",
+      "version": 2,
+      "accepted": 1,
+      "offer": {
+        "version": 1,
+        "briefVersion": 2,
+        "scope": "Please design our website with a dark theme.\nDesign only. Dark theme.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "acceptedBrief": {
+        "theme": "Dark",
+        "work": "Design only"
+      },
+      "shared": [
+        {
+          "id": "still",
+          "label": "Gentle animation is welcome"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "hidden",
+    "run_id": "833d5758-97ea-46f4-8e70-fad8725d4ac0",
+    "client": {
+      "stage": "accepted",
+      "version": 2,
+      "accepted": 1,
+      "offer": {
+        "version": 1,
+        "briefVersion": 2,
+        "scope": "Please design our website with a dark theme.\nDesign only. Dark theme.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "acceptedBrief": {
+        "theme": "Dark",
+        "work": "Design only"
+      },
+      "shared": []
+    },
+    "studio": {
+      "stage": "accepted",
+      "version": 2,
+      "accepted": 1,
+      "offer": {
+        "version": 1,
+        "briefVersion": 2,
+        "scope": "Please design our website with a dark theme.\nDesign only. Dark theme.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "acceptedBrief": {
+        "theme": "Dark",
+        "work": "Design only"
+      },
+      "shared": []
+    }
+  },
+  {
+    "scenario": "override",
+    "run_id": "8f60530e-ab06-4eeb-b9e6-7cb26fd3d4d5",
+    "client": {
+      "stage": "accepted",
+      "version": 3,
+      "accepted": 1,
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Design only. Dark theme. Include animation.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "acceptedBrief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "motion": "Include animation"
+      },
+      "shared": [
+        {
+          "id": "still",
+          "label": "No animation"
+        }
+      ]
+    },
+    "studio": {
+      "stage": "accepted",
+      "version": 3,
+      "accepted": 1,
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Design only. Dark theme. Include animation.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "acceptedBrief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "motion": "Include animation"
+      },
+      "shared": [
+        {
+          "id": "still",
+          "label": "No animation"
+        }
+      ]
+    }
+  }
+]

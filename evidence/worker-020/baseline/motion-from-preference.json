@@ -1,0 +1,57 @@
+{
+  "run_id": "b43fe3e2-3690-4619-976c-9cead67eb5e6",
+  "shared": [
+    {
+      "id": "still",
+      "label": "No animation"
+    }
+  ],
+  "messages": [
+    {
+      "role": "client",
+      "body": "Please design our website with a dark theme."
+    }
+  ],
+  "analyses": [
+    {
+      "model": "qwen2.5:7b",
+      "mode": "live",
+      "changes": [
+        {
+          "field": "theme",
+          "value": "Dark",
+          "quote": "Please design our website with a dark theme."
+        },
+        {
+          "field": "work",
+          "value": "Design only",
+          "quote": "Please design our website with a dark theme."
+        },
+        {
+          "field": "motion",
+          "value": "No animation",
+          "quote": "Please design our website with a dark theme."
+        }
+      ],
+      "status": "applied"
+    }
+  ],
+  "briefs": [
+    {
+      "version": 0,
+      "fields": {}
+    },
+    {
+      "version": 1,
+      "fields": {}
+    },
+    {
+      "version": 2,
+      "fields": {
+        "theme": "Dark",
+        "work": "Design only",
+        "motion": "No animation"
+      }
+    }
+  ]
+}

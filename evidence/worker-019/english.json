@@ -1,0 +1,309 @@
+[
+  {
+    "run_id": "5ec86486-cd8d-4a50-b307-924b2521adc9",
+    "input": "We need a landing page for our new course. For this project, use a dark theme.",
+    "analysis_id": "4305fa4e-5ed0-4424-857c-35f10ecb36a8",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "input": "We need a landing page for our new course. For this project, use a dark theme.",
+        "model": "qwen2.5:7b",
+        "content": "{\n  \"answer\": \"dark\",\n  \"message_id\": \"71c79773-01ad-40cd-b602-f79ca275ac7e\"\n}"
+      },
+      {
+        "input": "We need a landing page for our new course. For this project, use a dark theme.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"71c79773-01ad-40cd-b602-f79ca275ac7e\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «We need a landing page for our new course. For this project, use a dark theme.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"71c79773-01ad-40cd-b602-f79ca275ac7e\" }"
+      }
+    ],
+    "fields": [
+      {
+        "field": "theme",
+        "value": "Dark",
+        "quote": "use a dark theme."
+      }
+    ],
+    "studioQuestion": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nTheme\nDark\nuse a dark theme.\n\nShared preference: “I usually prefer a light background”.\n\nEstimate preview\nPending → Pending\n\nTheme · Dark\n\nConfirm scope of work and layouts to estimate the page.\n\nApply to brief\nDismiss"
+  },
+  {
+    "run_id": "5ec86486-cd8d-4a50-b307-924b2521adc9",
+    "input": "Design only. We need layouts for both mobile and desktop.",
+    "analysis_id": "641b46b6-a10e-43ae-861b-542ff5fccfb5",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "input": "Design only. We need layouts for both mobile and desktop.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"undecided\", \"message_id\": \"3fd015e8-a2d3-4efb-a395-e7235618ac6b\" }"
+      },
+      {
+        "input": "Design only. We need layouts for both mobile and desktop.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Design only\",\"message_id\": \"3fd015e8-a2d3-4efb-a395-e7235618ac6b\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{\"theme\":\"Dark\"},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":\"Do you need us to build the page? Which screen sizes should we design for?\\nCould you also send us a link to your current site?\"}\nLATEST statement: «Design only. We need layouts for both mobile and desktop.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"3fd015e8-a2d3-4efb-a395-e7235618ac6b\" }"
+      },
+      {
+        "input": "Design only. We need layouts for both [mobile] and desktop.",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"3fd015e8-a2d3-4efb-a395-e7235618ac6b\"}"
+      },
+      {
+        "input": "Design only. We need layouts for both mobile and [desktop].",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"3fd015e8-a2d3-4efb-a395-e7235618ac6b\"}"
+      }
+    ],
+    "fields": [
+      {
+        "field": "work",
+        "value": "Design only",
+        "quote": "Design only. We need layouts for both mobile and desktop."
+      },
+      {
+        "field": "formats",
+        "value": "Mobile and desktop layouts",
+        "quote": "Design only. We need layouts for both mobile and desktop."
+      }
+    ],
+    "studioQuestion": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nDesign only\nLayouts\nMobile and desktop layouts\nDesign only. We need layouts for both mobile and desktop.\nEstimate preview\nPending → €200–€300\n\nScope of work · Design only. Layouts · Mobile and desktop layouts\n\nApply to brief\nDismiss"
+  },
+  {
+    "run_id": "5ec86486-cd8d-4a50-b307-924b2521adc9",
+    "baseline": {
+      "client": {
+        "version": 1,
+        "brief": {}
+      },
+      "studio": {
+        "version": 1,
+        "brief": {}
+      }
+    },
+    "themed": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark"
+        }
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "theme": "Dark"
+        }
+      }
+    },
+    "finalBrief": {
+      "client": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        }
+      },
+      "studio": {
+        "version": 3,
+        "brief": {
+          "theme": "Dark",
+          "work": "Design only",
+          "formats": "Mobile and desktop layouts"
+        }
+      }
+    },
+    "edited": "Do you need us to build the page? Which screen sizes should we design for?\nCould you also send us a link to your current site?",
+    "estimate": [
+      20000,
+      30000
+    ],
+    "offer": {
+      "version": 1,
+      "briefVersion": 3,
+      "scope": "Design only. Mobile and desktop layouts. Dark theme.\nWe need a landing page for our new course.",
+      "cents": 27500,
+      "due": "2026-12-11"
+    },
+    "accepted": 1,
+    "desktopWidth": 1536,
+    "mobileWidth": 390
+  },
+  {
+    "run_id": "1bcdc77f-a081-4a71-bbaa-86375e253ad1",
+    "input": "The Figma designs are ready. We only need you to build the page in HTML and CSS.",
+    "analysis_id": "a2b23cd1-0540-4797-b7cf-a8c2c46bcbbe",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "input": "The Figma designs are ready. We only need you to build the page in HTML and CSS.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"9809b8f2-c2ac-4365-97a2-d3794b7f3eea\" }"
+      },
+      {
+        "input": "Client message: The Figma designs are ready. We only need you to build the page in HTML and CSS.\nClassify the studio assignment: We only need you to build the page in HTML and CSS.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Implementation only\", \"message_id\": \"9809b8f2-c2ac-4365-97a2-d3794b7f3eea\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «The Figma designs are ready. We only need you to build the page in HTML and CSS.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"9809b8f2-c2ac-4365-97a2-d3794b7f3eea\" }"
+      }
+    ],
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "We only need you to build the page in HTML and CSS."
+      }
+    ],
+    "studioQuestion": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nWe only need you to build the page in HTML and CSS.\nEstimate preview\nPending → Pending\n\nScope of work · Implementation only\n\nConfirm layouts to estimate the page.\n\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {}
+      },
+      "studio": {
+        "version": 1,
+        "brief": {}
+      }
+    },
+    "afterRefresh": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        }
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        }
+      }
+    }
+  },
+  {
+    "run_id": "fb404008-6314-49ec-9520-bef7ae26d77d",
+    "input": "Add a photo of a dark laptop to the hero section.",
+    "analysis_id": "a2abca6c-509f-4ddc-a10d-3af556e8686b",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "input": "Add a photo of a dark laptop to the hero section.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"dark\", \"message_id\": \"b83656c2-2f1e-4f64-ab90-5c34ab23af4f\" }"
+      },
+      {
+        "input": "Add a photo of a dark laptop to the hero section.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Unspecified\", \"message_id\": \"b83656c2-2f1e-4f64-ab90-5c34ab23af4f\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «Add a photo of a dark laptop to the hero section.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"b83656c2-2f1e-4f64-ab90-5c34ab23af4f\" }"
+      },
+      {
+        "input": "photo of a dark [laptop]",
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\": \"requested layout\", \"message_id\": \"b83656c2-2f1e-4f64-ab90-5c34ab23af4f\"}"
+      }
+    ],
+    "fields": [],
+    "studioQuestion": "",
+    "card": "Deal assistant\nLive model\n\nNo brief changes suggested.",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {}
+      },
+      "studio": {
+        "version": 1,
+        "brief": {}
+      }
+    },
+    "afterRefresh": {
+      "client": {
+        "version": 1,
+        "brief": {}
+      },
+      "studio": {
+        "version": 1,
+        "brief": {}
+      }
+    }
+  },
+  {
+    "run_id": "8281d0bb-ecb8-49ab-8f87-eb3b31b2e85c",
+    "input": "Our mockups are approved. Please turn them into a working website.",
+    "analysis_id": "177f5612-b922-4889-8607-d9a873ca5b9f",
+    "mode": "live",
+    "model": "qwen2.5:7b",
+    "replies": [
+      {
+        "input": "Our mockups are approved. Please turn them into a working website.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\", \"message_id\": \"3a96cae8-25c3-4fae-9125-a160e61a7f6c\" }"
+      },
+      {
+        "input": "Client message: Our mockups are approved. Please turn them into a working website.\nClassify the studio assignment: Please turn them into a working website.",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"Implementation only\",\"message_id\": \"3a96cae8-25c3-4fae-9125-a160e61a7f6c\" }"
+      },
+      {
+        "input": "Background (reference only): {\"brief\":{},\"preferences\":[{\"id\":\"light\",\"label\":\"I usually prefer a light background\"}],\"previous_question\":null}\nLATEST statement: «Our mockups are approved. Please turn them into a working website.»\nQuestion about the LATEST statement: Does the author explicitly request or reject animation?\nOptions: unspecified OR undecided OR no animation OR include animation",
+        "model": "qwen2.5:7b",
+        "content": "{ \"answer\": \"unspecified\",\"message_id\": \"3a96cae8-25c3-4fae-9125-a160e61a7f6c\" }"
+      }
+    ],
+    "fields": [
+      {
+        "field": "work",
+        "value": "Implementation only",
+        "quote": "Please turn them into a working website."
+      }
+    ],
+    "studioQuestion": "",
+    "card": "Deal assistant\nLive model\nSuggested brief update\nScope of work\nImplementation only\nPlease turn them into a working website.\nEstimate preview\nPending → Pending\n\nScope of work · Implementation only\n\nConfirm layouts to estimate the page.\n\nApply to brief\nDismiss",
+    "before": {
+      "client": {
+        "version": 1,
+        "brief": {}
+      },
+      "studio": {
+        "version": 1,
+        "brief": {}
+      }
+    },
+    "afterRefresh": {
+      "client": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        }
+      },
+      "studio": {
+        "version": 2,
+        "brief": {
+          "work": "Implementation only"
+        }
+      }
+    }
+  }
+]

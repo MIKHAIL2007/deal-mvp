@@ -1,0 +1,2 @@
+{"seq":4861,"time":"2026-12-07T17:48:30.799Z","run_id":"76f94c00-422a-476d-9f3c-f8cc1f8942e8","order_id":"1c86e35a-8cd0-4f65-820f-7639d360add7","role":"system","action":"session.created","result":"ok"}
+{"seq":4862,"time":"2026-12-07T17:48:33.284Z","run_id":"76f94c00-422a-476d-9f3c-f8cc1f8942e8","order_id":"1c86e35a-8cd0-4f65-820f-7639d360add7","role":"client","action":"category.suggested","result":"ok","mode":"live","model":"qwen2.5:7b","category":"web","request_id":"87ea2b78-4bec-46a8-afb6-d46512ac0ed1"}

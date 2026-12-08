@@ -1,0 +1,160 @@
+import { type Project, type PassportInput } from "../shared/projects";
+import type { Example, Memory } from "../shared/types";
+import { one, rows, write, need, uid } from "./data";
+
+const profiles = {
+  anna: {
+    budget: "€200–450",
+    history: ["Lectures on Light", "Atlas of Sound"],
+  },
+  mira: { budget: "€180–350", history: [] },
+  leo: {
+    budget: "€300–650",
+    history: ["Market interviews", "Spring catalogue"],
+  },
+};
+interface StoredProject extends Project {
+  workspace: string;
+}
+export function project(run: string) {
+  return one<StoredProject>("SELECT * FROM projects WHERE run=?", run);
+}
+function passportKey(p: StoredProject) {
+  return [p.workspace, p.clientId, p.setting, p.category] as const;
+}
+export function passport(run: string): Memory[] {
+  const p = project(run)!;
+  return rows<Memory>(
+    "SELECT id,label,project,studio,quote FROM passport WHERE workspace=? AND owner=? AND setting=? AND category=? ORDER BY rowid",
+    ...passportKey(p),
+  );
+}
+export function privateProfile(run: string) {
+  const p = project(run)!;
+  const { clientId, studioId, setting, category, description } = p;
+  const input = one<PassportInput>(
+    `SELECT kind,source,body,status,
+      (SELECT json_extract(detail,'$.model') FROM events
+       WHERE run_id=i.run AND action='passport.started' AND json_extract(detail,'$.request_id')=i.token
+       ORDER BY seq DESC LIMIT 1) AS model
+      FROM intake i WHERE run=?`,
+    run,
+  );
+  const history: string[] = [];
+  if (setting === "personal" && clientId === "anna" && category === "web")
+    history.push(...profiles.anna.history);
+  if (setting === "corporate" && clientId === "leo")
+    history.push(profiles.leo.history[category === "video" ? 0 : 1]);
+  const completed = rows<{ request: string }>(
+    `SELECT r.request FROM projects p JOIN rooms r ON r.run=p.run
+    WHERE p.workspace=? AND p.clientId=? AND p.setting=? AND p.category=?
+      AND r.stage='accepted' AND r.number < (SELECT number FROM rooms WHERE run=?)
+    ORDER BY r.number`,
+    ...passportKey(p),
+    run,
+  );
+  history.push(...completed.map((r) => r.request));
+  return {
+    project: { clientId, studioId, category, setting, description },
+    budget: profiles[clientId].budget,
+    history,
+    input,
+  };
+}
+export function addPreference(
+  run: string,
+  label: string,
+  source: string,
+  quote: string,
+  studio: string,
+  id = uid() as string,
+) {
+  const p = project(run)!;
+  write(
+    "INSERT OR IGNORE INTO passport(workspace,owner,setting,category,id,label,project,studio,quote) VALUES(?,?,?,?,?,?,?,?,?)",
+    ...passportKey(p),
+    id,
+    label,
+    source,
+    studio,
+    quote,
+  );
+}
+export function editPreference(run: string, id: string, label?: string) {
+  const p = project(run)!;
+  const where =
+    " WHERE workspace=? AND owner=? AND setting=? AND category=? AND id=?";
+  const args = [...passportKey(p), id];
+  const result =
+    label === undefined
+      ? write("DELETE FROM passport" + where, ...args)
+      : write("UPDATE passport SET label=?" + where, label, ...args);
+  need(result.changes, 404, "Preference not found in this passport");
+}
+export function configureProject(
+  run: string,
+  parent: string,
+  p: Project,
+  seeds: Memory[],
+) {
+  const workspace = project(parent)?.workspace ?? parent;
+  write(
+    "INSERT INTO projects VALUES(?,?,?,?,?,?,?)",
+    run,
+    workspace,
+    p.clientId,
+    p.setting,
+    p.category,
+    p.studioId,
+    p.description,
+  );
+  // Seed each scoped passport once. A deleted entry must stay deleted.
+  const key = passportKey({ ...p, workspace });
+  if (
+    write("INSERT OR IGNORE INTO passport_scopes VALUES(?,?,?,?)", ...key)
+      .changes
+  ) {
+    if (
+      p.clientId === "anna" &&
+      p.setting === "personal" &&
+      p.category === "web"
+    )
+      for (const m of seeds)
+        addPreference(run, m.label, m.project, m.quote, m.studio, m.id);
+    if (
+      p.clientId === "leo" &&
+      p.setting === "corporate" &&
+      p.category === "video"
+    )
+      addPreference(
+        run,
+        "Keep interviews conversational",
+        "Market interviews",
+        "Our interviews always need room to breathe.",
+        "Copper Reel",
+      );
+  }
+  if (p.studioId === "forma") return;
+  const video = p.category === "video";
+  const titles =
+    p.studioId === "splice"
+      ? ["Glasshouse short", "Night ferry"]
+      : video
+        ? ["Orchard portrait", "Atelier film"]
+        : ["Harbour catalogue", "Field notes"];
+  const records: Example[] = titles.map((title, i) => ({
+    title,
+    work: video ? "Video edit" : "Design only",
+    formats: video ? "30 seconds" : "Mobile and desktop layouts",
+    hours: (video ? 3 : 4) + (video ? i : 2 * i),
+    note: video
+      ? "30-second cut and colour pass, without captions."
+      : "Responsive layout and typography.",
+  }));
+  write(
+    "UPDATE studio_memory SET payload=?, rate=? WHERE run=?",
+    JSON.stringify(records),
+    p.studioId === "splice" ? 6000 : 8000,
+    run,
+  );
+}
