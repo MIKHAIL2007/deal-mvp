@@ -1224,3 +1224,6 @@ button.destructive { color:#98382f; border-color:#d6b5b1; }
 .client-entry .top { padding: 0; }
 .client-choices { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .client-choices button { display: flex; gap: 8px; align-items: center; }
+
+.brief-workspace { max-width: 760px; margin: 0 auto; padding: 28px 20px; }
+.workspace-links { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

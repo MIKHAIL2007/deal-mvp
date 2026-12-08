@@ -5,6 +5,7 @@ import {
   privateProfile,
   passport,
   configureProject,
+  seedPassport, passportInput,
 } from "./project-store";
 import type { ClientId, Project } from "../shared/projects";
 import { DatabaseSync } from "node:sqlite";
@@ -160,6 +161,24 @@ const memories: Memory[] = [
     quote: "Keep the pages calm. Please remove the scroll animation.",
   },
 ];
+function seedHomePassport(workspace: string, clientId: ClientId) {
+  if (clientId === "anna") seedPassport({ workspace, clientId, setting: "personal", category: "web" }, memories);
+  if (clientId === "leo") seedPassport({ workspace, clientId, setting: "corporate", category: "video" }, memories);
+}
+// Keep existing order intake when adding separate service/context sections at home.
+atomic(() => {
+  if (one<{ user_version: number }>("PRAGMA user_version")!.user_version >= 2) return;
+  db.exec(`ALTER TABLE intake RENAME TO old_intake;
+    CREATE TABLE intake(run TEXT REFERENCES rooms(run),token TEXT NOT NULL,kind TEXT NOT NULL,source TEXT NOT NULL,
+      body TEXT NOT NULL,status TEXT NOT NULL,setting TEXT NOT NULL,category TEXT NOT NULL,PRIMARY KEY(run,setting,category));
+    INSERT INTO intake(run,token,kind,source,body,status,setting,category)
+      SELECT i.run,i.token,i.kind,i.source,i.body,i.status,p.setting,p.category
+      FROM old_intake i JOIN projects p ON p.run=i.run;
+    DROP TABLE old_intake;
+    PRAGMA user_version=2;`);
+  for (const home of rows<{ run: string; owner: ClientId }>("SELECT run,owner FROM client_homes"))
+    seedHomePassport(home.run, home.owner);
+});
 const examples: Example[] = [
   {
     title: "Typography course",
@@ -202,7 +221,10 @@ export function createRoom(parent?: string, config?: Project, owner?: ClientId) 
       5000,
     );
     write("INSERT INTO briefs VALUES(?,0,?)", run, "{}");
-    if (owner) write("INSERT INTO client_homes VALUES(?,?)", run, owner);
+    if (owner) {
+      write("INSERT INTO client_homes VALUES(?,?)", run, owner);
+      seedHomePassport(run, owner);
+    }
     if (parent && config) configureProject(run, parent, config, memories);
     event(
       room(run),
@@ -255,7 +277,8 @@ export function sharedContext(r: Room) {
   return { brief, shared };
 }
 export function clientMemory(run: string): Memory[] {
-  if (project(run)) return passport(run);
+  const p = project(run);
+  if (p) return passport(p);
   return JSON.parse(
     one<{ payload: string }>(
       "SELECT payload FROM client_memory WHERE run=?",
@@ -350,13 +373,23 @@ export function roleView(run: string, role: Role): View {
       studioId: p.studioId,
       category: p.category,
     };
-  if (role === "client")
+  if (role === "client") {
+    const owner = homeOwner(run);
     view.client = {
-      homeOwner: homeOwner(run),
+      homeOwner: owner,
+      ...(p && homeOwner(p.workspace) ? { passportHome: p.workspace } : {}),
+      ...(owner ? {
+        hasProjects: Boolean(one("SELECT 1 FROM projects WHERE workspace=? LIMIT 1", run)),
+        sections: (["personal", "corporate"] as const).flatMap(setting =>
+          (["web", "video"] as const).map(category => ({
+            setting, category, input: passportInput(run, { setting, category }),
+            memories: passport({ workspace: run, clientId: owner, setting, category }),
+          }))),
+      } : {}),
       memories: clientMemory(run),
       ...(p ? privateProfile(run) : {}),
     };
-  else {
+  } else {
     const draft = one<{ base: number; revision: number; terms: string }>(
       "SELECT * FROM drafts WHERE run=?",
       run,

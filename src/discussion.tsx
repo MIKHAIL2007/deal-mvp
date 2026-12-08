@@ -37,7 +37,7 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
   return (
     <section className="card passport-card">
       <SectionHead
-        title={returning ? "Choose what to share with " + studio : "Start your brief"}
+        title={returning || v.client?.passportHome ? "Choose what to share with " + studio : "Start your brief"}
         icon={Send}
       >
         <Private />

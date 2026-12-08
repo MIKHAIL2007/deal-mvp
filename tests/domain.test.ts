@@ -869,3 +869,21 @@ test("A client workspace owns its child projects and starts an independent demo"
   const separate = newProject(room(createRoom(undefined, undefined, "mira")), config).run;
   assert.deepEqual(roleView(separate, "client").client!.memories, []);
 });
+
+test("The client can edit a private passport before opening any order", async () => {
+  const { editEntry, newProject } = await import("../server/passport");
+  const home = createRoom(undefined, undefined, "anna");
+  const scope = { setting: "personal", category: "web" } as const;
+  const section = roleView(home, "client").client!.sections!.find(s => s.setting === scope.setting && s.category === scope.category)!;
+  assert.equal(section.memories.length, 2);
+  assert.equal(roleView(home, "client").client!.hasProjects, false);
+  assert.equal(roleView(home, "studio").client, undefined);
+  const preference = { scope, id: "still", label: "Gentle motion" };
+  assert.throws(() => editEntry(room(home), { ...preference, scope: { ...scope, setting: "corporate" } }), { status: 404 });
+  editEntry(room(home), preference);
+  editEntry(room(home), { scope, id: "light", label: null });
+  const first = newProject(room(home), { ...scope, clientId: "anna", studioId: "forma", description: "Design a website" }).run;
+  assert.equal(roleView(first, "client").client!.passportHome, home);
+  assert.deepEqual(roleView(first, "client").client!.memories.map(m => m.label), ["Gentle motion"]);
+  assert.deepEqual(roleView(first, "studio").shared, []);
+});

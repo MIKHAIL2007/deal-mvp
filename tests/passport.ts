@@ -40,7 +40,7 @@ export async function setup(
     category,
   );
   await c.getByLabel("Studio", { exact: true }).selectOption(studio);
-  await button(c, "Open project passport").click();
+  await c.getByRole("button", { name: /^Choose what to share with / }).click();
   await p.waitForURL((u) => u.searchParams.get("run") !== prior);
   catalog[group].push(runOf(p));
   await c
@@ -259,7 +259,7 @@ export async function categoryCorrectionScenario() {
     );
     await c.getByLabel("Studio", { exact: true }).selectOption("meridian");
     const previous = runOf(page);
-    await button(c, "Open project passport").click();
+    await c.getByRole("button", { name: /^Choose what to share with / }).click();
     await page.waitForURL((u) => u.searchParams.get("run") !== previous);
     catalog.participants.push(runOf(page));
     await c

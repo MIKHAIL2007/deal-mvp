@@ -21,6 +21,7 @@ export interface Project extends Participants {
   setting: Setting;
   description: string;
 }
+export type PassportScope = Pick<Project, "category" | "setting">;
 export const examples = {
   web: [
     {

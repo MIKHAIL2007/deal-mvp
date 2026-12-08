@@ -10,16 +10,16 @@ const opening = "Edit a thirty-second video without captions, using a gentle edi
 const change = "Please add subtitles to the finished film.";
 const material = "I prefer long takes in my films.\nI usually prefer acoustic music in my videos.";
 
-async function startProject(page: Page, description: string, studio: string) {
+async function startProject(page: Page, description: string, studio: "splice" | "meridian", fromHome = false) {
   const prior = runOf(page);
-  await button(page, "Set up project").click();
+  if (!fromHome) await button(page, "Set up project").click();
   assert.equal(await page.getByLabel("Client profile").count(), 0);
   await page.getByLabel("Describe your project").fill(description);
   await button(page, "Suggest service").click();
   await page.getByLabel("Studio", { exact: true }).waitFor({ timeout: 60000 });
   assert.equal(await page.getByLabel("Service", { exact: true }).inputValue(), "video");
   await page.getByLabel("Studio", { exact: true }).selectOption(studio);
-  await button(page, "Open project passport").click();
+  await button(page, "Choose what to share with " + (studio === "splice" ? "Splice" : "Meridian")).click();
   await page.waitForURL(u => !!u.searchParams.get("run") && u.searchParams.get("run") !== prior);
   const run = runOf(page);
   catalog[group].push(run);
@@ -34,27 +34,48 @@ export async function presentation025() {
     for (const name of ["Anna", "Mira", "Leo"]) await button(client, name).waitFor();
     await button(client, "Mira").click();
     await client.getByRole("heading", { name: "Mira", exact: true }).waitFor();
-    await client.getByRole("heading", { name: "My preference passport", exact: true }).waitFor();
+    await client.getByRole("heading", { name: "Mira’s preference passport", exact: true }).waitFor();
+    assert.equal(await client.getByLabel("Describe your project").count(), 0);
     assert.doesNotMatch(await client.locator("body").innerText(), /usual budget/i);
-
-    const first = await startProject(client, opening, "splice");
-    await client.getByRole("heading", { name: "My preference passport", exact: true }).waitFor();
-    const firstView = await get(client);
-    assert.equal(firstView.participants!.clientId, "mira");
-    assert.equal(firstView.client!.budget, undefined);
-    assert.equal(firstView.client!.memories.length, 0);
-    assert.doesNotMatch(await client.locator("body").innerText(), /usual budget/i);
-    await button(client, "Skip and start order").waitFor();
+    const home = runOf(client);
     await client.locator("input[type=file]").setInputFiles({
       name: "Mira-editing-notes.txt", mimeType: "text/plain", buffer: Buffer.from(material),
     });
     await button(client, "Analyse preferences").click();
-    await client.getByRole("checkbox").nth(1).waitFor({ timeout: 90000 });
-    const passport = (await get(client)).client!;
+    await client.locator(".pref-edit").nth(1).waitFor({ timeout: 90000 });
+    await client.reload();
+    await client.locator(".pref-edit").nth(1).waitFor();
+    const beforeProject = (await get(client)).client!;
+    assert.equal(beforeProject.hasProjects, false);
+    const passport = beforeProject.sections!.find(s => s.category === "video" && s.setting === "personal")!;
     assert.equal(passport.memories.length, 2);
     assert.equal(passport.input!.model, actualModel);
-    for (const cb of await client.getByRole("checkbox").all()) await cb.uncheck();
-    await button(client, "Skip and start order").click();
+    assert.ok(!JSON.stringify(await get(client, "studio")).includes(passport.memories[0].quote));
+    await client.getByLabel("Passport context").selectOption("corporate");
+    await client.getByText("This passport has no preferences yet.", { exact: false }).waitFor();
+    assert.equal(await client.locator(".pref-edit").count(), 0);
+    await client.getByLabel("Passport context").selectOption("personal");
+    await client.locator(".pref-edit").nth(1).waitFor();
+    await client.screenshot({path: join(output, "client-passport.png")});
+    await button(client, "Continue to project brief").click();
+    await client.getByRole("heading", { name: "Create a project brief" }).waitFor();
+    await client.screenshot({path: join(output, "project-brief.png")});
+    const first = await startProject(client, opening, "splice", true);
+    await client.getByRole("heading", { name: "Choose what to share with Splice", exact: true }).waitFor();
+    const firstView = await get(client);
+    assert.equal(firstView.participants!.clientId, "mira");
+    assert.equal(firstView.client!.passportHome, home);
+    const returning = await client.context().newPage();
+    await returning.goto(new URL("/", client.url()).href);
+    await button(returning, "Mira").click();
+    await returning.getByRole("heading", { name: "Create a project brief" }).waitFor();
+    assert.equal(runOf(returning), home);
+    await returning.close();
+    assert.equal(firstView.client!.budget, undefined);
+    assert.deepEqual(firstView.client!.memories, passport.memories);
+    assert.equal(await client.locator("input[type=file]").count(), 0);
+    for (const cb of await client.getByRole("checkbox").all()) assert.equal(await cb.isChecked(), false);
+    await button(client, "Share brief").click();
     const firstStudio = await open(url(first, "studio"));
     await firstStudio.getByText("No preferences shared", { exact: true }).waitFor();
     await button(await result(firstStudio, opening), "Approve change").click();
@@ -66,6 +87,11 @@ export async function presentation025() {
     assert.doesNotMatch(await client.locator("body").innerText(), /usual budget/i);
     assert.equal((await get(client)).client!.budget, undefined);
 
+    await client.getByRole("link", { name: "Edit my preference passport" }).click();
+    await client.locator(".pref-edit").nth(1).waitFor();
+    assert.equal(runOf(client), home);
+    await button(client, "Return to project").click();
+    assert.equal(runOf(client), first);
     const second = await startProject(client, opening, "meridian");
     const selection = client.getByRole("heading", { name: "Choose what to share with Meridian" });
     await selection.waitFor();
@@ -157,7 +183,7 @@ export async function presentation025() {
     const analyses = (await get(studio, "studio")).analyses;
     assert.ok(analyses.every(a => a.model === actualModel && a.mode === "live"));
     writeFileSync(join(output, "acceptance.json"), JSON.stringify({
-      first, second, model:actualModel, mode:"live", material, passport:passport.memories,
+      home, first, second, model:actualModel, mode:"live", material, passport:passport.memories,
       firstBudget:firstView.client!.budget ?? null, firstShared:(await get(firstStudio,"studio")).shared,
       secondShared:studioView.shared, studioBriefText:briefText, repeatedSelection:{checked:0,total:2},
       initialOffer:proposal1, chat, pendingChange:change, pendingBriefVersion:pendingState.version,

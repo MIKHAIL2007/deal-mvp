@@ -16,7 +16,7 @@ npm run build
 npm start
 ```
 
-Open [the local order room](http://127.0.0.1:4173). Leave Ollama and Deal running. After the first build, `npm start` starts the same version again. Ctrl+C stops the server. Orders stay in `data/deal.sqlite`. A saved order link works on the machine that holds that database. **New order** opens client selection for a new independent demo. Direct order links reopen the saved room and role.
+Open [the local order room](http://127.0.0.1:4173). Leave Ollama and Deal running. After the first build, `npm start` starts the same version again. Ctrl+C stops the server. Orders stay in `data/deal.sqlite`. A saved order link works on the machine that holds that database. Selecting the same client again in this browser reopens their workspace. **New demo** opens client selection for a new independent demo. Direct order links reopen the saved room and role.
 
 To get a development checkout, run these commands.
 
@@ -27,10 +27,10 @@ cd deal-mvp
 
 ## Start with a new client
 
-1. Choose **Anna**, **Mira** or **Leo**. In the client’s workspace choose **Set up project**, select **Personal** or **Corporate**, describe the project and choose **Suggest service**. Mira starts with an empty passport. Review the suggested category, choose a studio and open the project passport.
-2. Upload a UTF-8 **.txt** file (up to 8,000 characters), or select a service example and explain what you like or dislike. Choose **Analyse preferences** for a private live reading. You can edit or delete the resulting summaries. Select the summaries for this studio, then choose **Share brief**. **Skip and start order** immediately opens the discussion with an empty selection.
+1. Choose **Anna**, **Mira** or **Leo**. The first screen is the client’s private preference passport. Mira starts with an empty passport. Select a service and a personal or corporate context, then upload a UTF-8 **.txt** file (up to 8,000 characters) or discuss a service example. **Analyse preferences** saves reusable summaries for that section. Review, edit or delete them here. You can also continue with an empty passport.
+2. Choose **Continue to project brief**, describe the work and choose **Suggest service**. Review the service and studio, then choose **Choose what to share with [studio]**. Only this project’s matching preferences appear. All boxes start unchecked. **Share brief** sends the request and your selection to the studio.
 3. For a video, try “Deliver a thirty-second cut with a gentle editing pace.” In the studio view, review the changed fields and estimate, then choose **Approve change**. With Splice the 30-second cut starts at €180–240. “Please add subtitles to the finished film.” changes the estimate to €240–300 after confirmation. The studio can send a different price from **Proposal**.
-4. Use **Start another project → Set up project** in the room or in **My preference passport** to keep the same client. A project with saved preferences for the same service and context opens directly at **Choose what to share**. All boxes start unchecked. Expand **Add materials** to add more. **New order** starts an independent demo.
+4. Use **Set up project** under **Start another project** to write the next brief for the same client. Choose which preferences to share with the next studio. Open **My preference passport → Edit my preference passport** to update the client’s saved preferences. **New demo** starts an independent workspace.
 
 ## Walk through Anna’s web order
 
@@ -72,12 +72,12 @@ Archived traces under `evidence/` are also readable on a clean installation. [Ha
 
 ## Apply the handoff
 
-The 025 patch is cumulative. In a separate clone, check out the original two-file base, then apply the downloaded patch using its absolute path.
+The 026 patch is cumulative. In a separate clone, check out the original two-file base, then apply the downloaded patch using its absolute path.
 
 ```sh
 git switch --detach 5394783
-git apply --check /path/to/025-deal-client-passport-and-proposal-review.patch
-git apply /path/to/025-deal-client-passport-and-proposal-review.patch
+git apply --check /path/to/026-deal-passport-workspace.patch
+git apply /path/to/026-deal-passport-workspace.patch
 ```
 
 Then run the installation and build commands above. Keep an existing database if you want to reopen earlier orders. The server recognises older structured field values. Stored messages, quoted text and proposal terms retain their original wording.

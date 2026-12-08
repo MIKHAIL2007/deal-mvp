@@ -1,0 +1,133 @@
+{
+  "home": "b0d8256c-30fc-4535-a99c-5f8063d5176d",
+  "first": "676e60c0-dc56-4917-9038-fc3bc6447abe",
+  "second": "62d7ae79-5d5d-44e1-9642-f7726363ac93",
+  "model": "qwen2.5:7b",
+  "mode": "live",
+  "material": "I prefer long takes in my films.\nI usually prefer acoustic music in my videos.",
+  "passport": [
+    {
+      "id": "2dbc2c67-ec0a-4c24-946f-b976761f8904-0",
+      "label": "Long Takes",
+      "project": "Mira-editing-notes.txt",
+      "studio": "Preference Passport",
+      "quote": "I prefer long takes in my films."
+    },
+    {
+      "id": "2dbc2c67-ec0a-4c24-946f-b976761f8904-1",
+      "label": "Acoustic Music",
+      "project": "Mira-editing-notes.txt",
+      "studio": "Preference Passport",
+      "quote": "I usually prefer acoustic music in my videos."
+    }
+  ],
+  "firstBudget": null,
+  "firstShared": [],
+  "secondShared": [
+    {
+      "id": "2dbc2c67-ec0a-4c24-946f-b976761f8904-0",
+      "label": "Long Takes"
+    }
+  ],
+  "studioBriefText": "Confirmed brief\nv1\n\nClient request\n\nEdit a thirty-second video without captions, using a gentle editing pace.\n\nShared by Mira\n\nLong Takes\nFinal duration\nOpen\nCaptions\nOpen\nEditing pace\nOpen",
+  "repeatedSelection": {
+    "checked": 0,
+    "total": 2
+  },
+  "initialOffer": {
+    "version": 1,
+    "briefVersion": 2,
+    "scope": "Edit a thirty-second video without captions, using a gentle editing pace.\n30 seconds. No captions. Gentle pace.",
+    "cents": 27500,
+    "due": "2026-12-11"
+  },
+  "chat": "Thank you for the update.",
+  "pendingChange": "Please add subtitles to the finished film.",
+  "pendingBriefVersion": 2,
+  "staleBriefVersion": 3,
+  "staleResponse": {
+    "status": 409,
+    "body": {
+      "error": "Brief changed. The studio must review and resend the proposal."
+    }
+  },
+  "states": [
+    {
+      "role": "client",
+      "accepted": 2,
+      "brief": {
+        "duration": "30 seconds",
+        "captions": "Include captions",
+        "pace": "Gentle pace"
+      },
+      "version": 3,
+      "offer": {
+        "version": 2,
+        "briefVersion": 3,
+        "scope": "Edit a 30-second exhibition film at a gentle pace. Include captions.",
+        "cents": 27500,
+        "due": "2026-12-11"
+      }
+    },
+    {
+      "role": "studio",
+      "accepted": 2,
+      "brief": {
+        "duration": "30 seconds",
+        "captions": "Include captions",
+        "pace": "Gentle pace"
+      },
+      "version": 3,
+      "offer": {
+        "version": 2,
+        "briefVersion": 3,
+        "scope": "Edit a 30-second exhibition film at a gentle pace. Include captions.",
+        "cents": 27500,
+        "due": "2026-12-11"
+      }
+    }
+  ],
+  "analyses": [
+    {
+      "model": "qwen2.5:7b",
+      "mode": "live",
+      "status": "applied",
+      "changes": [
+        {
+          "field": "duration",
+          "value": "30 seconds",
+          "quote": "Edit a thirty-second video without captions, using a gentle editing pace."
+        },
+        {
+          "field": "captions",
+          "value": "No captions",
+          "quote": "Edit a thirty-second video without captions, using a gentle editing pace."
+        },
+        {
+          "field": "pace",
+          "value": "Gentle pace",
+          "quote": "Edit a thirty-second video without captions, using a gentle editing pace."
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:7b",
+      "mode": "live",
+      "status": "suggested",
+      "changes": []
+    },
+    {
+      "model": "qwen2.5:7b",
+      "mode": "live",
+      "status": "applied",
+      "changes": [
+        {
+          "field": "captions",
+          "value": "Include captions",
+          "quote": "Please add subtitles to the finished film."
+        }
+      ]
+    }
+  ],
+  "ollamaCalls": 16
+}

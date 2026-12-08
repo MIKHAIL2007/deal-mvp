@@ -127,11 +127,22 @@ async function extract(
     );
   return parsed.preferences;
 }
+const scopeSchema = z.strictObject({ category, setting: z.enum(["personal", "corporate"]) });
+function resolveScope(run: string, scope?: z.infer<typeof scopeSchema>) {
+  const owner = homeOwner(run);
+  if (owner) {
+    need(scope, 400, "Choose a passport section");
+    return { ...scope, workspace: run, clientId: owner };
+  }
+  const p = project(run);
+  need(p && !scope, 409, "Open your preference passport first");
+  return p;
+}
 export async function intake(r: Room, body: unknown) {
-  const p = project(r.run);
-  need(p && r.stage === "draft", 409, "Open the passport for a new project");
+  need(r.stage === "draft", 409, "Open your preference passport to add material");
   const input = z
     .strictObject({
+      scope: scopeSchema.optional(),
       kind: z.enum(["file", "examples"]),
       source: z.string().trim().min(1).max(200),
       body: z
@@ -140,6 +151,7 @@ export async function intake(r: Room, body: unknown) {
         .refine((v) => !!v.trim()),
     })
     .parse(body);
+  const p = resolveScope(r.run, input.scope);
   need(
     input.kind === "file"
       ? /\.txt$/i.test(input.source)
@@ -152,7 +164,7 @@ export async function intake(r: Room, body: unknown) {
     source: string;
     body: string;
     status: string;
-  }>("SELECT * FROM intake WHERE run=?", r.run);
+  }>("SELECT * FROM intake WHERE run=? AND setting=? AND category=?", r.run, p.setting, p.category);
   if (
     previous?.source === input.source &&
     previous.body === input.body &&
@@ -162,13 +174,13 @@ export async function intake(r: Room, body: unknown) {
     return {};
   const token = uid();
   write(
-    "INSERT OR REPLACE INTO intake VALUES(?,?,?,?,?,?)",
+    "INSERT OR REPLACE INTO intake(run,token,kind,source,body,status,setting,category) VALUES(?,?,?,?,?,?,?,?)",
     r.run,
     token,
     input.kind,
     input.source,
     input.body,
-    "running",
+    "running", p.setting, p.category,
   );
   event(r, "client", "passport.started", {
     mode: "live",
@@ -203,7 +215,7 @@ export async function intake(r: Room, body: unknown) {
       );
       for (const [index, pref] of prefs.entries())
         addPreference(
-          r.run,
+          p,
           pref.label,
           input.source,
           pref.quote,
@@ -238,15 +250,16 @@ export async function intake(r: Room, body: unknown) {
   return {};
 }
 export function editEntry(r: Room, body: unknown) {
-  const { id, label } = z
+  const { id, label, scope } = z
     .strictObject({
       id: z.string().min(1).max(80),
+      scope: scopeSchema.optional(),
       label: z.string().trim().min(1).max(220).nullable(),
     })
     .parse(body);
-  need(project(r.run), 409, "Open a Preference Passport first");
+  const p = resolveScope(r.run, scope);
   atomic(() => {
-    editPreference(r.run, id, label ?? undefined);
+    editPreference(p, id, label ?? undefined);
     event(r, "client", label ? "passport.edited" : "passport.removed", { id });
   });
   return {};

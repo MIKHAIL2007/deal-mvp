@@ -320,7 +320,7 @@ try {
       1,
     );
     db.close();
-    await button(c, "New order").click();
+    await button(c, "New demo").click();
     await button(c, "Mira").click();
     await c.getByRole("heading", { name: "Mira", exact: true }).waitFor();
     catalog.S5.push(runOf(c));

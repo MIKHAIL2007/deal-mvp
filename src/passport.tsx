@@ -8,6 +8,7 @@ import {
   type Category,
   type ClientId,
   type Project,
+  type PassportScope,
   type Setting,
   type StudioId,
 } from "../shared/projects";
@@ -33,11 +34,11 @@ const ideas: Record<ClientId, Record<Category, string>> = {
 };
 const offered = (id: StudioId, category: Category) =>
   (studios[id].services as readonly string[]).includes(category);
-export function ProjectEntry({ v }: { v: View }) {
+export function ProjectEntry({ v, initialScope }: { v: View; initialScope?: PassportScope }) {
   const key = "deal-project-" + v.run;
   const owner = v.client?.project?.clientId ?? v.client?.homeOwner ??
     (v.stage !== "draft" ? "anna" : undefined);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(Boolean(initialScope));
   const [draft, setDraft] = useState<Project>(() => {
     const saved = sessionStorage.getItem(key);
     if (saved) {
@@ -45,12 +46,13 @@ export function ProjectEntry({ v }: { v: View }) {
       if (!owner || restored.clientId === owner) return restored;
     }
     const p = v.client?.project;
+    const category = initialScope?.category ?? p?.category ?? "web";
     return {
       clientId: owner ?? "mira",
-      category: p?.category ?? "web",
-      studioId: p?.studioId ?? "forma",
-      description: ideas[owner ?? "mira"][p?.category ?? "web"],
-      setting: p?.setting ?? "personal",
+      category,
+      studioId: p?.studioId ?? (category === "video" ? "splice" : "forma"),
+      description: ideas[owner ?? "mira"][category],
+      setting: initialScope?.setting ?? p?.setting ?? "personal",
     };
   });
   const [busy, setBusy] = useState(false),
@@ -91,6 +93,7 @@ export function ProjectEntry({ v }: { v: View }) {
         const url = new URL(location.href);
         url.searchParams.set("run", run);
         url.searchParams.set("role", "client");
+        for (const key of ["step", "category", "setting", "home", "order"]) url.searchParams.delete(key);
         sessionStorage.removeItem(key);
         location.assign(url);
       }
@@ -111,8 +114,7 @@ export function ProjectEntry({ v }: { v: View }) {
               : "Create a Preference Passport"}
           </h2>
           <p>
-            Keep preferences for future projects and choose what each studio
-            sees. You can also start without a history.
+            Describe the work and choose a studio for this brief.
           </p>
         </div>
         <button onClick={() => setOpen(true)}>
@@ -122,7 +124,7 @@ export function ProjectEntry({ v }: { v: View }) {
     );
   return (
     <section className="card passport-card">
-      <SectionHead title="Set up your project" icon={BookOpen}>
+      <SectionHead title="Create a project brief" icon={BookOpen}>
         <Private />
       </SectionHead>
       <fieldset className="body passport-form" disabled={busy}>
@@ -223,10 +225,10 @@ export function ProjectEntry({ v }: { v: View }) {
               disabled={!draft.description.trim()}
               onClick={() => submit(false)}
             >
-              Open project passport
+              Choose what to share with {studios[draft.studioId].name}
             </button>
           )}
-          <button onClick={() => setOpen(false)}>Cancel</button>
+          {!initialScope && <button onClick={() => setOpen(false)}>Cancel</button>}
         </div>
       </fieldset>
     </section>
@@ -356,15 +358,21 @@ export function Passport({
   v,
   act,
   busy,
+  scope,
+  filters,
 }: {
   v: View;
   act: Act;
   busy: boolean;
+  scope?: PassportScope;
+  filters?: ReactNode;
 }) {
   const owner = v.client!,
-    p = owner.project!,
-    saved = owner.input,
-    returning = owner.returningPassport && owner.memories.length > 0;
+    p = scope ?? owner.project!,
+    section = owner.sections?.find(s => s.category === p.category && s.setting === p.setting),
+    entries = section?.memories ?? owner.memories,
+    saved = scope ? section?.input : owner.input,
+    returning = !scope && owner.returningPassport && entries.length > 0;
   const [kind, setKind] = useState<"file" | "examples">(saved?.kind ?? "file");
   const [source, setSource] = useState(saved?.source ?? ""),
     [body, setBody] = useState(saved?.body ?? ""),
@@ -376,133 +384,141 @@ export function Passport({
     setBody("");
     setError("");
   }
+  const editor = (
+    <fieldset disabled={busy} className="passport-form">
+      <div className="button-row">
+        <button
+          aria-pressed={kind === "file"}
+          onClick={() => changeKind("file")}
+        >
+          Upload material
+        </button>
+        <button
+          aria-pressed={kind === "examples"}
+          onClick={() => changeKind("examples")}
+        >
+          Explore examples
+        </button>
+      </div>
+      {kind === "file" ? (
+        <>
+          <label>
+            Brand guidelines or sample (.txt)
+            <span className="file-control">
+              Choose .txt file
+              <input
+                aria-label="Choose .txt file"
+                type="file"
+                accept=".txt,text/plain"
+                onChange={async (e) => {
+                  const f = e.target.files?.[0];
+                  if (!f) return;
+                  setError("");
+                  setSource("");
+                  setBody("");
+                  if (!/\.txt$/i.test(f.name) || f.size > 32000) {
+                    setError(
+                      "Choose a .txt file of up to 8,000 characters.",
+                    );
+                    return;
+                  }
+                  const value = await f.text();
+                  if (value.length > 8000) {
+                    setError(
+                      "Choose a .txt file of up to 8,000 characters.",
+                    );
+                    return;
+                  }
+                  setSource(f.name);
+                  setBody(value);
+                }}
+              />
+            </span>
+          </label>
+          {source && <small>{source}</small>}
+        </>
+      ) : (
+        <div className="example-grid">
+          {examples[p.category].map((e) => (
+            <label key={e.title}>
+              <input
+                type="radio"
+                name={"example-" + v.run}
+                checked={source === e.title}
+                onChange={() => setSource(e.title)}
+              />
+              <b>{e.title}</b>
+              <span>{e.description}</span>
+            </label>
+          ))}
+        </div>
+      )}
+      {(kind === "examples" || body) && (
+        <label>
+          {kind === "file"
+            ? "Material to analyse"
+            : "What do you like or dislike, and why?"}
+          <textarea
+            rows={3}
+            maxLength={8000}
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+          />
+        </label>
+      )}
+      {(busy || saved?.status === "running") && (
+        <p role="status">Reading your preferences…</p>
+      )}
+      {error && <p role="alert">{error}</p>}
+      {saved?.status === "error" && (
+        <p role="status">Analysis failed. Your input is saved.</p>
+      )}
+      {saved?.status === "empty" && (
+        <p role="status">No reusable preferences found in this input.</p>
+      )}
+      <div className="button-row">
+        <button
+          disabled={busy || !source || !body.trim()}
+          onClick={() => act("intake", { kind, source, body, scope })}
+        >
+          {saved?.status === "error"
+            ? "Retry passport analysis"
+            : "Analyse preferences"}
+        </button>
+        {!scope && !returning && (
+          <button
+            disabled={busy}
+            onClick={() => act("share", { request: owner.project!.description, ids: [] })}
+          >
+            Skip and start order
+          </button>
+        )}
+      </div>
+    </fieldset>
+  );
   const materials = (
     <section className="card passport-card">
-      <SectionHead title="My preference passport" icon={BookOpen}>
+      <SectionHead title={scope ? clients[owner.homeOwner!] + "’s preference passport" : "My preference passport"} icon={BookOpen}>
         <Private />
       </SectionHead>
       <div className="body passport-form">
-        <h3>
+        {scope && <p>Save preferences once and reuse them across projects. You can also continue with an empty passport.</p>}
+        {filters ?? <h3>
           {categories[p.category]} ·{" "}
           {p.setting === "personal" ? "Personal" : "Corporate"}
-        </h3>
+        </h3>}
         {owner.budget && <small>Usual budget · {owner.budget}</small>}
         <p>
-          {owner.memories.length
+          {entries.length
             ? "Review your saved preferences or add more."
             : "This passport has no preferences yet."}{" "}
-          Setting up your passport is optional. Only selected summaries will be shared.
+          You choose which preferences to share when you start a project.
         </p>
-        <fieldset disabled={busy} className="passport-form">
-          <div className="button-row">
-            <button
-              aria-pressed={kind === "file"}
-              onClick={() => changeKind("file")}
-            >
-              Upload material
-            </button>
-            <button
-              aria-pressed={kind === "examples"}
-              onClick={() => changeKind("examples")}
-            >
-              Explore examples
-            </button>
-          </div>
-          {kind === "file" ? (
-            <>
-              <label>
-                Brand guidelines or sample (.txt)
-                <span className="file-control">
-                  Choose .txt file
-                  <input
-                    aria-label="Choose .txt file"
-                    type="file"
-                    accept=".txt,text/plain"
-                    onChange={async (e) => {
-                      const f = e.target.files?.[0];
-                      if (!f) return;
-                      setError("");
-                      setSource("");
-                      setBody("");
-                      if (!/\.txt$/i.test(f.name) || f.size > 32000) {
-                        setError(
-                          "Choose a .txt file of up to 8,000 characters.",
-                        );
-                        return;
-                      }
-                      const value = await f.text();
-                      if (value.length > 8000) {
-                        setError(
-                          "Choose a .txt file of up to 8,000 characters.",
-                        );
-                        return;
-                      }
-                      setSource(f.name);
-                      setBody(value);
-                    }}
-                  />
-                </span>
-              </label>
-              {source && <small>{source}</small>}
-            </>
-          ) : (
-            <div className="example-grid">
-              {examples[p.category].map((e) => (
-                <label key={e.title}>
-                  <input
-                    type="radio"
-                    name={"example-" + v.run}
-                    checked={source === e.title}
-                    onChange={() => setSource(e.title)}
-                  />
-                  <b>{e.title}</b>
-                  <span>{e.description}</span>
-                </label>
-              ))}
-            </div>
-          )}
-          {(kind === "examples" || body) && (
-            <label>
-              {kind === "file"
-                ? "Material to analyse"
-                : "What do you like or dislike, and why?"}
-              <textarea
-                rows={3}
-                maxLength={8000}
-                value={body}
-                onChange={(e) => setBody(e.target.value)}
-              />
-            </label>
-          )}
-          {(busy || saved?.status === "running") && (
-            <p role="status">Reading your preferences…</p>
-          )}
-          {error && <p role="alert">{error}</p>}
-          {saved?.status === "error" && (
-            <p role="status">Analysis failed. Your input is saved.</p>
-          )}
-          {saved?.status === "empty" && (
-            <p role="status">No reusable preferences found in this input.</p>
-          )}
-          <div className="button-row">
-            <button
-              disabled={busy || !source || !body.trim()}
-              onClick={() => act("intake", { kind, source, body })}
-            >
-              {saved?.status === "error"
-                ? "Retry passport analysis"
-                : "Analyse preferences"}
-            </button>
-            {!returning && (
-              <button
-                disabled={busy}
-                onClick={() => act("share", { request: p.description, ids: [] })}
-              >
-                Skip and start order
-              </button>
-            )}
-          </div>
-        </fieldset>
+        {scope && entries.map(m => <PreferenceRow key={m.id} m={m} busy={busy}
+          act={(action, data) => act(action, { ...(data as object), scope })} />)}
+        {scope && entries.length > 0 && saved?.status !== "error" ? (
+          <details className="history"><summary>Add materials</summary>{editor}</details>
+        ) : editor}
         {saved?.model &&
           (saved.status === "saved" || saved.status === "empty") && (
             <small>Last analysis · Live model · {saved.model}</small>

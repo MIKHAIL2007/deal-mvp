@@ -1,4 +1,4 @@
-import { type Project, type PassportInput } from "../shared/projects";
+import { type Project, type PassportScope, type PassportInput } from "../shared/projects";
 import type { Example, Memory } from "../shared/types";
 import { one, rows, write, need, uid } from "./data";
 
@@ -19,27 +19,30 @@ interface StoredProject extends Project {
 export function project(run: string) {
   return one<StoredProject>("SELECT * FROM projects WHERE run=?", run);
 }
-function passportKey(p: StoredProject) {
+export type PassportLocation = PassportScope & Pick<StoredProject, "workspace" | "clientId">;
+function passportKey(p: PassportLocation) {
   return [p.workspace, p.clientId, p.setting, p.category] as const;
 }
-export function passport(run: string): Memory[] {
-  const p = project(run)!;
+export function passport(p: PassportLocation): Memory[] {
   return rows<Memory>(
     "SELECT id,label,project,studio,quote FROM passport WHERE workspace=? AND owner=? AND setting=? AND category=? ORDER BY rowid",
     ...passportKey(p),
   );
 }
-export function privateProfile(run: string) {
-  const p = project(run)!;
-  const { clientId, studioId, setting, category, description } = p;
-  const input = one<PassportInput>(
+export function passportInput(run: string, scope: PassportScope) {
+  return one<PassportInput>(
     `SELECT kind,source,body,status,
       (SELECT json_extract(detail,'$.model') FROM events
        WHERE run_id=i.run AND action='passport.started' AND json_extract(detail,'$.request_id')=i.token
        ORDER BY seq DESC LIMIT 1) AS model
-      FROM intake i WHERE run=?`,
-    run,
+      FROM intake i WHERE run=? AND setting=? AND category=?`,
+    run, scope.setting, scope.category,
   );
+}
+export function privateProfile(run: string) {
+  const p = project(run)!;
+  const { clientId, studioId, setting, category, description } = p;
+  const input = passportInput(run, p);
   const history: string[] = [];
   if (setting === "personal" && clientId === "anna" && category === "web")
     history.push(...profiles.anna.history);
@@ -71,14 +74,14 @@ export function privateProfile(run: string) {
   };
 }
 export function addPreference(
-  run: string,
+  location: string | PassportLocation,
   label: string,
   source: string,
   quote: string,
   studio: string,
   id = uid() as string,
 ) {
-  const p = project(run)!;
+  const p = typeof location === "string" ? project(location)! : location;
   write(
     "INSERT OR IGNORE INTO passport(workspace,owner,setting,category,id,label,project,studio,quote) VALUES(?,?,?,?,?,?,?,?,?)",
     ...passportKey(p),
@@ -89,8 +92,8 @@ export function addPreference(
     quote,
   );
 }
-export function editPreference(run: string, id: string, label?: string) {
-  const p = project(run)!;
+export function editPreference(location: string | PassportLocation, id: string, label?: string) {
+  const p = typeof location === "string" ? project(location)! : location;
   const where =
     " WHERE workspace=? AND owner=? AND setting=? AND category=? AND id=?";
   const args = [...passportKey(p), id];
@@ -117,32 +120,7 @@ export function configureProject(
     p.studioId,
     p.description,
   );
-  // Seed each scoped passport once. A deleted entry must stay deleted.
-  const key = passportKey({ ...p, workspace });
-  if (
-    write("INSERT OR IGNORE INTO passport_scopes VALUES(?,?,?,?)", ...key)
-      .changes
-  ) {
-    if (
-      p.clientId === "anna" &&
-      p.setting === "personal" &&
-      p.category === "web"
-    )
-      for (const m of seeds)
-        addPreference(run, m.label, m.project, m.quote, m.studio, m.id);
-    if (
-      p.clientId === "leo" &&
-      p.setting === "corporate" &&
-      p.category === "video"
-    )
-      addPreference(
-        run,
-        "Keep interviews conversational",
-        "Market interviews",
-        "Our interviews always need room to breathe.",
-        "Copper Reel",
-      );
-  }
+  seedPassport({ ...p, workspace }, seeds);
   if (p.studioId === "forma") return;
   const video = p.category === "video";
   const titles =
@@ -166,4 +144,33 @@ export function configureProject(
     p.studioId === "splice" ? 6000 : 8000,
     run,
   );
+}
+
+export function seedPassport(p: PassportLocation, seeds: Memory[]) {
+  // Seed each scoped passport once. A deleted entry must stay deleted.
+  const key = passportKey(p);
+  if (
+    write("INSERT OR IGNORE INTO passport_scopes VALUES(?,?,?,?)", ...key)
+      .changes
+  ) {
+    if (
+      p.clientId === "anna" &&
+      p.setting === "personal" &&
+      p.category === "web"
+    )
+      for (const m of seeds)
+        addPreference(p, m.label, m.project, m.quote, m.studio, m.id);
+    if (
+      p.clientId === "leo" &&
+      p.setting === "corporate" &&
+      p.category === "video"
+    )
+      addPreference(
+        p,
+        "Keep interviews conversational",
+        "Market interviews",
+        "Our interviews always need room to breathe.",
+        "Copper Reel",
+      );
+  }
 }

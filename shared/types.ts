@@ -1,4 +1,4 @@
-import type { Participants, Project, PassportInput } from "./projects";
+import type { Participants, Project, PassportScope, PassportInput } from "./projects";
 export type Role = "client" | "studio";
 export type Stage = "draft" | "shared" | "sent" | "accepted";
 export const stages: Record<Stage, string> = {
@@ -122,6 +122,9 @@ export interface View {
   participants?: Participants;
   client?: {
     homeOwner?: Project["clientId"];
+    passportHome?: string;
+    hasProjects?: boolean;
+    sections?: (PassportScope & { memories: Memory[]; input?: PassportInput })[];
     memories: Memory[];
     project?: Project;
     budget?: string;

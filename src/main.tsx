@@ -1,5 +1,5 @@
 import { Passport, ProjectEntry } from "./passport";
-import { clients, studios, categories, type ClientId } from "../shared/projects";
+import { clients, studios, categories, type ClientId, type PassportScope } from "../shared/projects";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -18,7 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { api } from "./api";
-import { useRoom } from "./useRoom";
+import { useRoom, type Act } from "./useRoom";
 import { BriefCard, Tag } from "./ui";
 import { Discussion, Profile, Share } from "./discussion";
 import { Estimate, OfferCard, Offers } from "./offers";
@@ -103,8 +103,8 @@ function Nav({
 }
 function NewRun({ present = false }: { role: Role; present?: boolean }) {
   return (
-    <button className="new-run" onClick={() => location.assign(present ? "?mode=present" : location.pathname)}>
-      <Plus size={16} /> New order
+    <button className="new-run" onClick={() => location.assign(present ? "?fresh=1&mode=present" : "?fresh=1")}>
+      <Plus size={16} /> New demo
     </button>
   );
 }
@@ -114,8 +114,20 @@ function ClientSelection({ present }: { present: boolean }) {
   async function enter(clientId: ClientId) {
     setBusy(true);
     try {
-      const { run } = await api<{ run: string }>("/api/runs", { clientId });
-      location.assign(href(run, "client", present));
+      const key = "deal-client-home-" + clientId;
+      let home = new URLSearchParams(location.search).has("fresh") ? null : localStorage.getItem(key);
+      if (home) {
+        const response = await fetch("/api/runs/" + encodeURIComponent(home) + "/client");
+        if (response.status === 404) home = null;
+        else if (!response.ok) throw new Error("Could not open the saved workspace. Please try again.");
+        else if (((await response.json()) as View).client?.homeOwner !== clientId) home = null;
+      }
+      if (!home) {
+        const { run } = await api<{ run: string }>("/api/runs", { clientId });
+        home = run;
+        localStorage.setItem(key, home);
+      }
+      location.assign(href(home, "client", present) + "&home=1");
     } catch (e) {
       setError((e as Error).message);
       setBusy(false);
@@ -135,6 +147,72 @@ function ClientSelection({ present }: { present: boolean }) {
         </div>
         {error && <p role="alert">{error}</p>}
       </section>
+    </main>
+  );
+}
+function ClientHome({ v, act, busy, error, present }: {
+  v: View; act: Act; busy: boolean; error: string; present: boolean;
+}) {
+  const owner = v.client!.homeOwner!;
+  const params = new URLSearchParams(location.search);
+  const scope: PassportScope = {
+    setting: (params.get("setting") ?? (owner === "leo" ? "corporate" : "personal")) === "corporate"
+      ? "corporate" : "personal",
+    category: (params.get("category") ?? (owner === "anna" ? "web" : "video")) === "video"
+      ? "video" : "web",
+  };
+  function homeUrl(step: "brief" | "passport", next = scope) {
+    const query = new URLSearchParams(params);
+    query.set("step", step);
+    query.set("setting", next.setting);
+    query.set("category", next.category);
+    return "?" + query;
+  }
+  const heading = <div className="order-heading"><span>Client workspace</span><h1>{clients[owner]}</h1></div>;
+  if (params.get("step") === "brief" || (!params.has("step") && v.client!.hasProjects)) {
+    return (
+      <main data-role="client">
+        <header className="top"><Brand />{heading}</header>
+        <div className="brief-workspace stack">
+          <ProjectEntry v={v} initialScope={scope} />
+          <div className="workspace-links">
+            <a href={homeUrl("passport")}>Edit my preference passport</a>
+            <NewRun role="client" present={present} />
+          </div>
+        </div>
+      </main>
+    );
+  }
+  const order = params.get("order");
+  return (
+    <main className="client-entry" data-role="client">
+      <Brand />
+      <header className="top">{heading}</header>
+      {error && <p role="alert">{error}</p>}
+      <Passport v={v} act={act} busy={busy} scope={scope} filters={
+        <div className="form-pair">
+          <label>
+            Passport service
+            <select value={scope.category} disabled={busy} onChange={e =>
+              location.assign(homeUrl("passport", { ...scope, category: e.target.value as PassportScope["category"] }))}>
+              {Object.entries(categories).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+            </select>
+          </label>
+          <label>
+            Passport context
+            <select value={scope.setting} disabled={busy} onChange={e =>
+              location.assign(homeUrl("passport", { ...scope, setting: e.target.value as PassportScope["setting"] }))}>
+              <option value="personal">Personal</option>
+              <option value="corporate">Corporate</option>
+            </select>
+          </label>
+        </div>
+      } />
+      <button className="primary" disabled={busy}
+        onClick={() => location.assign(order ? href(order, "client", present) : homeUrl("brief"))}>
+        {order ? "Return to project" : "Continue to project brief"}
+      </button>
+      <NewRun role="client" present={present} />
     </main>
   );
 }
@@ -223,16 +301,7 @@ function Pane({
       </div>
     );
   const props = { v, act, busy };
-  if (v.client?.homeOwner)
-    return (
-      <main className="client-entry" data-role="client">
-        <Brand />
-        <header className="top"><div className="order-heading"><span>Client workspace</span><h1>{clients[v.client.homeOwner]}</h1></div></header>
-        <section className="card"><h2>My preference passport</h2><p>Choose a project to view and share your preferences.</p></section>
-        <ProjectEntry v={v} />
-        <NewRun role="client" present={present} />
-      </main>
-    );
+  if (v.client?.homeOwner) return <ClientHome {...props} error={error} present={present} />;
   const name =
     role === "client"
       ? clients[v.participants?.clientId ?? "anna"]
@@ -312,6 +381,11 @@ function Pane({
                 role === "client" ? (
                   <>
                     <Profile {...props} />
+                    {v.client?.passportHome &&
+                      <a href={href(v.client.passportHome, "client", present) + "&home=1&step=passport&order=" + run +
+                        "&category=" + v.client.project!.category + "&setting=" + v.client.project!.setting}>Edit my preference passport</a>}
+                    {v.client?.passportHome && v.client.input && v.stage === "draft" &&
+                      <details><summary>Previous project materials</summary><Passport {...props} /></details>}
                     <ProjectEntry v={v} />
                   </>
                 ) : (
@@ -324,7 +398,7 @@ function Pane({
                   {v.offer && <OfferCard {...props} />}
                   {v.stage === "draft" && role === "client" ? (
                     <>
-                      {v.client?.project && v.client.returningPassport && v.client.memories.length > 0 ? (
+                      {v.client?.passportHome ? <Share {...props} /> : v.client?.project && v.client.returningPassport && v.client.memories.length > 0 ? (
                         <>
                           <Share {...props} />
                           <Passport {...props} />
@@ -388,6 +462,7 @@ function App() {
     present = p.get("mode") === "present";
   const [focus, setFocus] = useState<Role | null>(null);
   if (!run) return <ClientSelection present={present} />;
+  if (p.get("home") === "1" && role === "client") return <Pane run={run} role="client" present={present} />;
   if (!present) return <Pane {...{ run, role }} />;
   return (
     <div className={"presentation " + (focus ? "focused" : "")}>
