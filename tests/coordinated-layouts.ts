@@ -1,3 +1,4 @@
+import { expectNoApproval, reviewCard } from "./browser";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -43,7 +44,7 @@ async function newOrder(group: string) {
     .check();
   await client.getByLabel("What do you need from the studio?").fill(opening);
   await button(client, "Share brief").click();
-  await button(await result(client, opening), "Apply to brief").click();
+  await reviewCard(await result(client, opening));
   await studio.getByTestId("brief").getByText("v2", { exact: true }).waitFor();
   await studio
     .locator(".permission-list")
@@ -197,13 +198,13 @@ async function runLayoutCases(
             fullPage: true,
           });
         }
-        await button(card, "Apply to brief").click();
+        await reviewCard(card);
         await studio
           .getByTestId("brief")
           .getByText("v" + (before.studio.version + 1), { exact: true })
           .waitFor();
       } else {
-        assert.equal(await button(card, "Apply to brief").count(), 0);
+        await expectNoApproval(card);
       }
       await Promise.all([client.reload(), studio.reload()]);
       entry.afterReload = await states(order);

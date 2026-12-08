@@ -1,3 +1,4 @@
+import { reviewCard } from "./browser";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -72,14 +73,14 @@ export async function videoPricingScenario() {
       for (const ex of internal.studio!.examples)
         assert.ok(!hidden.includes(ex.title));
       await card.getByRole("region", { name: "Estimate preview" }).waitFor();
-      await button(card, "Apply to brief").click();
+      await reviewCard(card);
       const version = start.version + 1;
       await c
         .getByTestId("brief")
         .getByText("v" + version, { exact: true })
         .waitFor();
       const repeated = await page.request.post(
-        new URL("/api/runs/" + run + "/client/apply", page.url()).href,
+        new URL("/api/runs/" + run + "/studio/apply", page.url()).href,
         { data: { id: analysis.id } },
       );
       assert.ok(repeated.ok());
@@ -171,7 +172,7 @@ export async function videoPricingScenario() {
     const decline = "Make the final cut sixty seconds long.";
     await send(c, decline);
     const reject = await result(c, decline);
-    await button(reject, "Dismiss").click();
+    await reviewCard(reject, "Decline");
     await c.locator('[data-status="declined"]').waitFor();
     assert.equal((await get(page)).costs!.length, 5);
     await editAndSend(
@@ -200,7 +201,7 @@ export async function videoPricingScenario() {
     const other = runOf(page);
     await button(c, "Skip and start order").click();
     const card = await result(c, compare);
-    await button(card, "Apply to brief").click();
+    await reviewCard(card);
     await c.getByTestId("brief").getByText("v2", { exact: true }).waitFor();
     const second = await get(page),
       privateStudio = await get(page, "studio"),

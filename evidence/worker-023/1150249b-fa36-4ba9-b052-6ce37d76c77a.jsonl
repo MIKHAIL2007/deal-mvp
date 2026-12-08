@@ -1,0 +1,2 @@
+{"seq":6722,"time":"2026-12-08T12:39:22.205Z","run_id":"1150249b-fa36-4ba9-b052-6ce37d76c77a","order_id":"6203d557-ff3e-4ab3-92e0-f534c0f10aa8","role":"system","action":"session.created","result":"ok"}
+{"seq":6723,"time":"2026-12-08T12:39:28.804Z","run_id":"1150249b-fa36-4ba9-b052-6ce37d76c77a","order_id":"6203d557-ff3e-4ab3-92e0-f534c0f10aa8","role":"client","action":"category.suggested","result":"ok","mode":"live","model":"qwen2.5:7b","category":"video","request_id":"eb9c35d8-07bd-44eb-942a-bca42fb025d1"}

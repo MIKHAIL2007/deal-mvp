@@ -179,8 +179,11 @@ export async function editableQuestionsScenario() {
           a.changes.map((c) => [c.field, c.value]),
           [["theme", "Light"]],
         );
-        for (const pane of [c, s])
-          await button(await result(pane, input), "Apply to brief").waitFor();
+        await button(await result(s, input), "Approve change").waitFor();
+        assert.equal(
+          await button(await result(c, input), "Approve change").count(),
+          0,
+        );
         const refreshed = (await get(studioPage, "studio")).analyses.find(
           (item) => item.id === a.id,
         )!;

@@ -4,7 +4,7 @@ Deal is a local order room for web design and video editing. A client can build 
 
 ## Run Deal
 
-1. Get the code. For the team's published version, [download the public ZIP](https://github.com/MIKHAIL2007/deal-mvp/archive/refs/heads/main.zip) or clone the repository. Open a terminal in the folder containing `package.json`. To reproduce the passport and pricing edition from its cumulative patch, use the commands under **Apply the handoff** below.
+1. Get the code. For the team's published version, [download the public ZIP](https://github.com/MIKHAIL2007/deal-mvp/archive/refs/heads/main.zip) or clone the repository. Open a terminal in the folder containing `package.json`. To reproduce the approval and passport edition from its cumulative patch, use the commands under **Apply the handoff** below.
 2. Install Node.js with npm and Ollama. Node.js 24.x is recommended for this project. The minimum is 22.18, which includes SQLite. Start the Ollama app or run `ollama serve` in a separate terminal. [Node.js](https://nodejs.org/en/download) · [Ollama](https://ollama.com/download) · [Git](https://git-scm.com/install/)
 3. Download the weights once (about 4.7 GB), then build and start the application.
 
@@ -29,16 +29,16 @@ cd deal-mvp
 
 1. Choose **Set up project** on the Preference Passport card. Mira starts with an empty history. Select the client and **Personal** or **Corporate**, describe the project and choose **Suggest service**. Review the suggested category, choose a studio and open the project passport.
 2. Upload a UTF-8 **.txt** file (up to 8,000 characters), or select a service example and explain what you like or dislike. Choose **Analyse preferences** for a private live reading. You can edit or delete the resulting summaries. Select the ones to share under **Start your brief**, then choose **Share brief**. **Skip and start order** immediately opens the discussion with an empty selection.
-3. For a video, try “Deliver a thirty-second cut with a gentle editing pace.” Review the estimate preview and apply it. With Splice the 30-second cut starts at €180–240. “Please add subtitles to the finished film.” changes the estimate to €240–300 after confirmation. The studio can send a different price from **Proposal**.
+3. For a video, try “Deliver a thirty-second cut with a gentle editing pace.” In the studio view, review the changed fields and estimate, then choose **Approve change**. With Splice the 30-second cut starts at €180–240. “Please add subtitles to the finished film.” changes the estimate to €240–300 after confirmation. The studio can send a different price from **Proposal**.
 4. Use **Start another project → Set up project** in the room or in **My preferences** to keep the same client's passport. Select another studio, context or service. Each new order starts with an empty permission selection. **New order** starts an independent demo.
 
 ## Walk through Anna’s web order
 
 1. Choose **Presentation view** to see Client and Studio side by side, or open Studio in another tab of the same order. Both URLs must contain the same `run` ID. On a phone, use **Client** and **Studio** to switch roles.
 2. As Anna, leave **I usually prefer a light background** checked, uncheck **No animation** and share the prefilled request “We need a landing page for our new course. For this project, use a dark theme.” **View source** opens the private project and review behind each preference. Choose **Share brief**.
-3. Wait for **Live model** and inspect the quote. The shared Theme field stays **Open** until you choose **Apply to brief**. Both roles then see **Dark**, with the shared light preference listed separately.
+3. Wait for **Live model** and inspect the quote. The shared Theme field stays **Open** until Forma chooses **Approve change**. Both roles then see **Dark**, with the shared light preference listed separately.
 4. As Studio, select **Edit question** on the suggested question about the build and screen sizes. Add “Could you also send us a link to your current site?” Choose **Send edited question**. Edits are private until sent. To use the original wording, choose **Send question** before editing. Clearing the editor removes its link to the suggestion and restores ordinary messaging.
-5. As Client, send “Design only. We need layouts for both mobile and desktop.” Check the quoted evidence and apply the two changes. The confirmed brief now includes **Design only** and **Mobile and desktop layouts**.
+5. As Client, send “Design only. We need layouts for both mobile and desktop.” As Forma, open **View source**, review both changes and choose **Approve change**. The confirmed brief now includes **Design only** and **Mobile and desktop layouts**.
 6. As Studio, open **Proposal**. **Estimate details** shows matching projects at 4 and 6 hours at €50 per hour. The range is €200–300 and the draft starts at €250. Review the scope and include any relevant original requirements. Enter €275 and 11 December 2026. **Save draft** keeps the terms private. **Send proposal** shares a version with Anna.
 7. As Client, review the scope, price and date, then choose **Accept proposal**. Refresh the room. Both roles show the same accepted version. Presentation view supports the entire walkthrough at normal browser zoom.
 
@@ -55,6 +55,7 @@ npm run test:ui -- passport participants video-pricing
 npm run test:ui -- editable-questions
 npm run test:ui -- coordinated-layouts
 npm run test:ui -- photo-and-layout
+npm run test:ui -- approvals open-clarification
 npm run test:ui
 ```
 
@@ -70,12 +71,12 @@ Archived traces under `evidence/` are also readable on a clean installation. [Ha
 
 ## Apply the handoff
 
-The 022 patch is cumulative. In a separate clone, check out the original two-file base, then apply the downloaded patch using its absolute path.
+The 023 patch is cumulative. In a separate clone, check out the original two-file base, then apply the downloaded patch using its absolute path.
 
 ```sh
 git switch --detach 5394783
-git apply --check /path/to/022-deal-photo-and-layout.patch
-git apply /path/to/022-deal-photo-and-layout.patch
+git apply --check /path/to/023-deal-approvals-and-ui.patch
+git apply /path/to/023-deal-approvals-and-ui.patch
 ```
 
 Then run the installation and build commands above. Keep an existing database if you want to reopen earlier orders. The server recognises older structured field values. Stored messages, quoted text and proposal terms retain their original wording.
@@ -115,6 +116,6 @@ Run one case with `npm run test:ui -- S3`, or pass several names. S1 covers acce
 
 ## Demo boundaries
 
-The role switch is intended for a local demonstration on one computer. Web estimates use confirmed scope and layouts. Video estimates use the studio’s demonstrated hours, final duration (30 or 60 seconds) and captions. Editing pace can change without affecting cost. English-language video requests are supported. Each confirmed update creates one public estimate entry; the studio’s cases and hourly rate stay in the studio view. A person confirms each proposed update. Other requests can be discussed and included in the editable scope. An unsent question draft lives in the current discussion tab until navigation or refresh.
+The role switch is intended for a local demonstration on one computer. Web estimates use confirmed scope and layouts. Video estimates use the studio’s demonstrated hours, final duration (30 or 60 seconds) and captions. Editing pace can change without affecting cost. English-language video requests are supported. Each confirmed update creates one public estimate entry; the studio’s cases and hourly rate stay in the studio view. The other participant approves or declines each request. When a client is considering a specific change, Deal asks for clarification in the conversation. Answer in the message field. A price question alone creates no request for approval. Other requests can be discussed and included in the editable scope. An unsent question draft lives in the current discussion tab until navigation or refresh.
 
-The `theme` Chrome scenario checks a dark theme for an entire page with concert photos and a photo of a dark laptop in the hero section. Only the page-wide choice offers **Apply to brief**.
+The `theme` Chrome scenario checks a dark theme for an entire page with concert photos and a photo of a dark laptop in the hero section. Only the page-wide choice offers **Approve change** to the other participant.

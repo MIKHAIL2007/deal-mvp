@@ -1,0 +1,31 @@
+{
+  "typecheck": "passed",
+  "build": "passed",
+  "domain": 18,
+  "chrome": {
+    "A1": "passed",
+    "A1-photo": "passed",
+    "A2": "passed",
+    "A3": "passed",
+    "S1": "passed",
+    "S2": "passed",
+    "S3": "passed",
+    "S4": "passed",
+    "S5": "passed",
+    "S6": "passed",
+    "approvals": "passed",
+    "coordinated-layouts": "passed",
+    "editable-questions": "passed",
+    "english": "passed",
+    "open-clarification": "passed",
+    "participants": "passed",
+    "passport": "passed",
+    "photo-and-layout": "passed",
+    "proposal-motion": "passed",
+    "theme": "passed",
+    "video-pricing": "passed",
+    "work-scope": "passed"
+  },
+  "model": "qwen2.5:7b",
+  "fixture": "S4, explicitly labelled Practice example. All other semantic checks live."
+}

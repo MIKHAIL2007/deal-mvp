@@ -52,6 +52,10 @@ CREATE TABLE IF NOT EXISTS passport(workspace TEXT,owner TEXT,setting TEXT,categ
 CREATE TABLE IF NOT EXISTS intake(run TEXT PRIMARY KEY REFERENCES rooms(run),token TEXT NOT NULL,kind TEXT NOT NULL,source TEXT NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS passport_material(run TEXT REFERENCES rooms(run),token TEXT PRIMARY KEY,kind TEXT NOT NULL,source TEXT NOT NULL,body TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS feedback_capture(messageId TEXT PRIMARY KEY REFERENCES messages(id));
+CREATE TABLE IF NOT EXISTS analysis_intents(analysisId TEXT PRIMARY KEY REFERENCES analyses(id),intent TEXT NOT NULL,answer TEXT);
+CREATE TABLE IF NOT EXISTS assistant_questions(analysisId TEXT PRIMARY KEY REFERENCES analyses(id), prompt TEXT NOT NULL, candidates TEXT NOT NULL, resolvedBy TEXT REFERENCES messages(id));
+CREATE TABLE IF NOT EXISTS assistant_replies(messageId TEXT PRIMARY KEY REFERENCES messages(id), questionId TEXT NOT NULL REFERENCES assistant_questions(analysisId));
+CREATE TABLE IF NOT EXISTS review_decisions(analysisId TEXT PRIMARY KEY REFERENCES analyses(id), role TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS events_run ON events(run_id,seq);
 `);
 // 009 recorded the starter only as a studio message with its original text.
@@ -287,11 +291,18 @@ export function roleView(run: string, role: Role): View {
       "SELECT id,role,body,time FROM messages WHERE run=? ORDER BY rowid",
       run,
     ),
-    analyses: rows<Omit<Analysis, "changes"> & { changes: string }>(
-      "SELECT id,messageId,base,mode,status,changes,question,error,model FROM analyses WHERE run=? ORDER BY rowid",
+    analyses: rows<
+      Omit<Analysis, "changes"> & { changes: string; baseFields: string }
+    >(
+      `SELECT a.id,a.messageId,a.base,a.mode,a.status,a.changes,a.question,a.error,a.model,
+       intent.intent,intent.answer AS replyOutcome,m.role AS requester,d.role AS decidedBy,q.prompt AS prompt,q.resolvedBy AS resolvedBy,
+       b.fields AS baseFields,reply.questionId AS replyTo FROM analyses a JOIN messages m ON m.id=a.messageId
+       JOIN briefs b ON b.run=a.run AND b.version=a.base LEFT JOIN analysis_intents intent ON intent.analysisId=a.id LEFT JOIN review_decisions d ON d.analysisId=a.id LEFT JOIN assistant_questions q ON q.analysisId=a.id
+       LEFT JOIN assistant_replies reply ON reply.messageId=m.id WHERE a.run=? ORDER BY a.rowid`,
       run,
-    ).map((a) => ({
+    ).map(({ baseFields, ...a }) => ({
       ...a,
+      previous: readBrief(baseFields),
       question: role === "studio" ? a.question : "",
       changes: readChanges(a.changes),
     })),

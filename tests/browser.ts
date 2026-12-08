@@ -77,19 +77,30 @@ const browser = await chromium.launch(
 await new Promise<void>((ok) => proxy.listen(0, "127.0.0.1", ok));
 const appPort = await port(),
   origin = "http://127.0.0.1:" + appPort;
-const app = spawn(
-  process.execPath,
-  ["--import", "tsx", "server/main.ts", "--production"],
-  {
-    env: {
-      ...process.env,
-      PORT: String(appPort),
-      DEAL_DB: dbPath,
-      OLLAMA_URL: "http://127.0.0.1:" + (proxy.address() as AddressInfo).port,
+const startApp = () =>
+  spawn(
+    process.execPath,
+    ["--import", "tsx", "server/main.ts", "--production"],
+    {
+      env: {
+        ...process.env,
+        PORT: String(appPort),
+        DEAL_DB: dbPath,
+        OLLAMA_URL: "http://127.0.0.1:" + (proxy.address() as AddressInfo).port,
+      },
+      stdio: ["ignore", "inherit", "inherit"],
     },
-    stdio: ["ignore", "inherit", "inherit"],
-  },
-);
+  );
+let app = startApp();
+export async function restartApp() {
+  const stopped = new Promise<void>((resolve) =>
+    app.once("exit", () => resolve()),
+  );
+  app.kill();
+  await stopped;
+  app = startApp();
+  await ready();
+}
 const context = await browser.newContext({
   viewport: { width: 1440, height: 940 },
   locale: "en-GB",
@@ -173,6 +184,39 @@ async function result(
       .waitFor({ timeout: 105000 });
   }
   return target;
+}
+async function reviewerCard(card: Locator) {
+  const page = card.page(),
+    run = runOf(page);
+  const reviewer = await card.getAttribute("data-reviewer");
+  const id = await card.getAttribute("data-analysis-id");
+  assert.ok(reviewer && id);
+  const selector =
+    '[data-role="' + reviewer + '"] [data-analysis-id="' + id + '"]';
+  // Reuse a visible counterpart, including the other presentation pane.
+  const candidates = [
+    page,
+    ...context.pages().filter((p) => p !== page && runOf(p) === run),
+  ];
+  let recipient = candidates.find(
+    (p) =>
+      new URL(p.url()).searchParams.get("role") === reviewer &&
+      !new URL(p.url()).searchParams.has("mode"),
+  );
+  if (await page.locator(selector).isVisible()) recipient = page;
+  recipient ??= await open(url(run, reviewer));
+  const result = recipient.locator(selector);
+  await result.locator('xpath=self::*[@data-status!="running"]').waitFor();
+  return result;
+}
+export async function reviewCard(card: Locator, action = "Approve change") {
+  await button(await reviewerCard(card), action).click();
+}
+export async function expectNoApproval(card: Locator) {
+  assert.equal(
+    await button(await reviewerCard(card), "Approve change").count(),
+    0,
+  );
 }
 async function send(root: Page | Locator, msg: string) {
   await root.getByRole("textbox", { name: "Message", exact: true }).fill(msg);

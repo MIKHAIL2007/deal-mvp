@@ -1,0 +1,15 @@
+{
+  "run_id": "5ff1b19d-6a2e-48d3-8874-f556b91352fa",
+  "colors": {
+    "discussion": "rgb(234, 242, 239)",
+    "brief": "rgb(247, 238, 223)",
+    "proposal": "rgb(234, 240, 245)",
+    "passport": "rgb(240, 238, 245)"
+  },
+  "keyboard": [
+    "Enter",
+    "Tab → Edit preference",
+    "Tab → Delete preference",
+    "Escape → Preference actions"
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "S1": [
+    {
+      "run_id": "88318f2c-f3c0-467c-b5c2-33784bb30679",
+      "messages": [
+        {
+          "id": "31eb8415-db51-4dc5-8118-f7239e7bb863",
+          "role": "client",
+          "body": "We need a landing page for our new course. For this project, use a dark theme."
+        },
+        {
+          "id": "24666847-0f8f-4a87-b7d0-831a45fc9859",
+          "role": "studio",
+          "body": "Do you need us to build the page? Which screen sizes should we design for?"
+        },
+        {
+          "id": "adaf1fc8-daa4-4b46-b9f5-50352416a5f2",
+          "role": "client",
+          "body": "Design only. We need layouts for both mobile and desktop."
+        }
+      ],
+      "analyses": [
+        {
+          "messageId": "31eb8415-db51-4dc5-8118-f7239e7bb863",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "use a dark theme."
+            }
+          ],
+          "status": "applied",
+          "error": ""
+        },
+        {
+          "messageId": "adaf1fc8-daa4-4b46-b9f5-50352416a5f2",
+          "base": 2,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "Design only. We need layouts for both mobile and desktop."
+            },
+            {
+              "field": "formats",
+              "value": "Mobile and desktop layouts",
+              "quote": "Design only. We need layouts for both mobile and desktop."
+            }
+          ],
+          "status": "applied",
+          "error": ""
+        }
+      ],
+      "room": {
+        "stage": "accepted",
+        "version": 3
+      },
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "formats": "Mobile and desktop layouts"
+      },
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "cents": 27500,
+        "scope": "Design only. Mobile and desktop layouts. Dark theme."
+      }
+    }
+  ],
+  "S2": [
+    {
+      "run_id": "c000b507-cdc6-4b9a-950a-950736dce48a",
+      "messages": [
+        {
+          "id": "16e78351-3509-4c29-809a-5fbdc121aa34",
+          "role": "client",
+          "body": "We are planning a page for a new course."
+        },
+        {
+          "id": "833f6530-bd8e-4efc-851d-d8c8ca8967ff",
+          "role": "client",
+          "body": "Some visitors will open the page on a phone, others on a computer. Prepare both versions."
+        }
+      ],
+      "analyses": [
+        {
+          "messageId": "16e78351-3509-4c29-809a-5fbdc121aa34",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [],
+          "status": "suggested",
+          "error": ""
+        },
+        {
+          "messageId": "833f6530-bd8e-4efc-851d-d8c8ca8967ff",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [
+            {
+              "field": "formats",
+              "value": "Mobile and desktop layouts",
+              "quote": "Some visitors will open the page on a phone, others on a computer. Prepare both versions."
+            }
+          ],
+          "status": "applied",
+          "error": ""
+        }
+      ],
+      "room": {
+        "stage": "shared",
+        "version": 2
+      },
+      "brief": {
+        "formats": "Mobile and desktop layouts"
+      },
+      "offer": null
+    },
+    {
+      "run_id": "3819b47e-addb-4646-80cd-0917bd18b30c",
+      "messages": [
+        {
+          "id": "722ce059-c95a-46d2-9a79-693348581a2b",
+          "role": "client",
+          "body": "We are planning a page for a new course."
+        },
+        {
+          "id": "7724bc82-3b0f-4443-bd51-e1cdf205279a",
+          "role": "client",
+          "body": "Drop the desktop version. Keep a single layout for smartphones."
+        }
+      ],
+      "analyses": [
+        {
+          "messageId": "722ce059-c95a-46d2-9a79-693348581a2b",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [],
+          "status": "suggested",
+          "error": ""
+        },
+        {
+          "messageId": "7724bc82-3b0f-4443-bd51-e1cdf205279a",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [
+            {
+              "field": "formats",
+              "value": "Mobile layout",
+              "quote": "Drop the desktop version. Keep a single layout for smartphones."
+            }
+          ],
+          "status": "suggested",
+          "error": ""
+        }
+      ],
+      "room": {
+        "stage": "shared",
+        "version": 1
+      },
+      "brief": {},
+      "offer": null
+    }
+  ],
+  "S3": [
+    {
+      "run_id": "d173dcfd-5433-43ce-8a51-389e4811b394",
+      "messages": [
+        {
+          "id": "6d3ab689-1a6d-4ca1-a34a-47e2af0e6a13",
+          "role": "client",
+          "body": "We are planning a page for our spring workshop."
+        }
+      ],
+      "analyses": [
+        {
+          "messageId": "6d3ab689-1a6d-4ca1-a34a-47e2af0e6a13",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [],
+          "status": "suggested",
+          "error": ""
+        }
+      ],
+      "room": {
+        "stage": "sent",
+        "version": 1
+      },
+      "brief": {},
+      "offer": {
+        "version": 1,
+        "briefVersion": 1,
+        "cents": 19000,
+        "scope": "No animation."
+      }
+    }
+  ],
+  "S4": [
+    {
+      "run_id": "c0c78915-9b28-464c-93c7-92c40b12d0f5",
+      "messages": [
+        {
+          "id": "d0f0069a-3353-4133-845b-b28c4a08fb12",
+          "role": "client",
+          "body": "We are planning a seminar page."
+        },
+        {
+          "id": "d96bce94-3841-4c2b-9b0d-660a98f19033",
+          "role": "client",
+          "body": "Make a desktop layout only."
+        },
+        {
+          "id": "10b54cb7-884a-4a2b-b4a0-8ad0a1fd19da",
+          "role": "client",
+          "body": "Design only. We need layouts for both mobile and desktop."
+        }
+      ],
+      "analyses": [
+        {
+          "messageId": "d0f0069a-3353-4133-845b-b28c4a08fb12",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [],
+          "status": "suggested",
+          "error": ""
+        },
+        {
+          "messageId": "d96bce94-3841-4c2b-9b0d-660a98f19033",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [],
+          "status": "error",
+          "error": "provider_unavailable"
+        },
+        {
+          "messageId": "10b54cb7-884a-4a2b-b4a0-8ad0a1fd19da",
+          "base": 1,
+          "mode": "fixture",
+          "model": "Practice example",
+          "changes": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "Design only"
+            },
+            {
+              "field": "formats",
+              "value": "Mobile and desktop layouts",
+              "quote": "for both mobile and desktop"
+            }
+          ],
+          "status": "suggested",
+          "error": ""
+        },
+        {
+          "messageId": "d96bce94-3841-4c2b-9b0d-660a98f19033",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [
+            {
+              "field": "formats",
+              "value": "Desktop layout",
+              "quote": "Make a desktop layout only."
+            }
+          ],
+          "status": "suggested",
+          "error": ""
+        }
+      ],
+      "room": {
+        "stage": "shared",
+        "version": 1
+      },
+      "brief": {},
+      "offer": null
+    }
+  ],
+  "S5": [
+    {
+      "run_id": "6ba4e97b-7613-4be9-8165-d7a8e1a4d1ec",
+      "messages": [
+        {
+          "id": "1c677193-5c53-40f4-96c1-8eaca17792ba",
+          "role": "client",
+          "body": "We need a landing page for our new course. For this project, use a dark theme."
+        },
+        {
+          "id": "77fbb460-cc71-4837-8d0d-d1aafb55549e",
+          "role": "client",
+          "body": "Use a light theme for this course."
+        }
+      ],
+      "analyses": [
+        {
+          "messageId": "1c677193-5c53-40f4-96c1-8eaca17792ba",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "use a dark theme."
+            }
+          ],
+          "status": "suggested",
+          "error": ""
+        },
+        {
+          "messageId": "77fbb460-cc71-4837-8d0d-d1aafb55549e",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [
+            {
+              "field": "theme",
+              "value": "Light",
+              "quote": "Use a light theme for this course."
+            }
+          ],
+          "status": "applied",
+          "error": ""
+        }
+      ],
+      "room": {
+        "stage": "accepted",
+        "version": 2
+      },
+      "brief": {
+        "theme": "Light"
+      },
+      "offer": {
+        "version": 2,
+        "briefVersion": 2,
+        "cents": 22500,
+        "scope": "Course page layout"
+      }
+    },
+    {
+      "run_id": "6acd7a9c-aa5e-4895-9ce6-aab5e0663dd2",
+      "messages": [],
+      "analyses": [],
+      "room": {
+        "stage": "draft",
+        "version": 0
+      },
+      "brief": {},
+      "offer": null
+    }
+  ],
+  "S6": [
+    {
+      "run_id": "888fec9c-4839-4739-8aee-0a88f342c1c0",
+      "messages": [
+        {
+          "id": "7421ecef-baa5-44ff-a702-c06be5a55f7a",
+          "role": "client",
+          "body": "We need a landing page for our new course. For this project, use a dark theme."
+        },
+        {
+          "id": "b6a1ee5b-4807-4b36-a597-dff331127a48",
+          "role": "client",
+          "body": "Design only. Please provide layouts for mobile and desktop."
+        }
+      ],
+      "analyses": [
+        {
+          "messageId": "7421ecef-baa5-44ff-a702-c06be5a55f7a",
+          "base": 1,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [
+            {
+              "field": "theme",
+              "value": "Dark",
+              "quote": "use a dark theme."
+            }
+          ],
+          "status": "applied",
+          "error": ""
+        },
+        {
+          "messageId": "b6a1ee5b-4807-4b36-a597-dff331127a48",
+          "base": 2,
+          "mode": "live",
+          "model": "qwen2.5:7b",
+          "changes": [
+            {
+              "field": "work",
+              "value": "Design only",
+              "quote": "Design only. Please provide layouts for mobile and desktop."
+            },
+            {
+              "field": "formats",
+              "value": "Mobile and desktop layouts",
+              "quote": "Design only. Please provide layouts for mobile and desktop."
+            }
+          ],
+          "status": "applied",
+          "error": ""
+        }
+      ],
+      "room": {
+        "stage": "sent",
+        "version": 3
+      },
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "formats": "Mobile and desktop layouts"
+      },
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "cents": 26000,
+        "scope": "Design only. Mobile and desktop layouts. Dark theme."
+      }
+    }
+  ]
+}

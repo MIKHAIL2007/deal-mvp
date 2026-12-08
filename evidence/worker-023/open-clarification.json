@@ -1,0 +1,549 @@
+{
+  "run_id": "09d31af5-b959-4f90-91c1-67b79ae2a9f3",
+  "input": "Maybe we should change the duration, but I’m not sure what length to choose.",
+  "choice": "Please make the final edit sixty seconds long.",
+  "question": {
+    "id": "db513207-6220-4218-819a-15c04bb64c70",
+    "messageId": "86c13648-9fa0-494e-9ce3-d748d5781f55",
+    "base": 2,
+    "mode": "live",
+    "status": "suggested",
+    "changes": [],
+    "question": "",
+    "error": "",
+    "model": "qwen2.5:7b",
+    "intent": "tentative",
+    "replyOutcome": null,
+    "requester": "client",
+    "decidedBy": null,
+    "prompt": "Should the final edit be 30 or 60 seconds?",
+    "resolvedBy": null,
+    "replyTo": null,
+    "previous": {
+      "duration": "30 seconds",
+      "captions": "No captions",
+      "pace": "Gentle pace"
+    }
+  },
+  "waiting": "Deal assistant\nLive model\n\nShould the final edit be 30 or 60 seconds?\nWaiting for Mira",
+  "request": {
+    "id": "9d68eb70-2958-4b6e-b01b-d4c0a226e9b3",
+    "messageId": "2efca220-f753-4628-be38-c218cf72b93f",
+    "base": 2,
+    "mode": "live",
+    "status": "suggested",
+    "changes": [
+      {
+        "field": "duration",
+        "value": "60 seconds",
+        "quote": "Please make the final edit sixty seconds long."
+      }
+    ],
+    "question": "",
+    "error": "",
+    "model": "qwen2.5:7b",
+    "intent": "instruction",
+    "replyOutcome": "choice",
+    "requester": "client",
+    "decidedBy": null,
+    "prompt": null,
+    "resolvedBy": null,
+    "replyTo": "db513207-6220-4218-819a-15c04bb64c70",
+    "previous": {
+      "duration": "30 seconds",
+      "captions": "No captions",
+      "pace": "Gentle pace"
+    },
+    "preview": {
+      "before": [
+        18000,
+        24000
+      ],
+      "after": [
+        30000,
+        36000
+      ],
+      "missing": "",
+      "reason": "Final duration · 60 seconds"
+    }
+  },
+  "before": {
+    "duration": "30 seconds",
+    "captions": "No captions",
+    "pace": "Gentle pace"
+  },
+  "both": [
+    {
+      "role": "client",
+      "brief": {
+        "duration": "60 seconds",
+        "captions": "No captions",
+        "pace": "Gentle pace"
+      },
+      "version": 3,
+      "card": "Deal assistant\nLive model\nRequested by Mira · Approved by Splice\nView source\nApplied in version 3"
+    },
+    {
+      "role": "studio",
+      "brief": {
+        "duration": "60 seconds",
+        "captions": "No captions",
+        "pace": "Gentle pace"
+      },
+      "version": 3,
+      "card": "Deal assistant\nLive model\nRequested by Mira · Approved by Splice\nView source\nApplied in version 3"
+    }
+  ],
+  "calls": [
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "86c13648-9fa0-494e-9ce3-d748d5781f55"
+              ]
+            },
+            "answer": {
+              "type": "string",
+              "enum": [
+                "instruction",
+                "tentative",
+                "information",
+                "reference"
+              ]
+            }
+          },
+          "required": [
+            "message_id",
+            "answer"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Identify the speaker's communicative intent in this order. instruction: actually asking the other party to do work, including polite requests ('Would you please ...?'). tentative: considering a specific change but seeking confirmation before committing ('Maybe we should ...?'). information: asking a price, feasibility, or an ordinary question, without commissioning work. reference: describing a usual preference without a decision for this order. A reference followed by an explicit choice for this order is an instruction."
+          },
+          {
+            "role": "user",
+            "content": "{\"current_brief\":{\"duration\":\"30 seconds\",\"captions\":\"No captions\",\"pace\":\"Gentle pace\"},\"latest_message\":\"Maybe we should change the duration, but I’m not sure what length to choose.\"}"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{ \"message_id\": \"86c13648-9fa0-494e-9ce3-d748d5781f55\", \"answer\": \"tentative\" }"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "Open",
+                "30 seconds",
+                "60 seconds"
+              ]
+            },
+            "sentence": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "86c13648-9fa0-494e-9ce3-d748d5781f55"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "sentence",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer one question about a video commission. Classify ONLY the latest request. References are context, never a request to change a setting. Return the exact option and the index of the sentence that supports it (zero if Open). How long should the finished video be? Read the desired final runtime, not the length of the raw footage. “thirty-second cut”, “30s” and “half a minute” all specify a duration of 30 seconds. “sixty-second film” and “one minute” both specify 60 seconds. This is a hypothetical: identify the specific option being considered. It will be asked as a question before any action."
+          },
+          {
+            "role": "user",
+            "content": "{\"latest\":[{\"sentence\":1,\"text\":\"Maybe we should change the duration, but I’m not sure what length to choose.\"}],\"reference\":{\"brief\":{\"duration\":\"30 seconds\",\"captions\":\"No captions\",\"pace\":\"Gentle pace\"},\"preferences\":[],\"previous_question\":null}}"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"30 seconds\",\"sentence\":1,\"message_id\": \"86c13648-9fa0-494e-9ce3-d748d5781f55\"}"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "Open",
+                "Include captions",
+                "No captions"
+              ]
+            },
+            "sentence": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "86c13648-9fa0-494e-9ce3-d748d5781f55"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "sentence",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer one question about a video commission. Classify ONLY the latest request. References are context, never a request to change a setting. Return the exact option and the index of the sentence that supports it (zero if Open). Does the author want on-screen subtitles? A request to leave captions out, drop subtitles, or deliver an uncaptioned cut explicitly selects No captions. A request to put subtitles in selects Include captions. Select Open if there is no decision about subtitles. This is a hypothetical: identify the specific option being considered. It will be asked as a question before any action."
+          },
+          {
+            "role": "user",
+            "content": "{\"latest\":[{\"sentence\":1,\"text\":\"Maybe we should change the duration, but I’m not sure what length to choose.\"}],\"reference\":{\"brief\":{\"duration\":\"30 seconds\",\"captions\":\"No captions\",\"pace\":\"Gentle pace\"},\"preferences\":[],\"previous_question\":null}}"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"Open\",\"sentence\":1,\"message_id\": \"86c13648-9fa0-494e-9ce3-d748d5781f55\"}"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "Open",
+                "Gentle pace",
+                "Fast pace"
+              ]
+            },
+            "sentence": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "86c13648-9fa0-494e-9ce3-d748d5781f55"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "sentence",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer one question about a video commission. Classify ONLY the latest request. References are context, never a request to change a setting. Return the exact option and the index of the sentence that supports it (zero if Open). Which rhythm does the author request for the edit? Gentle pace means slower, lingering shots. Fast pace means quick cuts or a rapid rhythm. A short duration alone says nothing about pace. This is a hypothetical: identify the specific option being considered. It will be asked as a question before any action."
+          },
+          {
+            "role": "user",
+            "content": "{\"latest\":[{\"sentence\":1,\"text\":\"Maybe we should change the duration, but I’m not sure what length to choose.\"}],\"reference\":{\"brief\":{\"duration\":\"30 seconds\",\"captions\":\"No captions\",\"pace\":\"Gentle pace\"},\"preferences\":[],\"previous_question\":null}}"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"Gentle pace\",\"sentence\":1,\"message_id\": \"86c13648-9fa0-494e-9ce3-d748d5781f55\"}"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "2efca220-f753-4628-be38-c218cf72b93f"
+              ]
+            },
+            "answer": {
+              "type": "string",
+              "enum": [
+                "instruction",
+                "tentative",
+                "information",
+                "reference"
+              ]
+            }
+          },
+          "required": [
+            "message_id",
+            "answer"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Identify the speaker's communicative intent in this order. instruction: actually asking the other party to do work, including polite requests ('Would you please ...?'). tentative: considering a specific change but seeking confirmation before committing ('Maybe we should ...?'). information: asking a price, feasibility, or an ordinary question, without commissioning work. reference: describing a usual preference without a decision for this order. A reference followed by an explicit choice for this order is an instruction."
+          },
+          {
+            "role": "user",
+            "content": "{\"current_brief\":{\"duration\":\"30 seconds\",\"captions\":\"No captions\",\"pace\":\"Gentle pace\"},\"latest_message\":\"Please make the final edit sixty seconds long.\"}"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{ \"message_id\": \"2efca220-f753-4628-be38-c218cf72b93f\", \"answer\": \"instruction\" }"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "Open",
+                "30 seconds",
+                "60 seconds"
+              ]
+            },
+            "sentence": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "2efca220-f753-4628-be38-c218cf72b93f"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "sentence",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer one question about a video commission. Classify ONLY the latest request. References are context, never a request to change a setting. Return the exact option and the index of the sentence that supports it (zero if Open). How long should the finished video be? Read the desired final runtime, not the length of the raw footage. “thirty-second cut”, “30s” and “half a minute” all specify a duration of 30 seconds. “sixty-second film” and “one minute” both specify 60 seconds."
+          },
+          {
+            "role": "user",
+            "content": "{\"latest\":[{\"sentence\":1,\"text\":\"Please make the final edit sixty seconds long.\"}],\"reference\":{\"brief\":{\"duration\":\"30 seconds\",\"captions\":\"No captions\",\"pace\":\"Gentle pace\"},\"preferences\":[],\"previous_question\":\"Should the final edit be 30 or 60 seconds?\"}}"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"60 seconds\",\"sentence\":1,\"message_id\": \"2efca220-f753-4628-be38-c218cf72b93f\"}"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "Open",
+                "Include captions",
+                "No captions"
+              ]
+            },
+            "sentence": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "2efca220-f753-4628-be38-c218cf72b93f"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "sentence",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer one question about a video commission. Classify ONLY the latest request. References are context, never a request to change a setting. Return the exact option and the index of the sentence that supports it (zero if Open). Does the author want on-screen subtitles? A request to leave captions out, drop subtitles, or deliver an uncaptioned cut explicitly selects No captions. A request to put subtitles in selects Include captions. Select Open if there is no decision about subtitles."
+          },
+          {
+            "role": "user",
+            "content": "{\"latest\":[{\"sentence\":1,\"text\":\"Please make the final edit sixty seconds long.\"}],\"reference\":{\"brief\":{\"duration\":\"30 seconds\",\"captions\":\"No captions\",\"pace\":\"Gentle pace\"},\"preferences\":[],\"previous_question\":\"Should the final edit be 30 or 60 seconds?\"}}"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"Open\",\"sentence\":1,\"message_id\": \"2efca220-f753-4628-be38-c218cf72b93f\"}"
+      }
+    },
+    {
+      "request": {
+        "model": "qwen2.5:7b",
+        "stream": false,
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "string",
+              "enum": [
+                "Open",
+                "Gentle pace",
+                "Fast pace"
+              ]
+            },
+            "sentence": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "message_id": {
+              "type": "string",
+              "enum": [
+                "2efca220-f753-4628-be38-c218cf72b93f"
+              ]
+            }
+          },
+          "required": [
+            "answer",
+            "sentence",
+            "message_id"
+          ]
+        },
+        "options": {
+          "temperature": 0,
+          "seed": 42,
+          "num_ctx": 4096,
+          "num_predict": 1500
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer one question about a video commission. Classify ONLY the latest request. References are context, never a request to change a setting. Return the exact option and the index of the sentence that supports it (zero if Open). Which rhythm does the author request for the edit? Gentle pace means slower, lingering shots. Fast pace means quick cuts or a rapid rhythm. A short duration alone says nothing about pace."
+          },
+          {
+            "role": "user",
+            "content": "{\"latest\":[{\"sentence\":1,\"text\":\"Please make the final edit sixty seconds long.\"}],\"reference\":{\"brief\":{\"duration\":\"30 seconds\",\"captions\":\"No captions\",\"pace\":\"Gentle pace\"},\"preferences\":[],\"previous_question\":\"Should the final edit be 30 or 60 seconds?\"}}"
+          }
+        ]
+      },
+      "reply": {
+        "model": "qwen2.5:7b",
+        "content": "{\"answer\":\"Gentle pace\",\"sentence\":1,\"message_id\": \"2efca220-f753-4628-be38-c218cf72b93f\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "node": "v24.2.0",
+  "chrome": "Google Chrome 158.0.8127.108",
+  "ollama": "0.33.3",
+  "live_model": {
+    "name": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "size": 4683087332
+  },
+  "base_commit": "5394783ea83dc7b17c5c803c37dd3a38d1cbfbed"
+}

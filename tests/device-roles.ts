@@ -1,3 +1,4 @@
+import { expectNoApproval, reviewCard } from "./browser";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -107,7 +108,7 @@ export async function deviceRolesScenario() {
       }
       if (expected) {
         assert.ok(input.includes(analysis.changes[0].quote));
-        await button(card, "Apply to brief").click();
+        await reviewCard(card);
         entry.confirmed = true;
         await c
           .getByTestId("brief")
@@ -118,7 +119,7 @@ export async function deviceRolesScenario() {
           .getByText("v" + (version + 1), { exact: true })
           .waitFor();
       } else {
-        assert.equal(await button(card, "Apply to brief").count(), 0);
+        await expectNoApproval(card);
         assert.ok(
           !analysis.question ||
             /screen|layout|desktop|mobile/i.test(analysis.question),

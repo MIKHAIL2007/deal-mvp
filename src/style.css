@@ -1186,3 +1186,27 @@ fieldset.passport-form{margin:0;border:0}
 .file-control{position:relative;display:inline-flex;justify-self:start;align-items:center;font-size:13px;font-weight:600;min-height:36px;padding:0 12px;border:1px solid #b8c8c0;border-radius:8px;cursor:pointer;background:white}
 .file-control input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .file-control:focus-within{outline:2px solid #337463;outline-offset:2px}
+
+/* Section headers share the room's ink, type scale and muted surface palette. */
+.discussion > .card-head { background: #eaf2ef; }
+.brief-card > .card-head { background: #f7eedf; }
+.passport-card > .card-head { background: #f0eef5; }
+.proposal-section > .card-head, .offer-card > .card-head { background: #eaf0f5; }
+.preference-line, .preference-options { display:flex; align-items:center; gap:8px; }
+.preference-line { justify-content:space-between; }
+.preference-options { flex-wrap:wrap; padding-top:8px; }
+.pref-edit .preference-check { display:flex; align-items:center; gap:8px; }
+.pref-edit input[type=checkbox] { width:16px; height:16px; flex:none; }
+button.destructive { color:#98382f; border-color:#d6b5b1; }
+.reply-context, .assistant-question small { display:block; font-size:.85rem; margin-bottom:.45rem; color:#405c54; }
+.reply-context span { display:block; font-weight:normal; }
+.source-quotes summary { cursor:pointer; font-size:.8125rem; }
+.change strong small { font-weight:400; color:#52665e; }
+.new-run { background:transparent; box-shadow:none; }
+
+.pane[data-role="client"] > main > .pane-head { background:#f7f0e7; }
+.pane[data-role="studio"] > main > .pane-head { background:#e9f2ee; }
+.app[data-role="client"] .order-context { border-inline-start:3px solid #c9ab85; padding-inline-start:10px; }
+.app[data-role="studio"] .order-context { border-inline-start:3px solid #91b5a7; padding-inline-start:10px; }
+.sidebar .new-run, .present-top .new-run { font-size:.8rem; font-weight:400; }
+.pref-edit .preference-line > button { padding:5px 8px; }

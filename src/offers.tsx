@@ -18,7 +18,7 @@ import type { Act } from "./useRoom";
 export function Estimate({ v, all = false }: { v: View; all?: boolean }) {
   const s = v.studio!;
   return (
-    <section className="card">
+    <section className="card proposal-section">
       <SectionHead
         title={all ? "Studio portfolio" : "Studio estimate"}
         icon={all ? BookOpen : Calculator}
@@ -78,7 +78,11 @@ export function defaultTerms(v: View): Terms {
   );
   const initialReviewed = opening.some(
     (a) =>
-      a.status === "applied" || (a.status === "suggested" && !a.changes.length),
+      a.status === "applied" ||
+      (a.status === "suggested" &&
+        !a.prompt &&
+        (!a.intent || a.intent === "instruction") &&
+        !a.changes.length),
   );
   const sharedNoAnimation = v.shared.some(({ label }) =>
     /^(?:no animation|без анимации)\.?$/iu.test(label.trim()),
@@ -165,7 +169,7 @@ function Editor({
     }
   };
   return (
-    <section className="card">
+    <section className="card proposal-section">
       <SectionHead title="Proposal draft" icon={PenLine}>
         <span className="private">Studio only</span>
       </SectionHead>
@@ -343,7 +347,7 @@ export function Offers({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
           />
         </>
       ) : !v.offer ? (
-        <section className="card">
+        <section className="card proposal-section">
           <Empty icon={ClipboardList} title="Waiting for a proposal">
             {v.stage === "draft"
               ? "Share the brief to start this order."

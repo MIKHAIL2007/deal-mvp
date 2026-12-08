@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { BookOpen, Plus } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
+import { BookOpen, Plus, MoreHorizontal, Trash2 } from "lucide-react";
 import {
   categories,
   clients,
@@ -116,7 +116,7 @@ export function ProjectEntry({ v }: { v: View }) {
       </section>
     );
   return (
-    <section className="card">
+    <section className="card passport-card">
       <SectionHead title="Set up your project" icon={BookOpen}>
         <Private />
       </SectionHead>
@@ -231,59 +231,119 @@ export function PreferenceRow({
   m,
   act,
   busy,
+  selection,
 }: {
   m: Memory;
   act: Act;
   busy: boolean;
+  selection?: ReactNode;
 }) {
-  const [editing, setEditing] = useState(false),
-    [label, setLabel] = useState(m.label);
+  const [mode, setMode] = useState<"closed" | "menu" | "edit" | "delete">(
+    "closed",
+  );
+  const [label, setLabel] = useState(m.label);
+  const toggle = useRef<HTMLButtonElement>(null);
+  function close() {
+    setMode("closed");
+    toggle.current?.focus();
+  }
   return (
-    <div className="pref-edit">
-      {editing ? (
-        <label>
-          Preference summary
-          <input
-            maxLength={220}
-            value={label}
-            onChange={(e) => setLabel(e.target.value)}
-          />
-        </label>
-      ) : (
-        <strong>{m.label}</strong>
-      )}
-      <Source memory={m} />
-      <div className="button-row">
-        {editing ? (
-          <>
-            <button
-              disabled={busy || !label.trim()}
-              onClick={async () => {
-                if (await act("preference", { id: m.id, label }))
-                  setEditing(false);
-              }}
-            >
-              Save preference
-            </button>
-            <button onClick={() => setEditing(false)}>Cancel</button>
-          </>
-        ) : (
+    <div
+      className="pref-edit"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          close();
+        }
+      }}
+    >
+      <div className="preference-line">
+        {selection ?? <strong>{m.label}</strong>}
+        <button
+          type="button"
+          ref={toggle}
+          aria-label="Preference actions"
+          aria-expanded={mode !== "closed"}
+          onClick={() => setMode(mode === "closed" ? "menu" : "closed")}
+        >
+          <MoreHorizontal size={17} />
+        </button>
+      </div>
+      {mode === "menu" && (
+        <div
+          role="group"
+          aria-label="Preference options"
+          className="preference-options"
+        >
           <button
+            type="button"
             onClick={() => {
               setLabel(m.label);
-              setEditing(true);
+              setMode("edit");
             }}
           >
             Edit preference
           </button>
-        )}
-        <button
-          disabled={busy}
-          onClick={() => act("preference", { id: m.id, label: null })}
-        >
-          Delete preference
-        </button>
-      </div>
+          <button
+            type="button"
+            className="destructive"
+            onClick={() => setMode("delete")}
+          >
+            <Trash2 size={15} />
+            Delete preference
+          </button>
+          <Source memory={m} />
+        </div>
+      )}
+      {mode === "edit" && (
+        <div>
+          <label>
+            Preference summary
+            <input
+              autoFocus
+              maxLength={220}
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") e.preventDefault();
+              }}
+            />
+          </label>
+          <div className="button-row">
+            <button
+              type="button"
+              disabled={busy || !label.trim()}
+              onClick={async () => {
+                if (await act("preference", { id: m.id, label })) close();
+              }}
+            >
+              Save preference
+            </button>
+            <button type="button" onClick={close}>
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+      {mode === "delete" && (
+        <div>
+          <p>Delete this preference from your passport?</p>
+          <div className="button-row">
+            <button type="button" autoFocus onClick={close}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              className="destructive"
+              onClick={() => act("preference", { id: m.id, label: null })}
+            >
+              <Trash2 size={15} />
+              Confirm deletion
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -311,7 +371,7 @@ export function Passport({
     setError("");
   }
   return (
-    <section className="card">
+    <section className="card passport-card">
       <SectionHead title="Preference Passport" icon={BookOpen}>
         <Private />
       </SectionHead>
@@ -439,14 +499,6 @@ export function Passport({
           (saved.status === "saved" || saved.status === "empty") && (
             <small>Last analysis · Live model · {saved.model}</small>
           )}
-        {!!owner.memories.length && (
-          <div>
-            <h3>Saved preferences</h3>
-            {owner.memories.map((m) => (
-              <PreferenceRow key={m.id} {...{ m, act, busy }} />
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );

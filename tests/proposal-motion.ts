@@ -1,3 +1,4 @@
+import { reviewCard } from "./browser";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -79,6 +80,7 @@ export async function proposalMotionScenario() {
         const memory = client
           .locator(".pref-edit")
           .filter({ hasText: "No animation" });
+        await button(memory, "Preference actions").click();
         await button(memory, "Edit preference").click();
         await client.getByLabel("Preference summary").fill(revised);
         await button(client, "Save preference").click();
@@ -97,7 +99,7 @@ export async function proposalMotionScenario() {
       const initial = await get(client);
       assert.equal(initial.version, 1);
       assert.deepEqual(initial.brief, {});
-      await button(card, "Apply to brief").click();
+      await reviewCard(card);
       await studio
         .getByTestId("brief")
         .getByText("v2", { exact: true })
@@ -126,7 +128,7 @@ export async function proposalMotionScenario() {
         await send(client, decision);
         const update = await result(client, decision);
         assert.equal((await get(client)).brief.motion, undefined);
-        await button(update, "Apply to brief").click();
+        await reviewCard(update);
         await studio
           .getByTestId("brief")
           .getByText("v3", { exact: true })

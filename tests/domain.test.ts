@@ -129,7 +129,7 @@ test("После изменения брифа согласование сохр
     id,
     JSON.stringify([{ field: "theme", value: "Dark", quote: "тёмная тема" }]),
   );
-  atomic(() => command(room(run), "client", "apply", { id: patch }));
+  atomic(() => command(room(run), "studio", "apply", { id: patch }));
   atomic(() => command(room(run), "client", "accept", { version: 1 }));
   for (const role of ["studio", "client"] as const) {
     const v = roleView(run, role);
@@ -640,7 +640,7 @@ test("Legacy orders preserve authored text and can apply a pending pre-English c
     draftRevision: 0,
     offerVersion: 0,
   });
-  cmd("client", "apply", { id });
+  cmd("studio", "apply", { id });
   cmd("client", "accept", { version: 1 });
   for (const role of ["studio", "client"] as const) {
     const view = roleView(run, role);
@@ -758,4 +758,49 @@ test("A single decision prices its brief version once at the studio's rate", asy
     assert.equal(v.costs![0].afterMessage, msg);
     assert.deepEqual(v.costs, roleView(run, "studio").costs);
   }
+});
+
+test("Approval belongs to the counterpart, current analysis and original message", async () => {
+  const { addMessage, write } = await import("../server/data");
+  const run = createRoom();
+  const msg = atomic(() => share(room(run), "client", "Use a dark theme.", []));
+  function suggestion() {
+    const id = crypto.randomUUID();
+    write(
+      "INSERT INTO analyses(id,run,messageId,base,mode,status,model,changes) VALUES(?,?,?,1,'live','suggested','unit',?)",
+      id,
+      run,
+      msg,
+      JSON.stringify([{ field: "theme", value: "Dark", quote: "dark theme" }]),
+    );
+    return id;
+  }
+  const old = suggestion(),
+    current = suggestion();
+  function decision(id: string, role: "studio" | "client", action: string) {
+    return atomic(() => command(room(run), role, action, { id }));
+  }
+  assert.throws(() => decision(old, "studio", "approve"), /newer analysis/);
+  for (const action of ["approve", "decline", "apply"])
+    assert.throws(
+      () => decision(current, "client", action),
+      /other participant/,
+    );
+  atomic(() => addMessage(room(run), "studio", "Thank you."));
+  decision(current, "studio", "approve");
+  decision(current, "studio", "apply");
+  assert.throws(
+    () => decision(current, "studio", "decline"),
+    /already has a decision/,
+  );
+  const view = roleView(run, "client");
+  assert.equal(view.version, 2);
+  assert.deepEqual(
+    view.costs?.map((c) => c.afterMessage),
+    [msg],
+  );
+  assert.equal(view.analyses[1].decidedBy, "studio");
+  // A pre-023 applied analysis has no attributed counterpart decision.
+  write("DELETE FROM review_decisions WHERE analysisId=?", current);
+  assert.equal(roleView(run, "studio").analyses[1].decidedBy, null);
 });

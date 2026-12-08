@@ -33,7 +33,7 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
       v.participants ? [] : ["light", "still"],
     );
   return (
-    <section className="card">
+    <section className="card passport-card">
       <SectionHead title="Start your brief" icon={Send}>
         <Private />
       </SectionHead>
@@ -61,32 +61,49 @@ export function Share({ v, act, busy }: { v: View; act: Act; busy: boolean }) {
           rows={3}
         />
         <div className="form-subhead">
-          <h3>Preferences to share</h3>
+          <h3>
+            {v.participants && v.client!.memories.length
+              ? "Saved preferences"
+              : "Preferences to share"}
+          </h3>
           <span>
-            {ids.length} of {v.client!.memories.length}
+            Share with {studios[v.participants?.studioId ?? "forma"].name} ·{" "}
+            {v.client!.memories.filter((m) => ids.includes(m.id)).length} of{" "}
+            {v.client!.memories.length} selected
           </span>
         </div>
         <p className="help">Only checked preferences will be shared.</p>
         <div className="pref-box">
-          {v.client!.memories.map((m) => (
-            <div key={m.id} className="pref">
-              <label>
+          {v.client!.memories.map((m) => {
+            const checkbox = (
+              <label className="preference-check">
                 <input
                   type="checkbox"
                   checked={ids.includes(m.id)}
                   onChange={() =>
-                    setIds(
-                      ids.includes(m.id)
-                        ? ids.filter((id) => id !== m.id)
-                        : [...ids, m.id],
+                    setIds((current) =>
+                      current.includes(m.id)
+                        ? current.filter((id) => id !== m.id)
+                        : [...current, m.id],
                     )
                   }
                 />
                 {m.label}
               </label>
-              <Source memory={m} />
-            </div>
-          ))}
+            );
+            return v.participants ? (
+              <PreferenceRow
+                key={m.id}
+                {...{ m, act, busy }}
+                selection={checkbox}
+              />
+            ) : (
+              <div key={m.id} className="pref">
+                {checkbox}
+                <Source memory={m} />
+              </div>
+            );
+          })}
         </div>
         <div className="actions">
           <button className="primary" disabled={busy || !request.trim()}>
@@ -108,7 +125,7 @@ export function Profile({
   busy: boolean;
 }) {
   return (
-    <section className="card">
+    <section className="card passport-card">
       <SectionHead title="Your preferences" icon={History}>
         <Private />
       </SectionHead>
@@ -162,8 +179,34 @@ function Assistant({
       other.base >= a.base &&
       v.analyses.indexOf(other) > v.analyses.indexOf(a),
   );
+  const names = {
+    client: clients[v.participants?.clientId ?? "anna"],
+    studio: studios[v.participants?.studioId ?? "forma"].name,
+  };
+  const author = a.requester ?? "client",
+    reviewer = author === "client" ? "studio" : "client";
+  const complete = a.status === "applied" || a.status === "declined";
+  function reviewTitle() {
+    if (a.status === "applied")
+      return a.decidedBy
+        ? `Requested by ${names[author]} · Approved by ${names[a.decidedBy]}`
+        : "Applied to brief";
+    if (a.status === "declined")
+      return a.decidedBy
+        ? "Declined by " + names[a.decidedBy]
+        : "Suggestion dismissed";
+    if (!editable) return "Order complete · Request not approved";
+    if (stale || older) return "This request needs review";
+    if (v.role !== author) return "Requested by " + names[author];
+    const labels = a.changes
+      .map((c) => fields[c.field].label.toLowerCase())
+      .join(", ");
+    return `You requested ${labels} · Waiting for ${names[reviewer]}`;
+  }
   return (
     <div
+      data-analysis-id={a.id}
+      data-reviewer={reviewer}
       className={"assistant " + a.status}
       data-testid="analysis"
       data-status={a.status}
@@ -218,31 +261,57 @@ function Assistant({
         </>
       ) : (
         <>
-          {a.changes.length > 0 ? (
+          {a.prompt ? (
+            <p className="assistant-question">
+              {a.prompt}{" "}
+              <small>
+                {a.resolvedBy
+                  ? "Answered"
+                  : !editable
+                    ? "Order complete"
+                    : stale || older
+                      ? "Brief updated · review again"
+                      : "Waiting for " + names[author]}
+              </small>
+            </p>
+          ) : a.changes.length > 0 ? (
             <>
-              <div className="change-title">
-                {a.status === "applied"
-                  ? "Applied to brief"
-                  : a.status === "declined"
-                    ? "Suggestion dismissed"
-                    : "Suggested brief update"}
-              </div>
-              {a.changes.map((c) => (
-                <div key={c.field} className="change">
-                  <span>{fields[c.field].label}</span>
-                  <strong>{c.value}</strong>
-                </div>
-              ))}
-              <div className="source-quotes">
+              <div className="change-title">{reviewTitle()}</div>
+              {!complete &&
+                a.changes.map((c) => (
+                  <div key={c.field} className="change">
+                    <span>{fields[c.field].label}</span>
+                    <strong>
+                      <small>{a.previous?.[c.field] ?? "Open"} → </small>
+                      {c.value}
+                    </strong>
+                  </div>
+                ))}
+              <details className="source-quotes">
+                <summary>View source</summary>
                 {[...new Set(a.changes.map((c) => c.quote))].map((quote) => (
                   <q key={quote}>{quote}</q>
                 ))}
-              </div>
+                {a.replyOutcome === "yes" && (
+                  <q>{v.messages.find((m) => m.id === a.messageId)?.body}</q>
+                )}
+              </details>
             </>
           ) : (
-            <p>No brief changes suggested.</p>
+            <p>
+              {a.replyOutcome === "expired"
+                ? "This answer refers to an earlier question. Review the current brief."
+                : a.replyOutcome === "deferred"
+                  ? "Decision still open."
+                  : a.replyOutcome === "no"
+                    ? "Question closed. The brief stays as agreed."
+                    : a.intent === "information"
+                      ? "Information requested. The brief stays as agreed."
+                      : "No brief changes suggested."}
+            </p>
           )}
-          {a.changes.some((c) => c.field === "theme" && c.value === "Dark") &&
+          {!complete &&
+            a.changes.some((c) => c.field === "theme" && c.value === "Dark") &&
             v.shared.some((p) => p.id === "light") && (
               <p className="basis">
                 Shared preference: “
@@ -250,6 +319,14 @@ function Assistant({
               </p>
             )}
           {a.preview && <CostSummary value={a.preview} />}
+          {a.prompt && stale && !older && !a.resolvedBy && editable && (
+            <button
+              onClick={() => act("analyze", { messageId: a.messageId })}
+              disabled={busy}
+            >
+              Review again
+            </button>
+          )}
           {question}
           {a.status === "suggested" &&
             a.changes.length > 0 &&
@@ -266,22 +343,24 @@ function Assistant({
                 </button>
               </div>
             ) : (
-              <div className="button-row">
-                <button
-                  className="primary"
-                  onClick={() => act("apply", { id: a.id })}
-                  disabled={busy}
-                >
-                  <Check size={16} />
-                  Apply to brief
-                </button>
-                <button
-                  onClick={() => act("decline", { id: a.id })}
-                  disabled={busy}
-                >
-                  Dismiss
-                </button>
-              </div>
+              v.role === reviewer && (
+                <div className="button-row">
+                  <button
+                    className="primary"
+                    onClick={() => act("approve", { id: a.id })}
+                    disabled={busy}
+                  >
+                    <Check size={16} />
+                    Approve change
+                  </button>
+                  <button
+                    onClick={() => act("decline", { id: a.id })}
+                    disabled={busy}
+                  >
+                    Decline
+                  </button>
+                </div>
+              )
             ))}
           {a.status === "applied" && (
             <small className="applied-note">
@@ -319,18 +398,36 @@ export function Discussion({
   );
   const canSend =
     !busy && !unavailable && body.length <= 2000 && Boolean(body.trim());
+  const pending = v.analyses.filter(
+    (a, i) =>
+      a.prompt &&
+      !a.resolvedBy &&
+      a.requester === v.role &&
+      a.base === v.version &&
+      !v.analyses.slice(i + 1).some((other) => other.messageId === a.messageId),
+  );
+  const [selected, select] = useState<string>();
+  const addressed = selected
+    ? pending.find((a) => a.id === selected)
+    : pending.at(-1);
+  const expiredQuestion = Boolean(
+    !sources.length && selected && !addressed && body.trim(),
+  );
   const last = v.analyses.at(-1);
   useEffect(() => {
     if (list.current && nearEnd.current)
       list.current.scrollTop = list.current.scrollHeight;
   }, [v.messages.length, v.analyses.length, last?.status]);
   const send = async () => {
-    if (!canSend) return;
+    if (!canSend || expiredQuestion) return;
     nearEnd.current = true;
     const sent = sources.length
       ? await act("question", { body, sources })
-      : await act("message", { body });
-    if (sent) setDraft({ body: "", sources: [] });
+      : await act("message", { body, replyTo: addressed?.id });
+    if (sent) {
+      setDraft({ body: "", sources: [] });
+      select(undefined);
+    }
   };
   function questionActions(q?: QuestionSuggestion) {
     if (!q || sources.includes(q.source)) return null;
@@ -437,6 +534,39 @@ export function Discussion({
       </div>
       {v.stage !== "draft" && v.stage !== "accepted" && (
         <div className="composer">
+          {expiredQuestion && (
+            <p role="status">
+              This question has changed.{" "}
+              <button
+                onClick={() => {
+                  select(undefined);
+                  setDraft({ body: "", sources: [] });
+                }}
+              >
+                Clear reply
+              </button>
+            </p>
+          )}
+          {addressed && !sources.length && (
+            <label className="reply-context">
+              Replying to Deal assistant
+              {pending.length > 1 ? (
+                <select
+                  aria-label="Question to answer"
+                  value={addressed.id}
+                  onChange={(e) => select(e.target.value)}
+                >
+                  {pending.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.prompt}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span>{addressed.prompt}</span>
+              )}
+            </label>
+          )}
           {initial && !sources.includes(initial.source) && (
             <div className="suggest-question">
               <Sparkles size={16} />
@@ -484,6 +614,9 @@ export function Discussion({
               value={body}
               onChange={(e) => {
                 const value = e.target.value;
+                if (!value.trim()) select(undefined);
+                else if (!selected && !sources.length && addressed)
+                  select(addressed.id);
                 setDraft((draft) => ({
                   body: value,
                   sources: value.trim() ? draft.sources : [],
@@ -503,7 +636,7 @@ export function Discussion({
               aria-label={
                 sources.length ? "Send edited question" : "Send message"
               }
-              disabled={!canSend}
+              disabled={!canSend || expiredQuestion}
             >
               {sources.length ? (
                 <>

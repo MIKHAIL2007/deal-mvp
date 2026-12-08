@@ -1,0 +1,142 @@
+{
+  "run_id": "48d5dad7-1a6a-4bd3-aeb1-16ea9cd7c318",
+  "roles": [
+    {
+      "role": "client",
+      "titles": [
+        "Applied to brief",
+        "Applied to brief"
+      ],
+      "scope": "Design only. Desktop layout. Dark theme. No animation.",
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Design only. Desktop layout. Dark theme. No animation.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "version": 3,
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "formats": "Desktop layout"
+      },
+      "messages": [
+        "Please design our website with a dark theme.",
+        "Please deliver two separate files: a photo of a phone and a desktop layout for our homepage."
+      ]
+    },
+    {
+      "role": "studio",
+      "titles": [
+        "Applied to brief",
+        "Applied to brief"
+      ],
+      "scope": "Design only. Desktop layout. Dark theme. No animation.",
+      "offer": {
+        "version": 1,
+        "briefVersion": 3,
+        "scope": "Design only. Desktop layout. Dark theme. No animation.",
+        "cents": 28000,
+        "due": "2026-12-11"
+      },
+      "version": 3,
+      "brief": {
+        "theme": "Dark",
+        "work": "Design only",
+        "formats": "Desktop layout"
+      },
+      "messages": [
+        "Please design our website with a dark theme.",
+        "Please deliver two separate files: a photo of a phone and a desktop layout for our homepage."
+      ]
+    }
+  ],
+  "declined": {
+    "run_id": "490b1e18-50b9-429d-95d2-0b64ababed12",
+    "roles": [
+      {
+        "role": "client",
+        "text": "Deal assistant\nLive model\nSuggestion dismissed\nView source",
+        "version": 6,
+        "offer": {
+          "version": 1,
+          "briefVersion": 6,
+          "scope": "30-second exhibition edit. Fast cuts, without captions.",
+          "cents": 27500,
+          "due": "2026-12-11"
+        },
+        "declined": {
+          "id": "23808466-f6a7-48a9-b695-1056581a8ad9",
+          "messageId": "60549906-0ba0-41f2-ae50-3f08ec930053",
+          "base": 6,
+          "mode": "live",
+          "status": "declined",
+          "changes": [
+            {
+              "field": "duration",
+              "value": "60 seconds",
+              "quote": "Make the final cut sixty seconds long."
+            }
+          ],
+          "question": "",
+          "error": "",
+          "model": "qwen2.5:7b",
+          "intent": null,
+          "replyOutcome": null,
+          "requester": "client",
+          "decidedBy": null,
+          "prompt": null,
+          "resolvedBy": null,
+          "replyTo": null,
+          "previous": {
+            "captions": "No captions",
+            "duration": "30 seconds",
+            "pace": "Fast pace"
+          }
+        }
+      },
+      {
+        "role": "studio",
+        "text": "Deal assistant\nLive model\nSuggestion dismissed\nView source",
+        "version": 6,
+        "offer": {
+          "version": 1,
+          "briefVersion": 6,
+          "scope": "30-second exhibition edit. Fast cuts, without captions.",
+          "cents": 27500,
+          "due": "2026-12-11"
+        },
+        "declined": {
+          "id": "23808466-f6a7-48a9-b695-1056581a8ad9",
+          "messageId": "60549906-0ba0-41f2-ae50-3f08ec930053",
+          "base": 6,
+          "mode": "live",
+          "status": "declined",
+          "changes": [
+            {
+              "field": "duration",
+              "value": "60 seconds",
+              "quote": "Make the final cut sixty seconds long."
+            }
+          ],
+          "question": "",
+          "error": "",
+          "model": "qwen2.5:7b",
+          "intent": null,
+          "replyOutcome": null,
+          "requester": "client",
+          "decidedBy": null,
+          "prompt": null,
+          "resolvedBy": null,
+          "replyTo": null,
+          "previous": {
+            "captions": "No captions",
+            "duration": "30 seconds",
+            "pace": "Fast pace"
+          }
+        }
+      }
+    ]
+  }
+}

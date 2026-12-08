@@ -1,3 +1,4 @@
+import { clients, studios } from "../shared/projects";
 import React from "react";
 import {
   Check,
@@ -88,7 +89,12 @@ export function BriefCard({ v }: { v: View }) {
         )}
         {!!v.shared.length && (
           <div className="permission-list">
-            <p className="small-title">Shared preferences</p>
+            <p className="small-title">
+              {v.role === "studio"
+                ? "Shared by " + clients[v.participants?.clientId ?? "anna"]
+                : "Shared with " +
+                  studios[v.participants?.studioId ?? "forma"].name}
+            </p>
             {v.shared.map((p) => (
               <div key={p.id}>
                 <Check size={14} />

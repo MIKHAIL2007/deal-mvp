@@ -1,3 +1,4 @@
+import { linkAnswer } from "./clarifications";
 import { z } from "zod";
 import { exampleMessage, type Role } from "../shared/types";
 import {
@@ -119,6 +120,7 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
     const v = z
       .strictObject({
         body: text,
+        replyTo: z.uuid().optional(),
         mode: z.enum(["live", "fixture"]).default("live"),
       })
       .parse(input);
@@ -128,6 +130,7 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
       "Use the sample message for a practice run",
     );
     const messageId = addMessage(r, role, v.body);
+    if (v.replyTo) linkAnswer(r, role, messageId, v.replyTo);
     startAnalysis(r, role, messageId, v.mode);
     return { messageId };
   }
@@ -135,9 +138,9 @@ export function command(r: Room, role: Role, action: string, input: unknown) {
     const { messageId } = z.strictObject({ messageId: z.uuid() }).parse(input);
     return { id: startAnalysis(r, role, messageId, "live") };
   }
-  if (action === "apply" || action === "decline") {
+  if (action === "apply" || action === "approve" || action === "decline") {
     const { id } = z.strictObject({ id: z.uuid() }).parse(input);
-    decide(r, role, id, action === "apply");
+    decide(r, role, id, action !== "decline");
     return {};
   }
   need(action === "draft" || action === "send", 404, "Unknown action");

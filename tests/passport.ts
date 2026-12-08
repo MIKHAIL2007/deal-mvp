@@ -80,12 +80,15 @@ export async function passportScenario() {
     const raw = uploaded.memories;
     assert.ok(raw.length >= 2 && raw.every((m) => material.includes(m.quote)));
     const records = c.locator(".pref-edit");
+    await button(records.first(), "Preference actions").click();
     await button(records.first(), "Edit preference").click();
     const approved = "Leave generous space between sections.";
     await c.getByLabel("Preference summary").fill(approved);
     await button(records.first(), "Save preference").click();
     await records.first().getByText(approved, { exact: true }).waitFor();
+    await button(records.nth(1), "Preference actions").click();
     await button(records.nth(1), "Delete preference").click();
+    await button(records.nth(1), "Confirm deletion").click();
     await p.waitForFunction(
       () => document.querySelectorAll(".pref-edit").length === 1,
     );

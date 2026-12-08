@@ -1,3 +1,9 @@
+import {
+  answerChanges,
+  askClarification,
+  linkedQuestion,
+} from "./clarifications";
+import { openAnswer, requestIntent, replyIntent } from "./intent";
 import { videoAnalysis } from "./video";
 import { costChange } from "./pricing";
 import { project } from "./project-store";
@@ -439,13 +445,86 @@ export function startAnalysis(
     try {
       if (mode === "live" && m.role === "client")
         void captureFeedback(r, m.id, m.body);
-      const result =
-        mode === "fixture"
+      const pending = linkedQuestion(r.run, m.id);
+      const candidates = pending ? readChanges(pending.candidates) : [];
+      const openQuestion = pending && !candidates.length;
+      const reading =
+        pending && !openQuestion
+          ? await replyIntent(ctx, pending.prompt, candidates)
+          : undefined;
+      let answer: Analysis["replyOutcome"] = reading?.answer;
+      const directReply =
+        answer === "yes" || answer === "no" || answer === "deferred";
+      if (openQuestion) ctx.previous_question = pending.prompt;
+      const intent =
+        mode === "live" && !directReply
+          ? await requestIntent(ctx, video)
+          : "instruction";
+      const result = directReply
+        ? { changes: [] as Change[], question: "" }
+        : mode === "fixture"
           ? fixture(ctx)
-          : video
-            ? await videoAnalysis(ctx)
-            : await live(ctx);
+          : video && (intent === "information" || intent === "reference")
+            ? { changes: [], question: "" }
+            : video
+              ? await videoAnalysis(ctx, intent === "tentative")
+              : await live(ctx);
+      if (intent === "information" || intent === "reference") {
+        result.changes = [];
+        result.question = "";
+      }
+      if (openQuestion)
+        answer = openAnswer(
+          pending.prompt,
+          m.body,
+          intent === "instruction" ? result.changes : [],
+        );
+      const choice = answer === "choice";
       atomic(() => {
+        let outcome: Analysis["replyOutcome"] = answer;
+        if (pending) {
+          const current = linkedQuestion(r.run, m.id)!;
+          if (directReply)
+            result.changes = answerChanges(current, m.id, answer!);
+          if (choice && result.changes.length) {
+            if (current.current) answerChanges(current, m.id, "choice");
+            else result.changes = [];
+          }
+          const obsolete = (directReply || choice) && !current.current;
+          event(r, m.role, "assistant.clarification_reply", {
+            ...meta,
+            question_id: pending.id,
+            original_message_id: pending.messageId,
+            model_answer: reading?.raw,
+            answer,
+            obsolete,
+          });
+          if (obsolete) outcome = "expired";
+        }
+        write(
+          "INSERT INTO analysis_intents VALUES(?,?,?)",
+          id,
+          intent,
+          outcome ?? null,
+        );
+        if (intent === "tentative") {
+          const prompt = askClarification(id, result.changes, result.question);
+          event(r, "system", "assistant.clarification_asked", {
+            ...meta,
+            requester: m.role,
+            prompt,
+            candidates: result.changes,
+          });
+          result.changes = [];
+          result.question = "";
+        }
+        if (result.changes.length)
+          event(r, m.role, "brief.change_requested", {
+            ...meta,
+            approver: m.role === "client" ? "studio" : "client",
+            changes: result.changes,
+            question_id: directReply || choice ? pending?.id : undefined,
+          });
         write(
           "UPDATE analyses SET status='suggested',changes=?,question=? WHERE id=?",
           JSON.stringify(result.changes),
@@ -455,6 +534,8 @@ export function startAnalysis(
         event(r, role, "assistant.completed", {
           ...meta,
           duration_ms: Date.now() - start,
+          intent,
+          answer,
           fields: result.changes.map((c) => c.field),
         });
       });
@@ -517,17 +598,50 @@ export function decide(r: Room, role: Role, id: string, apply: boolean) {
     id,
   );
   need(a, 404, "Suggestion not found");
-  if (a.status === (apply ? "applied" : "declined")) return;
-  need(a.status === "suggested", 409, "This suggestion already has a decision");
-  if (apply) {
-    need(
-      a.base === r.version,
-      409,
-      "The brief has changed. Review the message again.",
+  const author = one<Message>(
+    "SELECT role FROM messages WHERE id=?",
+    a.messageId,
+  )!.role;
+  need(
+    author !== role,
+    403,
+    "Only the other participant can decide this request",
+  );
+  if (a.status === (apply ? "applied" : "declined")) {
+    event(
+      r,
+      role,
+      "brief.decision_repeated",
+      {
+        request_id: id,
+        message_id: a.messageId,
+        base_version: a.base,
+        current_version: r.version,
+      },
+      "unchanged",
     );
+    return;
+  }
+  need(a.status === "suggested", 409, "This suggestion already has a decision");
+  need(
+    !one(
+      "SELECT 1 FROM analyses WHERE messageId=? AND rowid>(SELECT rowid FROM analyses WHERE id=?)",
+      a.messageId,
+      id,
+    ),
+    409,
+    "A newer analysis replaced this request.",
+  );
+  need(readChanges(a.changes).length, 409, "There are no changes to decide");
+  need(
+    a.base === r.version,
+    409,
+    "The brief has changed. Review the message again.",
+  );
+  if (apply) {
     const { brief } = sharedContext(r),
       changes = readChanges(a.changes);
-    need(changes.length, 400, "There are no changes to apply");
+
     const { rate, examples } = studioCatalog(r.run);
     const summary = costChange(
       brief,
@@ -545,17 +659,20 @@ export function decide(r: Room, role: Role, id: string, apply: boolean) {
     );
     write("UPDATE rooms SET version=? WHERE run=?", r.version + 1, r.run);
     write(
-      "INSERT INTO cost_entries(run,version,afterMessage,summary) SELECT ?,?,id,? FROM messages WHERE run=? ORDER BY rowid DESC LIMIT 1",
+      "INSERT INTO cost_entries(run,version,afterMessage,summary) VALUES(?,?,?,?)",
       r.run,
       r.version + 1,
+      a.messageId,
       JSON.stringify(summary),
-      r.run,
     );
     event(r, role, "cost.estimated", {
       brief_version: r.version + 1,
+      request_id: id,
+      message_id: a.messageId,
       ...summary,
     });
   }
+  write("INSERT INTO review_decisions VALUES(?,?)", id, role);
   write(
     "UPDATE analyses SET status=? WHERE id=?",
     apply ? "applied" : "declined",

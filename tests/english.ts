@@ -1,3 +1,4 @@
+import { expectNoApproval, reviewCard } from "./browser";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -110,7 +111,7 @@ export async function englishScenario() {
     const themeCard = await result(c, initialRequest);
     await record(p, initialRequest, { theme: "Dark" });
     const baseline = await states(1, {});
-    await button(themeCard, "Apply to brief").click();
+    await reviewCard(themeCard);
     const themed = await states(2, { theme: "Dark" });
     await button(s.locator('[data-source="initial"]'), "Edit question").click();
     const editor = s.getByRole("textbox", { name: "Message", exact: true });
@@ -139,7 +140,7 @@ export async function englishScenario() {
     };
     await record(p, exampleMessage, changes);
     await states(2, { theme: "Dark" });
-    await button(revisions, "Apply to brief").click();
+    await reviewCard(revisions);
     const finalBrief = await states(3, { theme: "Dark", ...changes });
     await button(s, "Proposal").click();
     await s.getByText("Estimate details", { exact: true }).click();
@@ -272,9 +273,9 @@ export async function englishScenario() {
       };
       await both(1, {});
       if (Object.keys(expected).length) {
-        await button(card, "Apply to brief").click();
+        await reviewCard(card);
       } else {
-        assert.equal(await button(card, "Apply to brief").count(), 0);
+        await expectNoApproval(card);
       }
       await Promise.all([page.reload(), studio.reload()]);
       const version = Object.keys(expected).length ? 2 : 1;

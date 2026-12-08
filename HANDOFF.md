@@ -1,3 +1,106 @@
+# Deal · Передача 023 · 8 декабря 2026
+
+Мира отправила `Please add subtitles to the finished film.` Один клик **Approve change** в кабинете Splice обновил бриф и оценку у обоих участников. После перезагрузки обе вкладки показали принятое предложение **€275**, версия 1 по брифу v3. [Заказ Миры](http://127.0.0.1:4173/?run=5ff1b19d-6a2e-48d3-8874-f556b91352fa&role=client) · [Кабинет Splice](http://127.0.0.1:4173/?run=5ff1b19d-6a2e-48d3-8874-f556b91352fa&role=studio) · [Отдельный прогон в режиме презентации](http://127.0.0.1:4173/?run=5ead0e2a-123b-4a66-9423-bd1b70966c2b&role=client&mode=present) · [Накопительный патч](patches/023-deal-approvals-and-ui.patch)
+
+| Момент | Обе роли | Подтверждённая оценка Splice | Записей стоимости |
+| --- | --- | --- | --- |
+| Мира отправила просьбу | v2 · 30 seconds · No captions · Gentle pace | €180–240 | 1 |
+| После перезапуска, в ожидании Splice | v2 · те же поля. У Splice прогноз €240–300 | €180–240 | 1 |
+| Splice одобрила | v3 · 30 seconds · Include captions · Gentle pace | €240–300 | 2 |
+| Мира приняла предложение | Принята версия 1 по v3, €275 | €240–300 | 2 |
+
+Текст принятого предложения — `30 seconds. Include captions. Gentle pace.`. Пока запрос ожидал решения, автоматический черновик содержал **No captions**. Запись пересчёта привязана к просьбе о субтитрах, хотя до одобрения следом пришло `Thank you for the update.`. [Состояния, запросы и дословные ответы модели](evidence/worker-023/approvals.json)
+
+## Что изменилось
+
+В 022 обе роли могли применить одну карточку, а запись оценки привязывалась к последней реплике комнаты. В 023 адресата определяет автор исходного сообщения, а запись стоимости хранит идентификатор сообщения с одобренной правкой.
+
+- `server/intent.ts`, `server/video.ts` и `server/model.ts` различают поручение, обдумываемую правку и информационный запрос. Утвердительный ответ на уточнение может передать только сохранённый набор значений с исходной цитатой. Для ответа, прочитанного как согласие или отказ, сервер дополнительно проверяет, можно ли связать текст с этим решением.
+- `server/clarifications.ts`, `server/data.ts`, `server/orders.ts` и `server/main.ts` сохраняют в SQLite вопрос ассистента, ссылку ответа на исходный разбор, результат классификации и роль согласующего. Варианты `approve` и `apply` используют одну проверку адресата и версии. Транзакция одобрения записывает бриф, стоимость и решение вместе. Отказ сохраняет прежний бриф. Подпись старых применённых карточек берётся из исторического статуса. [Проверка принятого заказа 022 в Chrome](evidence/worker-023/legacy-022.json)
+- `shared/types.ts`, `src/discussion.tsx`, `src/passport.tsx`, `src/ui.tsx`, `src/offers.tsx` и `src/style.css` обновляют карточки двух ролей и редактор ответа. Разделы различаются оттенками общей палитры. Обсуждение получило шалфейный заголовок, бриф — песочный, паспорт — сиреневый, предложение — серо-голубой. В меню паспорта доступны исправление записи и удаление с подтверждением. Проверены Enter, Tab и Escape. [Цвета заголовков в Chrome и проверка клавиатуры](evidence/worker-023/section-colors.json)
+- `tests/approvals.ts` проходит новые ветки через Chrome. `tests/browser.ts` и сценарии 022 открывают нужный кабинет для решения. `tests/domain.test.ts` проверяет в том числе замену разбора той же реплики, повтор решения и принадлежность записи стоимости.
+
+При разработке 7B однажды сочла сообщение `The event begins on Friday.` отказом от субтитров. После изменения вопроса к модели и проверки слов ответа эта фраза оставила уточнение открытым. В следующем сообщении Мира смогла подтвердить субтитры. [Исходный ответ и состояние до исправления](evidence/worker-023/development/unrelated-before.json)
+
+## Снимки
+
+| Момент | Мира | Splice |
+| --- | --- | --- |
+| Ожидание решения | [Клиент](evidence/worker-023/waiting-client.png) | [Студия](evidence/worker-023/waiting-studio.png) |
+| После одобрения | [Клиент](evidence/worker-023/approved-client.png) | [Студия](evidence/worker-023/approved-studio.png) |
+| До ответа на вопрос ассистента | [Вопрос Мире](evidence/worker-023/question-client.png) | [Студия в ожидании](evidence/worker-023/question-studio.png) |
+
+[Две роли в презентационном режиме](evidence/worker-023/present-waiting-studio.png) · [Принятое предложение](evidence/worker-023/accepted-proposal.png) · [Меню паспорта](evidence/worker-023/preference-menu.png) · [Подтверждение удаления](evidence/worker-023/preference-delete.png) · [Кабинет на 390 px](evidence/worker-023/mobile-390.png)
+
+## Живые развилки
+
+В каждом свежем видеозаказе начальная реплика была `Edit a thirty-second video without captions, using a gentle editing pace.` Студия одобрила три поля одним действием. В таблице приведён результат конкретного разбора. Полный текст каждой видимой карточки, кнопки, предыдущие значения и JSON Ollama сохранены для обеих ролей. След любого заказа читается через `npm run --silent trace -- <run_id>`.
+
+| Реплика | Ответ модели о намерении / ответе | Результат Deal | run_id и след |
+| --- | --- | --- | --- |
+| `Please add subtitles to the finished film.` | instruction | Include captions · v2 | [5ff1b19d-6a2e-48d3-8874-f556b91352fa](evidence/worker-023/5ff1b19d-6a2e-48d3-8874-f556b91352fa.jsonl) |
+| `Please add subtitles to the finished film.` | instruction | Include captions · v2 | [5ead0e2a-123b-4a66-9423-bd1b70966c2b](evidence/worker-023/5ead0e2a-123b-4a66-9423-bd1b70966c2b.jsonl) |
+| `Maybe we should add subtitles?` | tentative | Would you like to add subtitles to this film? · v2 | [36190567-d1fd-4d97-8cd0-b24ac645e1d3](evidence/worker-023/36190567-d1fd-4d97-8cd0-b24ac645e1d3.jsonl) |
+| `The event begins on Friday.` | unrelated, reference | unrelated · v2 | [36190567-d1fd-4d97-8cd0-b24ac645e1d3](evidence/worker-023/36190567-d1fd-4d97-8cd0-b24ac645e1d3.jsonl) |
+| `Yes, please add them` | yes | Include captions · v2 | [36190567-d1fd-4d97-8cd0-b24ac645e1d3](evidence/worker-023/36190567-d1fd-4d97-8cd0-b24ac645e1d3.jsonl) |
+| `Maybe we should add subtitles?` | tentative | Would you like to add subtitles to this film? · v2 | [1f51fc48-8c90-4a97-b00e-79091ab0038a](evidence/worker-023/1f51fc48-8c90-4a97-b00e-79091ab0038a.jsonl) |
+| `No, leave them out` | no | no · v2 | [1f51fc48-8c90-4a97-b00e-79091ab0038a](evidence/worker-023/1f51fc48-8c90-4a97-b00e-79091ab0038a.jsonl) |
+| `Maybe we should add subtitles?` | tentative | Would you like to add subtitles to this film? · v2 | [674972e5-7210-4fcb-9b95-86128932587b](evidence/worker-023/674972e5-7210-4fcb-9b95-86128932587b.jsonl) |
+| `I haven’t decided yet` | deferred | deferred · v2 | [674972e5-7210-4fcb-9b95-86128932587b](evidence/worker-023/674972e5-7210-4fcb-9b95-86128932587b.jsonl) |
+| `Please add subtitles to the finished film.` | instruction | Include captions · v2 | [d28353c0-12d0-4ff7-a4e3-026a2db515cc](evidence/worker-023/d28353c0-12d0-4ff7-a4e3-026a2db515cc.jsonl) |
+| `Make the final cut sixty seconds long.` | instruction | 60 seconds · v2 | [d28353c0-12d0-4ff7-a4e3-026a2db515cc](evidence/worker-023/d28353c0-12d0-4ff7-a4e3-026a2db515cc.jsonl) |
+| `Would you please add subtitles to the final cut?` | instruction | Include captions · v2 | [3580833d-cc60-47a8-a7fb-c77e27656380](evidence/worker-023/3580833d-cc60-47a8-a7fb-c77e27656380.jsonl) |
+| `How much extra would subtitles cost?` | information | Без правки · v2 | [bcb258cb-e85b-4c1f-94c9-1c772a5b16c3](evidence/worker-023/bcb258cb-e85b-4c1f-94c9-1c772a5b16c3.jsonl) |
+| `Could you tell me the price of an edit with subtitles?` | information | Без правки · v2 | [fafe9054-bb3f-436f-b20e-3c06bd47d077](evidence/worker-023/fafe9054-bb3f-436f-b20e-3c06bd47d077.jsonl) |
+| `Please put captions on the exhibition cut.` | instruction | Include captions · v2 | [8a01eddf-622a-4a9c-a230-68f851ee2522](evidence/worker-023/8a01eddf-622a-4a9c-a230-68f851ee2522.jsonl) |
+| `Please add subtitles to the finished film.` | instruction | Include captions · v2 | [23bde9a9-cf20-4e26-97da-eaf477c49411](evidence/worker-023/23bde9a9-cf20-4e26-97da-eaf477c49411.jsonl) |
+| `Add captions to our final video.` | instruction | Include captions · v2 | [c95ea713-2e3e-42d8-b10e-e51e5ac10246](evidence/worker-023/c95ea713-2e3e-42d8-b10e-e51e5ac10246.jsonl) |
+| `What time can you send the footage?` | information | Без правки · v2 | [758e8531-265c-4639-b197-d6af978e3e06](evidence/worker-023/758e8531-265c-4639-b197-d6af978e3e06.jsonl) |
+
+В дополнительной перефразировке Мира сказала `Maybe we should change the duration, but I’m not sure what length to choose.` без выбранной длительности. Deal уточнил `Should the final edit be 30 or 60 seconds?`. Ответ `Please make the final edit sixty seconds long.` создал запрос на 60 секунд, после одобрения обе роли увидели v3. [Запрос и ответы Ollama](evidence/worker-023/open-clarification.json) · [09d31af5-b959-4f90-91c1-67b79ae2a9f3](evidence/worker-023/09d31af5-b959-4f90-91c1-67b79ae2a9f3.jsonl)
+
+Splice отказала в отдельном заказе. Обе вкладки сохранили **No captions**, v2 и одну запись €180–240. Три самостоятельные попытки клиента решить собственную просьбу получили HTTP 403. Две почти одновременные команды студии дали HTTP 200 и один пересчёт. Применение старой карточки затем вернуло HTTP 409. При просьбе, отправленной студией, правку одобрил клиент. [Отказ](http://127.0.0.1:4173/?run=23bde9a9-cf20-4e26-97da-eaf477c49411&role=client) · [Конкуренция и устаревшая версия](http://127.0.0.1:4173/?run=d28353c0-12d0-4ff7-a4e3-026a2db515cc&role=client)
+
+В одном паспорте Мира отдельно разрешила Splice **Long Takes**, а Meridian **Acoustic Music**. В ответе API и кабинете каждой студии присутствовала только её запись. Проверены скрытый текст, количество, название исходного файла и личный бюджет. [Заказ Meridian](http://127.0.0.1:4173/?run=6011a066-f007-4680-a930-1e805a898f83&role=studio) · [Фактические ответы обеих студий](evidence/worker-023/approvals.json)
+
+## Запуск и проверка
+
+```sh
+ollama list
+npm ci
+npm run build
+npm start
+```
+
+[Открыть комнату](http://127.0.0.1:4173). Сменить роль можно вверху страницы. **New order** создаёт независимый прогон. Локальная Ollama использовала `qwen2.5:7b`. Через `OLLAMA_MODEL` можно задать установленную модель явно. [Версии Chrome, Node.js, Ollama и digest весов](evidence/worker-023/environment.json)
+
+```sh
+npm run check
+npm test
+npm run test:ui -- approvals open-clarification
+npm run test:ui
+npm run --silent trace -- 5ff1b19d-6a2e-48d3-8874-f556b91352fa
+```
+
+Типизация и production-сборка прошли. Доменные тесты — **18/18**. Chrome — **22/22** групп, включая все 20 групп версии 022. S4 включает управляемый HTTP 503, явно выбранный **Practice example** и повтор с живой Ollama. [Результаты](evidence/worker-023/checks.json) · [Идентификаторы всех прогонов](evidence/worker-023/runs.json) · [Реплики, поля и итог каждого S1–S6](evidence/worker-023/s1-s6.json) · [Исходящие запросы S3](evidence/worker-023/privacy-requests.json)
+
+| Группа | Проверено | Следы |
+| --- | --- | --- |
+| S1 | Полный заказ и принятие предложения | [88318f2c-f3c0-467c-b5c2-33784bb30679](evidence/worker-023/88318f2c-f3c0-467c-b5c2-33784bb30679.jsonl) |
+| S2 | Живые формулировки устройств | [c000b507-cdc6-4b9a-950a-950736dce48a](evidence/worker-023/c000b507-cdc6-4b9a-950a-950736dce48a.jsonl), [3819b47e-addb-4646-80cd-0917bd18b30c](evidence/worker-023/3819b47e-addb-4646-80cd-0917bd18b30c.jsonl) |
+| S3 | Разрешения и фактические запросы модели | [d173dcfd-5433-43ce-8a51-389e4811b394](evidence/worker-023/d173dcfd-5433-43ce-8a51-389e4811b394.jsonl) |
+| S4 | Отказ провайдера, fixture и живой повтор | [c0c78915-9b28-464c-93c7-92c40b12d0f5](evidence/worker-023/c0c78915-9b28-464c-93c7-92c40b12d0f5.jsonl) |
+| S5 | Конфликты версий, повтор принятия, изоляция | [6ba4e97b-7613-4be9-8165-d7a8e1a4d1ec](evidence/worker-023/6ba4e97b-7613-4be9-8165-d7a8e1a4d1ec.jsonl), [6acd7a9c-aa5e-4895-9ce6-aab5e0663dd2](evidence/worker-023/6acd7a9c-aa5e-4895-9ce6-aab5e0663dd2.jsonl) |
+| S6 | Презентация, отдельная роль и узкий экран | [888fec9c-4839-4739-8aee-0a88f342c1c0](evidence/worker-023/888fec9c-4839-4739-8aee-0a88f342c1c0.jsonl) |
+
+Также прошли photo-and-layout, coordinated-layouts, proposal-motion, passport, video-pricing, participants, english, editable-questions, theme, A1, A2, A3, A1-photo, work-scope, approvals и open-clarification.
+
+## Поставка и ограничения
+
+Патч проверен на чистой двухфайловой базе `5394783` с помощью `git apply --index --check` и `git apply --index`. Сверены список файлов, байты, исполняемые биты и итоговое Git-дерево. На восстановленной копии повторены сборка, доменные тесты и чтение архивных следов. Для демонстрации используется один сервер с локальной SQLite. Переключатель ролей предназначен для учебного показа. Ссылки на комнаты требуют базы соответствующего прогона, JSONL и снимки включены в патч. Уточнения вопросов о субтитрах проверены на английском с 7B. Свободный текст за пределами полей брифа менеджер согласует в обсуждении и редакторе предложения. Отложенный случай веб-разбора с макетом, изображённым на фотографии, остаётся отдельной задачей.
+
+---
+
 # Deal · Передача 022 · 8 декабря 2026
 
 Просьба о фотографии телефона и десктопном макете дала одну правку **Layouts → Desktop layout**. До подтверждения у Анны и Forma был бриф v2 с открытым форматом. После **Apply to brief** и обновления обе роли увидели v3 с десктопным макетом. Анна приняла предложение за **€280**, версия предложения 1. [Открыть принятый заказ](http://127.0.0.1:4173/?run=48d5dad7-1a6a-4bd3-aeb1-16ea9cd7c318&role=client) · [Накопительный патч 022](patches/022-deal-photo-and-layout.patch)

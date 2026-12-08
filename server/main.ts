@@ -68,19 +68,23 @@ app.post(path + "/:action", (req, res, next) => {
     const result = atomic(() => command(room(run), role, action, req.body));
     res.json(result);
   } catch (e) {
-    if (e instanceof Problem && e.status === 409) {
+    if (
+      e instanceof Problem &&
+      (e.status === 409 ||
+        (e.status === 403 && ["approve", "apply", "decline"].includes(action)))
+    ) {
       const role = req.params.role === "client" ? "client" : "studio";
       event(
         room(run),
         role,
-        "command.conflict",
+        e.status === 403 ? "command.forbidden" : "command.conflict",
         {
           command: action,
           current_version: room(run).version,
           requested_id: z.uuid().safeParse(req.body?.id).data,
           requested_offer: z.number().int().safeParse(req.body?.version).data,
         },
-        "conflict",
+        e.status === 403 ? "forbidden" : "conflict",
       );
     }
     next(e);

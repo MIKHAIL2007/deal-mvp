@@ -75,6 +75,14 @@ export interface CostEntry extends CostChange {
   afterMessage: string;
 }
 export interface Analysis {
+  previous?: Brief;
+  requester?: Role;
+  decidedBy?: Role;
+  intent?: "instruction" | "information" | "tentative" | "reference";
+  replyOutcome?: "yes" | "no" | "deferred" | "unrelated" | "expired" | "choice";
+  prompt?: string;
+  resolvedBy?: string;
+  replyTo?: string;
   preview?: CostChange;
   id: string;
   messageId: string;

@@ -1,3 +1,4 @@
+import { expectNoApproval, reviewCard } from "./browser";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -158,13 +159,13 @@ export async function themeScenario() {
         });
       }
       if (Object.keys(expected).length) {
-        await button(card, "Apply to brief").click();
+        await reviewCard(card);
         await c
           .getByTestId("brief")
           .getByText("v" + (version + 1), { exact: true })
           .waitFor();
         row.confirmed = true;
-      } else assert.equal(await button(card, "Apply to brief").count(), 0);
+      } else await expectNoApproval(card);
       await Promise.all([c.reload(), s.reload()]);
       row.afterReload = await states();
       save();

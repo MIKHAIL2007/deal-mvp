@@ -1,3 +1,5 @@
+import { approvalsScenario, openClarificationScenario } from "./approvals";
+import { reviewCard } from "./browser";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { writeFileSync } from "node:fs";
@@ -43,6 +45,8 @@ import {
 import { reviewScenarios } from "./review";
 try {
   await ready();
+  await approvalsScenario();
+  await openClarificationScenario();
   await photoAndLayoutScenario();
   await coordinatedLayoutsScenario();
   await proposalMotionScenario();
@@ -62,7 +66,7 @@ try {
       /I usually prefer a light background/,
     );
     await stateField(c, "theme");
-    await button(theme, "Apply to brief").click();
+    await reviewCard(theme);
     await isText(brief(s, "theme"), "Dark");
     await button(s, "Send question").click();
     await c
@@ -79,7 +83,7 @@ try {
     await stateField(c, "formats");
     assert.match(await a.innerText(), /Mobile and desktop layouts/);
     assert.match(await a.innerText(), /Design only/);
-    await button(a, "Apply to brief").click();
+    await reviewCard(a);
     await isText(brief(s, "formats"), "Mobile and desktop layouts");
     await isText(brief(s, "work"), "Design only");
     await offerTab(s);
@@ -137,7 +141,7 @@ try {
       await isText(brief(s, "formats"), "Open");
       await stateField(c, "formats");
       if (index === 0) {
-        await button(a, "Apply to brief").click();
+        await reviewCard(a);
         await isText(brief(s, "formats"), expected);
         await stateField(c, "formats", expected);
       } else {
@@ -262,19 +266,22 @@ try {
     await share(c, neutral);
     await result(c, neutral);
     const run = runOf(c),
-      old = await open(url(run));
+      old = await open(url(run, "studio"));
     const oldChange = await result(old, neutral),
-      snapshot = await get(old),
+      snapshot = await get(old, "studio"),
       api = "**/api/runs/" + run + "/client";
     // Hold refreshes in this tab, as on a slow connection, until its command reaches the server.
-    await old.route(api, (r) => r.fulfill({ json: snapshot }));
+    await old.route("**/api/runs/" + run + "/studio", (r) =>
+      r.fulfill({ json: snapshot }),
+    );
     const newer = "Use a light theme for this course.";
     await send(c, newer);
-    await button(await result(c, newer), "Apply to brief").click();
+    const liveStudio = await open(url(run, "studio"));
+    await button(await result(liveStudio, newer), "Approve change").click();
     await isText(brief(c, "theme"), "Light");
-    await button(oldChange, "Apply to brief").click();
+    await button(oldChange, "Approve change").click();
     await isText(old.getByRole("alert"), "The brief has changed");
-    await old.unroute(api);
+    await old.unroute("**/api/runs/" + run + "/studio");
     await isText(brief(old, "theme"), "Light");
     const s = await open(url(run, "studio"));
     await editAndSend(s, "210", "Course page layout");
@@ -335,7 +342,7 @@ try {
       .waitFor();
     await button(c, "Expand Client").click();
     assert.equal(await s.isVisible(), false);
-    await button(await result(c, initialRequest), "Apply to brief").click();
+    await reviewCard(await result(c, initialRequest));
     await isText(brief(work, "theme"), "Dark");
     await send(
       c,
@@ -356,7 +363,7 @@ try {
     );
     await a.scrollIntoViewIfNeeded();
     await p.screenshot({ path: join(output, "presentation.png") });
-    await button(a, "Apply to brief").click();
+    await reviewCard(a);
     await isText(brief(work, "formats"), "Mobile and desktop layouts");
     await button(c, "Show both roles").click();
     await isText(brief(s, "formats"), "Mobile and desktop layouts");
